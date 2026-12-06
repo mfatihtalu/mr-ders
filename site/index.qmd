@@ -7,6 +7,54 @@ aliases:
 <!-- Bu sayfa tools/gen_mana.py ile üretilir; elle düzenleme. Metni ya da şekli betikte değiştir, yeniden çalıştır. -->
 
 ```{=html}
+<style>
+/* Mana sayfası (index.qmd): tools/gen_mana.py bu dosyayı sayfanın içine <style> olarak gömer. Stiller sayfayla
+   birlikte gelir; tarayıcı önbellekteki eski mrkit.css'i kullansa da slayt düzeni bozulmaz.
+   Her sayfa tek SVG; ileri/geri düğmeleri, ← → tuşları. Betik çalışmazsa (ya da yazdırılırken) bütün sayfalar alt alta görünür. */
+:root { --l-mana:#a8740a; }
+.quarto-dark { --l-mana:#e9c46a; }
+.mana-deck { margin: .2rem 0 1.5rem; }
+.mana-slide svg { display: block; width: 100%; height: auto; max-width: 1000px; margin: 0 auto; }
+.mana-anim { position: relative; max-width: 1000px; margin: 0 auto; }   /* giriş sayfası: SVG çerçeve + üstünde canvas */
+.mana-anim > canvas { position: absolute; display: block; border-radius: 1.33% / 2.42%; }
+.mana-deck:not(.mana-js) .mana-slide { margin-bottom: 1.2rem; }
+.mana-js .mana-slide { display: none; }
+.mana-js .mana-slide.on { display: block; }
+.mana-deck:not(.mana-js) .mana-bar { display: none; }
+.mana-bar { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .75rem 0 .45rem; }
+.mana-btn { border: 1px solid var(--l-sim); background: transparent; color: var(--l-sim); border-radius: 6px; padding: .4rem 1rem; font-size: .95rem; cursor: pointer; min-width: 8.5rem; }
+.mana-btn:hover:not(:disabled) { background: var(--l-sim); color: #fff; }
+.mana-btn:disabled { opacity: .35; cursor: default; }
+.mana-btn:focus-visible { outline: 2px solid var(--l-sim); outline-offset: 2px; }
+.mana-mid { display: flex; flex-direction: column; align-items: center; min-width: 13rem; line-height: 1.25; }
+.mana-count { font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 600px) {           /* dar ekran: düğmeler ve sayaç satıra sığsın */
+  .mana-bar { gap: .5rem; }
+  .mana-btn { min-width: 0; flex: 1 1 0; padding: .4rem .6rem; white-space: nowrap; }
+  .mana-mid { min-width: 0; flex: 0 0 auto; }
+}
+.mana-link { cursor: pointer; outline: none; }
+.mana-go:hover rect, .mana-go:focus-visible rect { fill-opacity: .22; }
+.mana-ders:hover text, .mana-ders:focus-visible text { text-decoration: underline; }
+/* alttaki İsimler şeridi: kapalıyken tamamen görünmez (yalnız tıklanabilir boş alan, ipucu yok);
+   o alana tıklayınca zemini ve içeriğiyle açılır */
+.mana-band { cursor: pointer; outline: none; }
+.mana-band > rect { transition: fill-opacity .25s, stroke-opacity .25s; }
+.mana-band.open:hover > rect { fill-opacity: .14; }
+.mana-reveal { transition: opacity .3s; }
+.mana-js .mana-band:not(.open) > rect { fill-opacity: 0; stroke-opacity: 0; }
+.mana-js .mana-band:not(.open):focus-visible > rect { stroke-opacity: .5; }
+.mana-js .mana-band:not(.open) .mana-reveal { opacity: 0; visibility: hidden; }
+/* kapalı şeridin yerini gösteren yıldız (giriş sayfalarındaki başlık yanı şeritler): tıklanınca kaybolur */
+.mana-hint { opacity: .9; }
+.mana-band.open .mana-hint, .mana-deck:not(.mana-js) .mana-hint { opacity: 0; visibility: hidden; }
+@media print {
+  .mana-js .mana-slide { display: block !important; break-inside: avoid; margin-bottom: 1rem; }
+  .mana-bar { display: none !important; }
+  .mana-reveal { opacity: 1 !important; visibility: visible !important; }
+  .mana-hint { display: none !important; }
+}
+</style>
 <div class="mana-deck" id="mana-deck">
 <div class="mana-slide" id="giris" data-title="Manyetik alan nasıl oluşur?">
 <div class="mana-anim">

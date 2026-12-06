@@ -6,8 +6,8 @@ Düzen:
   tools/mana/js/<ad>.js    her slaydın hareketli görseli ayrı bir betik (ör. m0.js → canvas#mana-m0); deck.js gezinti.
                            Bir slaydın görselini değiştirmek için yalnız o dosya açılır.
 
-Sayfa ileri/geri düğmeleriyle, ← → tuşlarıyla ve #h3 gibi doğrudan bağlantılarla gezilir; stiller mrkit.css'teki
-"Mana" bölümündedir. index.qmd elle düzenlenmez: bu dosyaları değiştirip yeniden çalıştır.
+Sayfa ileri/geri düğmeleriyle, ← → tuşlarıyla ve #h3 gibi doğrudan bağlantılarla gezilir; stiller tools/mana/mana.css'tedir
+ve sayfaya <style> olarak gömülür (önbellekteki eski mrkit.css düzeni bozamaz). index.qmd elle düzenlenmez: bu dosyaları değiştirip yeniden çalıştır.
 
 Kullanım:  python tools/gen_mana.py      (sonra: cd site && quarto render index.qmd)
 """
@@ -447,6 +447,7 @@ def build():
 
 
 JS = js("deck")
+CSS = "<style>\n" + (JS_DIR.parent / "mana.css").read_text(encoding="utf-8") + "</style>"   # deste stilleri sayfanın içinde
 
 
 def main():
@@ -461,6 +462,7 @@ def main():
         "<!-- Bu sayfa tools/gen_mana.py ile üretilir; elle düzenleme. Metni ya da şekli betikte değiştir, yeniden çalıştır. -->",
         "",
         "```{=html}",
+        CSS,
         '<div class="mana-deck" id="mana-deck">',
         "\n".join(slides),
         '<div class="mana-bar">',

@@ -93,7 +93,7 @@ DersKiti-MR-Proton-T1w/
 │  └─ curriculum.json             ← makine‑okunur harita (bölüm→modül→adım; aşama, Girdi/Çıktı, kaynak)
 ├─ site/                          ← Quarto (öğrencinin nihai interaktif dersi)
 │  ├─ _quarto.yml                 ← kenar çubuğu gen_index.py ile üretilir
-│  ├─ index.qmd                   ← Mana (sitenin giriş sayfası): 2 giriş + 14 sayfa; her sayfa tek hareketli canvas görseli, ileri/geri gezinti (gen_mana.py + tools/mana/js/*.js üretir, elle düzenlenmez; eski esma.html adresi buraya yönlenir)
+│  ├─ index.qmd                   ← Mana (sitenin giriş sayfası): 2 giriş + 14 sayfa; her sayfa tek hareketli canvas görseli, ileri/geri gezinti (gen_mana.py + tools/mana/js/*.js + tools/mana/mana.css üretir, stiller sayfaya gömülür, elle düzenlenmez; eski esma.html adresi buraya yönlenir)
 │  ├─ harita.qmd                  ← öğrenme haritası (gen_index.py)
 │  ├─ symbols.qmd                 ← sembol & birim sözlüğü (ilk tanım adımlarıyla)
 │  ├─ simulations.qmd             ← 24 bileşen tek sayfada (gen_index.py)
