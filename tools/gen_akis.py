@@ -1,4 +1,4 @@
-"""TümSüreç sayfasının (site/akis.qmd) sayılarını, görüntülerini ve şekillerini üretir.
+"""İşleyiş sayfasının (site/akis.qmd) sayılarını, görüntülerini ve şekillerini üretir.
 
 Tek bir T1-ağırlıklı 2B spin echo kesiti, dersin dijital hastasıyla (mrlab.phantom) baştan sona hesaplanır:
 kararlı durumdaki dik pay → echo → k-uzayı (512² nesnenin merkezdeki 256²'si, gürültülü) → ifft2c → büyüklük.

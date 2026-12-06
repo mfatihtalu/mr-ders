@@ -97,7 +97,7 @@ DersKiti-MR-Proton-T1w/
 │  ├─ harita.qmd                  ← İçindekiler (öğrenme haritası; gen_index.py)
 │  ├─ symbols.qmd                 ← sembol & birim sözlüğü (ilk tanım adımlarıyla)
 │  ├─ simulations.qmd             ← 24 bileşen tek sayfada (gen_index.py)
-│  ├─ akis.qmd                    ← TümSüreç: tek kesitin 7 aşaması, girdi/çıktı/boyut; vücutta / bobinde / bilgisayarda (gen_akis.py; görseller assets/img/akis)
+│  ├─ akis.qmd                    ← İşleyiş: tek kesitin 7 aşaması, girdi/çıktı/boyut; vücutta / bobinde / bilgisayarda (gen_akis.py; görseller assets/img/akis)
 │  ├─ favicon.svg, favicon.ico    ← sekme simgesi (_quarto.yml: favicon, resources)
 │  ├─ modules/mXX-*.qmd           ← 27 modül sayfası
 │  └─ assets/
@@ -202,7 +202,7 @@ python tools/check_coverage.py           # harita ↔ modüller ↔ defterler, b
 python tools/gen_index.py                # curriculum.json → harita.qmd, simulations.qmd, kenar çubuğu
 python tools/run_notebooks.py            # 27 defteri çalıştırır ve çıktıları yeniler
 python tools/check_sims.py               # simülasyonlar başsız tarayıcıda monte oluyor mu?
-python tools/gen_akis.py                # TümSüreç sayfası: protokol tablosu, SVG şekiller, k-uzayının dolması ve sonuç görüntüsü (mrlab phantom'u)
+python tools/gen_akis.py                # İşleyiş sayfası: protokol tablosu, SVG şekiller, k-uzayının dolması ve sonuç görüntüsü (mrlab phantom'u)
 python tools/gen_mana.py                # Manâ sayfası (giriş, index.qmd): slayt çerçeveleri + tools/mana/js/*.js betikleri
 python tools/check_site.py               # render edilmiş sayfalarda konsol/MathJax/simülasyon hatası var mı?
 python tools/export_pdf.py               # 27 modül sayfasını PDF/ klasörüne yazdırır (A4, yer imli; bağlantılar PDF'ler arası)

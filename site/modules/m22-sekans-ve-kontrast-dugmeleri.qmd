@@ -14,7 +14,7 @@ subtitle: "Adımlar 098–101 · Bölüm P7"
 ::: {.step}
 ### <span class="stepno">098</span> Sekans: zaman programı ve üç düğme {#s098}
 
-P5'te tek tek gördüğün olaylar (RF darbesi, dilim seçme, faz ve frekans kodlama, ADC) tek bir zaman çizelgesinde birleşir: **pulse sequence** (darbe dizisi). [TümSüreç](../akis.qmd#dongu) sayfasındaki dış döngünün bir turu budur. Tarayıcı programı her TR'de yeniden çalar; turdan tura yalnız faz kodlama genliği değişir.
+P5'te tek tek gördüğün olaylar (RF darbesi, dilim seçme, faz ve frekans kodlama, ADC) tek bir zaman çizelgesinde birleşir: **pulse sequence** (darbe dizisi). [İşleyiş](../akis.qmd#dongu) sayfasındaki dış döngünün bir turu budur. Tarayıcı programı her TR'de yeniden çalar; turdan tura yalnız faz kodlama genliği değişir.
 
 <svg viewBox="0 0 640 250" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Gradient echo sekansinin zaman cizelgesi">
   <defs><marker id="m22t" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>

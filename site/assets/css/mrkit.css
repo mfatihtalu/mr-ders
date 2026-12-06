@@ -112,7 +112,7 @@
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .8em 0; }
 }
 
-/* TümSüreç sayfası (akis.qmd): aşama kutuları, girdi/çıktı tabloları, veri görüntüleri */
+/* İşleyiş sayfası (akis.qmd): aşama kutuları, girdi/çıktı tabloları, veri görüntüleri */
 .akis-stage { border-left: 4px solid var(--l-sim); padding: .2rem 0 .2rem 1rem; margin: 2rem 0; }
 .akis-stage.loop { border-left-color: var(--l-fizik); }
 .akis-stage h3 { margin-top: 0; }

@@ -20,7 +20,7 @@ website:
       - href: simulations.qmd
         text: Simülasyonlar
       - href: akis.qmd
-        text: TümSüreç
+        text: İşleyiş
       - href: symbols.qmd
         text: Semboller
   sidebar:
