@@ -93,11 +93,11 @@ DersKiti-MR-Proton-T1w/
 │  └─ curriculum.json             ← makine‑okunur harita (bölüm→modül→adım; aşama, Girdi/Çıktı, kaynak)
 ├─ site/                          ← Quarto (öğrencinin nihai interaktif dersi)
 │  ├─ _quarto.yml                 ← kenar çubuğu gen_index.py ile üretilir
-│  ├─ index.qmd                   ← Mana (sitenin giriş sayfası): 2 giriş + 14 sayfa; her sayfa tek hareketli canvas görseli, ileri/geri gezinti (gen_mana.py + tools/mana/js/*.js + tools/mana/mana.css üretir, stiller sayfaya gömülür, elle düzenlenmez; eski esma.html adresi buraya yönlenir)
-│  ├─ harita.qmd                  ← öğrenme haritası (gen_index.py)
+│  ├─ index.qmd                   ← Manâ (sitenin giriş sayfası): 2 giriş + 14 sayfa; her sayfa tek hareketli canvas görseli, ileri/geri gezinti (gen_mana.py + tools/mana/js/*.js + tools/mana/mana.css üretir, stiller sayfaya gömülür, elle düzenlenmez; eski esma.html adresi buraya yönlenir)
+│  ├─ harita.qmd                  ← İçindekiler (öğrenme haritası; gen_index.py)
 │  ├─ symbols.qmd                 ← sembol & birim sözlüğü (ilk tanım adımlarıyla)
 │  ├─ simulations.qmd             ← 24 bileşen tek sayfada (gen_index.py)
-│  ├─ akis.qmd                    ← Akış: tek kesitin 7 aşaması, girdi/çıktı/boyut; vücutta / bobinde / bilgisayarda (gen_akis.py; görseller assets/img/akis)
+│  ├─ akis.qmd                    ← TümSüreç: tek kesitin 7 aşaması, girdi/çıktı/boyut; vücutta / bobinde / bilgisayarda (gen_akis.py; görseller assets/img/akis)
 │  ├─ favicon.svg, favicon.ico    ← sekme simgesi (_quarto.yml: favicon, resources)
 │  ├─ modules/mXX-*.qmd           ← 27 modül sayfası
 │  └─ assets/
@@ -111,7 +111,7 @@ DersKiti-MR-Proton-T1w/
 ├─ notebooks/mXX-*.ipynb          ← her modül için matematik/fizik laboratuvarı
 ├─ tests/test_*.py                ← mrlab doğrulama (analitik ↔ sayısal)
 ├─ PDF/mXX-*.pdf                  ← modül sayfalarının PDF sürümü (export_pdf.py; simülasyonlar durağan)
-└─ tools/                         ← check_coverage.py, gen_index.py, run_notebooks.py, check_sims.py, check_site.py, gen_akis.py, gen_mana.py (+ mana/js/: her Mana slaydının betiği), export_pdf.py, run_jsruns.js, nb.py
+└─ tools/                         ← check_coverage.py, gen_index.py, run_notebooks.py, check_sims.py, check_site.py, gen_akis.py, gen_mana.py (+ mana/js/: her Manâ slaydının betiği), export_pdf.py, run_jsruns.js, nb.py
 ```
 
 **Defterler:** her defterin ilk hücresi "**Sitedeki karşılığı:**" satırıyla modül sayfasına ve adım aralığına bağlanır; bölüm başlıkları
@@ -136,7 +136,7 @@ Bileşen `mrsim.register('AD', (root, p) => {...})` ile kaydolur; `p`, `data-par
 | `zeeman` | Enerji seviyeleri, Boltzmann oranı, M0 | B0, T | M05 |
 | `precession` | Tek μ'nun B0 etrafında presesyonu (3B) + lab/dönen çerçeve | B0, açı, çerçeve | M06 |
 | `ensemble` | N spin faz dağılımı → net M; dephasing | N, ΔB, T2 | M07 |
-| `vec3` | 3B vektör, nokta/çapraz çarpım, sağ el kuralı | a, b bileşenleri | yalnız Simülasyon Laboratuvarı |
+| `vec3` | 3B vektör, nokta/çapraz çarpım, sağ el kuralı | a, b bileşenleri | yalnız Simülasyonlar sayfası |
 | `rf` | Dönen çerçevede B1, off‑resonance, flip açısı | B1, τ, Δω | M08 |
 | `bloch` | Tam Bloch çözücü (RK4): 3B yörünge + Mx,My,Mz(t) | T1, T2, α, Δω | M09 |
 | `relax` | T1 toparlanma / T2 sönüm / IR eğrileri | T1, T2, TI, M(0) | M10, M11, M12 |
@@ -201,8 +201,8 @@ python tools/check_coverage.py           # harita ↔ modüller ↔ defterler, b
 python tools/gen_index.py                # curriculum.json → harita.qmd, simulations.qmd, kenar çubuğu
 python tools/run_notebooks.py            # 27 defteri çalıştırır ve çıktıları yeniler
 python tools/check_sims.py               # simülasyonlar başsız tarayıcıda monte oluyor mu?
-python tools/gen_akis.py                # Akış sayfası: protokol tablosu, SVG şekiller, k-uzayının dolması ve sonuç görüntüsü (mrlab phantom'u)
-python tools/gen_mana.py                # Mana sayfası (giriş, index.qmd): slayt çerçeveleri + tools/mana/js/*.js betikleri
+python tools/gen_akis.py                # TümSüreç sayfası: protokol tablosu, SVG şekiller, k-uzayının dolması ve sonuç görüntüsü (mrlab phantom'u)
+python tools/gen_mana.py                # Manâ sayfası (giriş, index.qmd): slayt çerçeveleri + tools/mana/js/*.js betikleri
 python tools/check_site.py               # render edilmiş sayfalarda konsol/MathJax/simülasyon hatası var mı?
 python tools/export_pdf.py               # 27 modül sayfasını PDF/ klasörüne yazdırır (A4, yer imli; bağlantılar PDF'ler arası)
 ```

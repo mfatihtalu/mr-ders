@@ -11,17 +11,18 @@ website:
   page-navigation: true
   search: true
   navbar:
+    title: false          # üst çubukta site adı yazmaz; site adı yalnız sekme başlığında görünür
     left:
       - href: index.qmd
-        text: Mana
+        text: Manâ
       - href: harita.qmd
-        text: Öğrenme Haritası
+        text: İçindekiler
+      - href: simulations.qmd
+        text: Simülasyonlar
+      - href: akis.qmd
+        text: TümSüreç
       - href: symbols.qmd
         text: Semboller
-      - href: simulations.qmd
-        text: Simülasyon Laboratuvarı
-      - href: akis.qmd
-        text: Akış
   sidebar:
     style: docked
     collapse-level: 1

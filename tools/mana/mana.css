@@ -1,4 +1,4 @@
-/* Mana sayfası (index.qmd): tools/gen_mana.py bu dosyayı sayfanın içine <style> olarak gömer. Stiller sayfayla
+/* Manâ sayfası (index.qmd): tools/gen_mana.py bu dosyayı sayfanın içine <style> olarak gömer. Stiller sayfayla
    birlikte gelir; tarayıcı önbellekteki eski mrkit.css'i kullansa da slayt düzeni bozulmaz.
    Her sayfa tek SVG; ileri/geri düğmeleri, ← → tuşları. Betik çalışmazsa (ya da yazdırılırken) bütün sayfalar alt alta görünür. */
 :root { --l-mana:#a8740a; }

@@ -1,4 +1,4 @@
-/* MR Ders Kiti — sol "Öğrenme Haritası" kenar çubuğunu göster/gizle (≥992px; dar ekranda Quarto'nun kendi düğmesi var).
+/* MR Ders Kiti — sol "İçindekiler" kenar çubuğunu göster/gizle (≥992px; dar ekranda Quarto'nun kendi düğmesi var).
    Tercih tarayıcıda hatırlanır; sınıf <html>'e <head> içinde eklenir ki sayfa açılırken çubuk bir an görünüp kaybolmasın. */
 (function () {
   var KEY = "mrkit.sidebarHidden", CLS = "mr-sidebar-hidden", root = document.documentElement;
@@ -7,7 +7,7 @@
   function sync(btn) {
     var hidden = root.classList.contains(CLS);
     btn.setAttribute("aria-expanded", String(!hidden));
-    btn.title = hidden ? "Öğrenme Haritasını göster" : "Öğrenme Haritasını gizle";
+    btn.title = hidden ? "İçindekileri göster" : "İçindekileri gizle";
     btn.setAttribute("aria-label", btn.title);
     btn.querySelector("i").className = "bi " + (hidden ? "bi-layout-sidebar" : "bi-layout-sidebar-inset");
   }

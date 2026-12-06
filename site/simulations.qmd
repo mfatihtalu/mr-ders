@@ -1,5 +1,5 @@
 ---
-title: "Simülasyon Laboratuvarı"
+title: "Simülasyonlar"
 subtitle: "Tüm etkileşimli bileşenler tek sayfada"
 ---
 

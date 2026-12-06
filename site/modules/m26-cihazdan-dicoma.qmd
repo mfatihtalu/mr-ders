@@ -181,7 +181,7 @@ M20'deki tek satır, $\hat\rho = \text{ifft2c}(S)$, gerçek cihazda bir zincirdi
 | 9 | büyüklük, ölçek, DICOM | geri dönülmez |
 
 - **Birleştirme:** en basiti kanal görüntülerinin kareler toplamının köküdür (SoS); faz hizalı olmadığı için k-uzaylarını önce toplamak yıkıcı girişimle delikler açar. Bobin hassasiyetleri biliniyorsa ağırlıklı toplam gölgeyi de düzeltir.
-- **Büyüklük ve DICOM:** son adım fazı bilerek atar; görüntü 12–16 bitlik tamsayılara çevrilip TR, TE, α ve piksel ölçeğiyle birlikte DICOM'a yazılır (Akış, [7. aşama](../akis.qmd#a7)). 32 kanallı ham veri DICOM'un 128 katıdır; arşivlenen DICOM'dur. Faz ise atılmadan kullanılırsa kendi başına bir ölçümdür: alan haritası, akış hızı, su–yağ ayrımı.
+- **Büyüklük ve DICOM:** son adım fazı bilerek atar; görüntü 12–16 bitlik tamsayılara çevrilip TR, TE, α ve piksel ölçeğiyle birlikte DICOM'a yazılır (TümSüreç, [7. aşama](../akis.qmd#a7)). 32 kanallı ham veri DICOM'un 128 katıdır; arşivlenen DICOM'dur. Faz ise atılmadan kullanılırsa kendi başına bir ölçümdür: alan haritası, akış hızı, su–yağ ayrımı.
 
 <div class="mrsim" data-sim="pipeline" data-params='{"N":64,"sigma":0.05,"dc":3,"phi0":40,"phiE":25}'></div>
 
@@ -191,7 +191,7 @@ M20'deki tek satır, $\hat\rho = \text{ifft2c}(S)$, gerçek cihazda bir zincirdi
 ::: {.step}
 ### <span class="stepno">112</span> Nereye gidilir {#s112}
 
-Bu ders protondan T1-ağırlıklı görüntüye tek bir nedensellik zinciri kurdu ([Akış](../akis.qmd)). İleri konuların hiçbiri yeni bir fizik getirmez; her biri şu iki denklemden birinin bir tarafını değiştirir:
+Bu ders protondan T1-ağırlıklı görüntüye tek bir nedensellik zinciri kurdu ([TümSüreç](../akis.qmd)). İleri konuların hiçbiri yeni bir fizik getirmez; her biri şu iki denklemden birinin bir tarafını değiştirir:
 
 $$S(\mathbf k) = \int C\,\rho_w\,e^{-i2\pi\mathbf k\cdot\mathbf r}\,d\mathbf r,\qquad \rho_w = \rho\,f(T_1, T_2;\ TR, TE, \alpha)$$
 
@@ -206,7 +206,7 @@ $$S(\mathbf k) = \int C\,\rho_w\,e^{-i2\pi\mathbf k\cdot\mathbf r}\,d\mathbf r,\
 | MR spektroskopi | gradientsiz tek voksel FID'inin spektrumu: metabolitler | örnekleme |
 | derin öğrenmeyle rekonstrüksiyon | fizik modelini koruyup öğrenilmiş bir düzenlileştirici eklemek | çözme |
 
-Dersin bütün etkileşimli bileşenleri [Simülasyon Laboratuvarı](../simulations.qmd) sayfasında bir aradadır. Zinciri elinde tuttuğun sürece her yeni yöntemi bu üç sorudan biriyle yerine oturtabilirsin.
+Dersin bütün etkileşimli bileşenleri [Simülasyonlar](../simulations.qmd) sayfasında bir aradadır. Zinciri elinde tuttuğun sürece her yeni yöntemi bu üç sorudan biriyle yerine oturtabilirsin.
 :::
 
 **P8'in ve dersin çıktısı:** ideal T1w zincirine gerçek bir cihazın eklediği her şey (gürültü, frekans hataları, hızlandırma, donanım, çok kanallı rekonstrüksiyon) tek bir sinyal denkleminin terimleri olarak yerine oturur.

@@ -1,4 +1,4 @@
-"""curriculum.json -> site/harita.qmd (öğrenme haritası), site/simulations.qmd ve _quarto.yml kenar çubuğu.
+"""curriculum.json -> site/harita.qmd (İçindekiler), site/simulations.qmd ve _quarto.yml kenar çubuğu.
 
 curriculum.json, site/modules/*.qmd'den üretilir (adım yapısı: modül başına aşama şeridi,
 Girdi/Çıktı satırı, ardışık adım numaraları). Bu betik o haritadan gezinme sayfalarını kurar.
@@ -16,13 +16,13 @@ CHAIN = ("<span>proton</span><i>→</i><span>spin</span><i>→</i><span>μ</span
          "<span>gradient</span><i>→</i><span>spatial encoding</span><i>→</i><span>k‑uzayı</span><i>→</i><span>FFT</span>"
          "<i>→</i><span>görüntü</span><i>→</i><span>sekans</span><i>→</i><span>T1w</span>")
 
-L = ['---', 'title: "Öğrenme Haritası"', f'subtitle: "{total} adım · {len(mods)} modül · {len(c["parts"])} bölüm"', '---', '',
+L = ['---', 'title: "İçindekiler"', f'subtitle: "{total} adım · {len(mods)} modül · {len(c["parts"])} bölüm"', '---', '',
      '::: {.chain}', CHAIN, ':::', '',
      '**Nasıl çalışılır:** Her modül ölçüm zincirinin bir aşamasıdır. Üstteki şerit aşamayı, **Girdi/Çıktı** satırı modülün neyi alıp '
      'neyi ürettiğini gösterir. Adımlar sırayla okunur; şekiller ve *Dene:* satırlı simülasyonlar sonucu gözle doğrulamak içindir. '
      'Jupyter laboratuvarı (`notebooks/`) aynı hesapları `mrlab` ile yapar.', '',
      'Mimari ve tasarım ilkeleri: `ARCHITECTURE.md`. Sembol sözlüğü: [Semboller](symbols.qmd). '
-     'Tüm simülasyonlar tek sayfada: [Simülasyon Laboratuvarı](simulations.qmd).', '']
+     'Tüm simülasyonlar tek sayfada: [Simülasyonlar](simulations.qmd).', '']
 for p in c["parts"]:
     L += [f'## {p["id"]} · {p["title"]}', '', '| Modül | Adımlar | İçerik |', '|---|---|---|']
     for mid in p["modules"]:
@@ -45,7 +45,7 @@ sims = [("phasor", "e^{iθ} fazör"), ("vec3", "Vektörler, nokta/çapraz çarp�
         ("trajectory", "k‑uzayı doldurma stratejileri"), ("epi", "EPI: distortion, T₂* kaybı, ghost"), ("pipeline", "Rekonstrüksiyon pipeline"),
         ("contrast", "Sekans denklemi: T1w/T2w/PD, Ernst, steady‑state, IR"), ("t1wsim", "Uçtan uca T1w simülasyonu"),
         ("noise", "Gürültü, SNR, averaging, Rician")]
-S = ['---', 'title: "Simülasyon Laboratuvarı"', 'subtitle: "Tüm etkileşimli bileşenler tek sayfada"', '---', '',
+S = ['---', 'title: "Simülasyonlar"', 'subtitle: "Tüm etkileşimli bileşenler tek sayfada"', '---', '',
      'Her bileşen ilgili modülde adım bağlamıyla birlikte de yer alır; bu sayfa hızlı deney içindir.', '']
 for n, t in sims:
     S += [f'## `{n}` — {t}', '', f'<div class="mrsim" data-sim="{n}"></div>', '']

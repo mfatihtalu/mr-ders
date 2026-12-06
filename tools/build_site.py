@@ -19,8 +19,8 @@ QUARTO = shutil.which("quarto") or "quarto"
 
 STEPS = [
     ("İçindekiler, kenar çubuğu, simülasyon listesi", [PY, "tools/gen_index.py"], ROOT),
-    ("Akış sayfası", [PY, "tools/gen_akis.py"], ROOT),
-    ("Mana sayfası (giriş)", [PY, "tools/gen_mana.py"], ROOT),
+    ("TümSüreç sayfası", [PY, "tools/gen_akis.py"], ROOT),
+    ("Manâ sayfası (giriş)", [PY, "tools/gen_mana.py"], ROOT),
     ("Tutarlılık denetimi (müfredat, bağlantılar)", [PY, "tools/check_coverage.py"], ROOT),
     ("Quarto render", [QUARTO, "render"], ROOT / "site"),
     ("Sayfa denetimi (konsol, simülasyon, MathJax)", [PY, "tools/check_site.py"], ROOT),

@@ -1,5 +1,5 @@
 ---
-title: "Öğrenme Haritası"
+title: "İçindekiler"
 subtitle: "112 adım · 27 modül · 8 bölüm"
 ---
 
@@ -9,7 +9,7 @@ subtitle: "112 adım · 27 modül · 8 bölüm"
 
 **Nasıl çalışılır:** Her modül ölçüm zincirinin bir aşamasıdır. Üstteki şerit aşamayı, **Girdi/Çıktı** satırı modülün neyi alıp neyi ürettiğini gösterir. Adımlar sırayla okunur; şekiller ve *Dene:* satırlı simülasyonlar sonucu gözle doğrulamak içindir. Jupyter laboratuvarı (`notebooks/`) aynı hesapları `mrlab` ile yapar.
 
-Mimari ve tasarım ilkeleri: `ARCHITECTURE.md`. Sembol sözlüğü: [Semboller](symbols.qmd). Tüm simülasyonlar tek sayfada: [Simülasyon Laboratuvarı](simulations.qmd).
+Mimari ve tasarım ilkeleri: `ARCHITECTURE.md`. Sembol sözlüğü: [Semboller](symbols.qmd). Tüm simülasyonlar tek sayfada: [Simülasyonlar](simulations.qmd).
 
 ## P1 · Temeller: Matematik Dili
 

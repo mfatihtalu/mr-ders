@@ -1,7 +1,7 @@
 /* MR Ders Kiti — üst menüde hangi bağlantının aktif olduğunu düzeltir.
    Sitede tek bir kenar çubuğu var ve ilk öğesi harita.qmd; Quarto bu yüzden her sayfayı o çubuğa bağlı sayıp derleme sırasında
-   "Öğrenme Haritası"nı her sayfada aktif işaretler. Burada aktif bağlantı açılan sayfanın adresinden yeniden seçilir:
-   menüdeki bir sayfaysa kendi bağlantısı (giriş sayfası index = Mana), modül sayfasıysa (öğrenme haritasının parçası) "Öğrenme Haritası". */
+   "İçindekiler"i her sayfada aktif işaretler. Burada aktif bağlantı açılan sayfanın adresinden yeniden seçilir:
+   menüdeki bir sayfaysa kendi bağlantısı (giriş sayfası index = Manâ), modül sayfasıysa (içindekilerin parçası) "İçindekiler". */
 (function () {
   function norm(u) {
     return new URL(u, location.href).pathname.replace(/index\.html$/, "");
@@ -13,7 +13,7 @@
     links.forEach(function (a) {
       var p = norm(a.getAttribute("href"));   // Quarto bağlantıyı "../index.html" ya da "http://…/" olarak yazabilir
       if (p === here) pick = a;
-      if (/\/harita\.html$/.test(p)) map = a; // Öğrenme Haritası (harita.qmd)
+      if (/\/harita\.html$/.test(p)) map = a; // İçindekiler (harita.qmd)
     });
     if (!pick && /\/modules\//.test(location.pathname)) pick = map;
     links.forEach(function (a) {

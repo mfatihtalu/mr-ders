@@ -1,4 +1,4 @@
-"""Mana sayfasını (site/index.qmd: sitenin giriş sayfası) üretir.
+"""Manâ sayfasını (site/index.qmd: sitenin giriş sayfası) üretir.
 
 Düzen:
   tools/gen_mana.py        slayt çerçevesi (SVG başlık, âyet bandı, canvas yuvası) ve build(): slaytların sırası,
@@ -454,7 +454,7 @@ def main():
     slides = build()
     page = [
         "---",
-        'pagetitle: "Mana"',    # yalnız sekme adı ve arama; sayfada başlık bloğu yok
+        'pagetitle: "Manâ"',    # yalnız sekme adı ve arama; sayfada başlık bloğu yok
         "aliases:",             # eski adres (esma.html) bu sayfaya yönlenir
         "  - esma.html",
         "---",
