@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-t1'); if (!cv) return;
+  var cv = document.getElementById('mana-t1'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   // dokular: ad, T₁ (ms, 3 T), renk

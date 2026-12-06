@@ -77,11 +77,11 @@ GitHub'da durur.
 |---|---|---|
 | Modül ya da adım | `curriculum/curriculum.json` + `site/modules/` | içindekiler ve kenar çubuğu `gen_index.py` ile kendiliğinden üretilir |
 | Simülasyon | `site/assets/js/mrsim/` | Simülasyon Laboratuvarı sayfasında görünmesi için `tools/gen_index.py`'deki `sims` listesine de ekle |
-| Esmâ slaydı | `tools/esma/js/<ad>.js` + `tools/gen_esma.py` içindeki `build()` | sırayı `build()`'deki `add(...)` sırası belirler |
+| Mana slaydı | `tools/mana/js/<ad>.js` + `tools/gen_mana.py` içindeki `build()` | sırayı `build()`'deki `add(...)` sırası belirler |
 | Görsel | `site/assets/img/` | |
 
-Elle düzenlenmeyen, her yayında yeniden üretilen dosyalar: `site/index.qmd`, `site/simulations.qmd`,
-`site/akis.qmd`, `site/esma.qmd`. `site/_site/` depoya hiç girmez.
+Elle düzenlenmeyen, her yayında yeniden üretilen dosyalar: `site/index.qmd` (Mana, giriş sayfası), `site/harita.qmd`,
+`site/simulations.qmd`, `site/akis.qmd`. `site/_site/` depoya hiç girmez.
 
 ## Çalışma kopyasını Drive'dan çıkarmak (önerilir)
 

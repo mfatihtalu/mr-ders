@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-fourier'); if (!cv) return;
+  var cv = document.getElementById('mana-fourier'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI, N = 64, H = N / 2;
   var CT = new Float64Array(N), ST = new Float64Array(N);

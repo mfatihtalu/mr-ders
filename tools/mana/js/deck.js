@@ -1,9 +1,9 @@
 (function () {
-  var deck = document.getElementById('esma-deck'); if (!deck) return;
-  deck.classList.add('esma-js');
-  var slides = Array.prototype.slice.call(deck.querySelectorAll('.esma-slide'));
-  var cnt = deck.querySelector('.esma-count');
-  var prev = deck.querySelector('.esma-prev'), next = deck.querySelector('.esma-next');
+  var deck = document.getElementById('mana-deck'); if (!deck) return;
+  deck.classList.add('mana-js');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.mana-slide'));
+  var cnt = deck.querySelector('.mana-count');
+  var prev = deck.querySelector('.mana-prev'), next = deck.querySelector('.mana-next');
   var cur = -1;
   function idx(h) { for (var i = 0; i < slides.length; i++) if ('#' + slides[i].id === h) return i; return -1; }
   function go(i, keepHash) {
@@ -25,12 +25,12 @@
     b.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   deck.addEventListener('click', function (e) {
-    var b = e.target.closest('.esma-band'); if (b) { band(b); return; }
-    var g = e.target.closest('.esma-link'); if (g) follow(g);
+    var b = e.target.closest('.mana-band'); if (b) { band(b); return; }
+    var g = e.target.closest('.mana-link'); if (g) follow(g);
   });
   deck.addEventListener('keydown', function (e) {
     if (!e.target.closest || (e.key !== 'Enter' && e.key !== ' ')) return;
-    var b = e.target.closest('.esma-band'), g = e.target.closest('.esma-link');
+    var b = e.target.closest('.mana-band'), g = e.target.closest('.mana-link');
     if (b || g) { e.preventDefault(); e.stopPropagation(); if (b) band(b); else follow(g); }
   });
   document.addEventListener('keydown', function (e) {

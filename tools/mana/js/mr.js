@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-mr'); if (!cv) return;
+  var cv = document.getElementById('mana-mr'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var OM_E = TAU / 1.6, OM_M = TAU / 0.11;   // gösterimde Dünya'da bir tur 1.6 s, MR'da 0.11 s (gerçek oran 60 000)

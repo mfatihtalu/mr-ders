@@ -13,6 +13,8 @@ website:
   navbar:
     left:
       - href: index.qmd
+        text: Mana
+      - href: harita.qmd
         text: Öğrenme Haritası
       - href: symbols.qmd
         text: Semboller
@@ -20,13 +22,11 @@ website:
         text: Simülasyon Laboratuvarı
       - href: akis.qmd
         text: Akış
-      - href: esma.qmd
-        text: Esmâ
   sidebar:
     style: docked
     collapse-level: 1
     contents:
-      - index.qmd
+      - harita.qmd
       - section: "P1 · Temeller: Matematik Dili"
         contents:
           - modules/m00-matematiksel-temeller.qmd

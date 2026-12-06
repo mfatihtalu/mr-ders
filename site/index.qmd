@@ -1,135 +1,2551 @@
 ---
-title: "Öğrenme Haritası"
-subtitle: "112 adım · 27 modül · 8 bölüm"
+pagetitle: "Mana"
+aliases:
+  - esma.html
 ---
 
-::: {.chain}
-<span>proton</span><i>→</i><span>spin</span><i>→</i><span>μ</span><i>→</i><span>B₀</span><i>→</i><span>Zeeman</span><i>→</i><span>M₀</span><i>→</i><span>Larmor</span><i>→</i><span>RF/B₁</span><i>→</i><span>rezonans</span><i>→</i><span>Bloch</span><i>→</i><span>T₁/T₂/T₂*</span><i>→</i><span>sinyal</span><i>→</i><span>ADC</span><i>→</i><span>gradient</span><i>→</i><span>spatial encoding</span><i>→</i><span>k‑uzayı</span><i>→</i><span>FFT</span><i>→</i><span>görüntü</span><i>→</i><span>sekans</span><i>→</i><span>T1w</span>
-:::
+<!-- Bu sayfa tools/gen_mana.py ile üretilir; elle düzenleme. Metni ya da şekli betikte değiştir, yeniden çalıştır. -->
 
-**Nasıl çalışılır:** Her modül ölçüm zincirinin bir aşamasıdır. Üstteki şerit aşamayı, **Girdi/Çıktı** satırı modülün neyi alıp neyi ürettiğini gösterir. Adımlar sırayla okunur; şekiller ve *Dene:* satırlı simülasyonlar sonucu gözle doğrulamak içindir. Jupyter laboratuvarı (`notebooks/`) aynı hesapları `mrlab` ile yapar.
+```{=html}
+<div class="mana-deck" id="mana-deck">
+<div class="mana-slide" id="giris" data-title="Manyetik alan nasıl oluşur?">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Dünyada manyetik alan nasıl oluşur? Hareketli görsel: Dünya kendi ekseni etrafında döner; sıvı dış çekirdekte iç çekirdeğin yanında ısınan demir yükselir, dışta soğuyup çöker; bu döngüler Dünya ile birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya&#x27;yı sarar.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Dünyada manyetik alan nasıl oluşur?</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-geo" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="ruzgar" data-title="Güneş rüzgârını saptırır">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan Güneş rüzgârını nasıl saptırır? Hareketli görsel: Güneş&#x27;ten gelen yüklü parçacıklar Dünya&#x27;nın manyetik alanının önünde yavaşlar ve yanlardan dolaşır; alan gündüz tarafında sıkışır, gece tarafında uzun bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Manyetik alan Güneş rüzgârını nasıl saptırır?</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Âyeti göster ya da gizle">
+<rect x="582.0" y="34.0" width="350.0" height="30.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Gökyüzünü de korunmuş bir tavan yaptık.” (Enbiyâ 32)</text>
+</g></g>
+</svg>
+<canvas id="mana-wind" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h1" data-title="Protonları döndürür">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan protonları döndürür (presesyon). Hareketli görsel: denizdeki ve insan bedenindeki bütün protonlar Dünya&#x27;nın manyetik alanı etrafında aynı hızla yalpalar; yanda tek bir protonun yakın planı, ω = γB_Dünya denklemi ve saniyede yaklaşık 2100 tur. Denizde 1 milimetre küplük bir su küpü işaretli: içinde 6.7 × 10 üzeri 19 proton vardır. Âyet: Göklerdeki ve yerdeki her şey Allah&#x27;ı tespih eder (Saf 1).">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Manyetik alan protonları döndürür (presesyon)</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Âyeti göster ya da gizle">
+<rect x="570.0" y="34.0" width="362.0" height="30.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Göklerdeki ve yerdeki her şey Allah’ı tespih eder.” (Saf, 1)</text>
+</g></g>
+</svg>
+<canvas id="mana-proton" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h2" data-title="MR daha hızlı döndürür">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Güçlü mıknatıs (MR) protonları daha hızlı döndürür. Hareketli görsel: MR mıknatısının tünelinde yatan hastanın bedenindeki protonlar 3 teslalık B₀ alanı etrafında çok hızlı döner; yanda ω₀ = γB₀ denklemi, Dünya&#x27;nın alanında saniyede yaklaşık 2100 tur, MR&#x27;da saniyede yaklaşık 128 milyon tur: 60 000 kat hızlı.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Güçlü mıknatıs (MR) protonları daha hızlı döndürür</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-mr" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h3" data-title="Bobinde gerilim">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Dönen protonlar bobinde gerilim üretir (Faraday). Hareketli görsel: bedenin içinde protonların toplamı olan M oku döner; dışarıdaki bobin, M ona dönükken parlar; bobine bağlı ekranda dönüşle eş zamanlı bir sinüs gerilimi akar: içerideki dönüş dışarıda gerilim olarak okunur.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Dönen protonlar bobinde gerilim üretir (Faraday)</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-faraday" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h4" data-title="Milyonda 10 fazlalık">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Milyonda 10 fazlalık ölçülebilir bir sinyal doğurur. Hareketli görsel: solda bir doku parçası, üstünde MR&#x27;ın alıcı bobini ve ona bağlı bir ölçü aleti. Sağda dokudaki küçük bir bölgenin büyütülmüş kesiti: ısı protonları yukarı ve aşağı çırpındırır, yukarı ve aşağı bakanlar çift çift birbirini götürür; bu sırada ölçü aletinin ibresi sıfırda kalır. Milyonda yalnız 10 fazla yukarı bakan kalır, bunlar toplanınca tek bir M0 oku olur; bobin parlar ve ibre kalkar.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Milyonda 10 fazlalık ölçülebilir bir sinyal doğurur</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-m0" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h5" data-title="Rezonans">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="RF dalgası yalnız kendi frekansında protonları yatırır. Hareketli görsel: iki panelde aynı anda RF gönderilir; solda RF protonun frekansındadır ve M sarmal çizerek 90 derece yatırılır, sonra yatay düzlemde döner; sağda RF farklı frekanstadır ve M yalnız hafifçe titrer, yatmaz.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">RF dalgası yalnız kendi frekansında protonları yatırır</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-rez" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h6" data-title="Bloch denklemi">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Bloch denklemi M&#x27;nin her anını belirler. Hareketli görsel: üstte Bloch denklemi; birinci terim döndürür, ikinci terim M_xy&#x27;yi söndürür, üçüncü terim M_z&#x27;yi toparlar. Solda 90 derece darbeden sonra M dönerek sarmal çizer ve yukarı döner; yatay payı M_xy kısalır, dikey payı M_z uzar. Sağda M_xy&#x27;nin sönen salınımı ve M_z&#x27;nin toparlanma eğrisi aynı anda çizilir.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Bloch denklemi M'nin her anını belirler</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-bloch" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h7" data-title="Spin echo">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="180° darbe dağılan fazları yeniden toplar. Hareketli görsel: 90 derece darbeden sonra protonlar farklı hızlarda döndükleri için yatay düzlemde yelpaze gibi dağılır ve toplam sinyal (FID) söner; 180 derece darbe hepsini aynalar, hızlılar geride kalır ve TE anında hepsi yeniden aynı yöne gelir: echo. Sağda darbeler ve sinyal eş zamanlı çizilir.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">180° darbe dağılan fazları yeniden toplar</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-echo" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h8" data-title="Kısa TR, T₁ farkı">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Kısa TR, T₁ farkını parlaklık farkına çevirir. Hareketli görsel: RF&#x27;ten sonra yağ, beyaz cevher, gri cevher ve BOS&#x27;un boyuna mıknatıslanması farklı hızlarda toparlanır. Kısa TR&#x27;de (500 ms) okununca değerler çok farklıdır ve üstteki kesitte dokular belirgin ayrılır; uzun TR&#x27;de (2000 ms) hepsi büyük ölçüde toparlanmıştır, alttaki kesitte farklar azalır.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Kısa TR, T₁ farkını parlaklık farkına çevirir</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-t1" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h9" data-title="Gradient kodlama">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Gradient her zerreye bir adres verir. Hareketli görsel: önce gradient kapalıdır; her yerde alan aynıdır, kesitteki protonlar aynı hızda döner, sinyalleri aynıdır ve frekans ekseninde hepsi tek noktada toplanır, yerleri ayırt edilemez. Sonra gradient açılır; alan soldan sağa artar, protonlar soldan sağa giderek hızlanır, sinyallerinin frekansı artar ve her biri frekans ekseninde kendi yerine yayılır: her konumun kendi frekansı var.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Gradient her zerreye bir adres verir</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-grad" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h10" data-title="k-uzayı">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Her TR&#x27;de bir satır: Gy seçer, Gx tarar, ADC yazar. Hareketli görsel: solda bir TR&#x27;nin zamanlaması, sağda k-uzayı. 1) RF protonları yatırır, k-uzayındaki nokta merkezdedir. 2) Gy bu TR&#x27;nin basamağıyla açılıp satırı seçer, aynı anda ters Gx noktayı satırın soluna götürür; ADC kapalıdır, hiçbir hücreye yazılmaz. 3) Okuma Gx&#x27;i açıkken nokta satır boyunca kayar; ADC her örnekte sinyali ölçer ve o anki hücreye yazar. 4) Gradientler kapanır; sonraki TR&#x27;de Gy bir basamak değişir ve bir üst satır yazılır. 9 TR sonunda k-uzayı dolar.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Her TR'de bir satır: Gy seçer, Gx tarar, ADC yazar</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-kspace" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h11" data-title="Fourier">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Her k-hücresi bir desen; desenlerin toplamı görüntüdür. Hareketli görsel: solda k-uzayı; hücreler merkezden dışa doğru sırayla seçilir. Ortada seçilen hücrenin çizgi deseni; yönü ve sıklığı hücrenin yerinden gelir. Sağda o ana kadar eklenen desenlerin toplamı: önce bulanık bir leke, ince desenler eklendikçe keskin bir kesit görüntüsü belirir.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Her k-hücresi bir desen; desenlerin toplamı görüntüdür</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<canvas id="mana-fourier" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-slide" id="h12" data-title="Beş ilim, tek görüntü">
+<div class="mana-anim">
+<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Beş ayrı ilim tek bir görüntüde buluşur. Hareketli görsel: zincirin altı aşaması soldan sağa dizilidir: proton döner (Kuantum), milyonda 10 fazlalık (Termodinamik), RF yatırır (Dinamik), bobinde sinyal ve gradient adresi (Elektromanyetizma), k-uzayı dolar (Sinyal işleme). Bütün aşamalar aynı anda çalışır; zincirin sonunda tek bir kesit görüntüsü durur. Âyet: Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz (Fussilet 53).">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Beş ayrı ilim tek bir görüntüde buluşur</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Âyeti göster ya da gizle">
+<rect x="442.0" y="34.0" width="490.0" height="30.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz.” (Fussilet, 53)</text>
+</g></g>
+</svg>
+<canvas id="mana-unity" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
+</div>
+</div>
+<div class="mana-bar">
+<button type="button" class="mana-btn mana-prev" aria-label="Önceki sayfa">← Önceki</button>
+<div class="mana-mid"><span class="mana-count">1 / 15</span></div>
+<button type="button" class="mana-btn mana-next" aria-label="Sonraki sayfa">Sonraki →</button>
+</div>
+</div>
+<script>
+(function () {
+  var deck = document.getElementById('mana-deck'); if (!deck) return;
+  deck.classList.add('mana-js');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.mana-slide'));
+  var cnt = deck.querySelector('.mana-count');
+  var prev = deck.querySelector('.mana-prev'), next = deck.querySelector('.mana-next');
+  var cur = -1;
+  function idx(h) { for (var i = 0; i < slides.length; i++) if ('#' + slides[i].id === h) return i; return -1; }
+  function go(i, keepHash) {
+    i = Math.max(0, Math.min(slides.length - 1, i)); if (i === cur) return; cur = i;
+    slides.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    cnt.textContent = (i + 1) + ' / ' + slides.length;
+    if (!keepHash) history.replaceState(null, '', '#' + slides[i].id);
+  }
+  // ileri/geri döngülü: ilk sayfada "Önceki" son sayfaya, son sayfada "Sonraki" ilk sayfaya gider
+  function step(d) { var n = slides.length; go(((cur + d) % n + n) % n); }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  function follow(g) {
+    if (g.dataset.go) { var k = idx('#' + g.dataset.go); if (k >= 0) go(k); }
+    else if (g.dataset.href) location.href = g.dataset.href;
+  }
+  function band(b) {                       // alttaki İsimler şeridi: tıklayınca açılır, yine tıklayınca kapanır
+    var open = !b.classList.contains('open');
+    b.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  deck.addEventListener('click', function (e) {
+    var b = e.target.closest('.mana-band'); if (b) { band(b); return; }
+    var g = e.target.closest('.mana-link'); if (g) follow(g);
+  });
+  deck.addEventListener('keydown', function (e) {
+    if (!e.target.closest || (e.key !== 'Enter' && e.key !== ' ')) return;
+    var b = e.target.closest('.mana-band'), g = e.target.closest('.mana-link');
+    if (b || g) { e.preventDefault(); e.stopPropagation(); if (b) band(b); else follow(g); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return;
+    var k = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (k) { step(k); e.preventDefault(); }
+    else if (e.key === 'Home') { go(0); e.preventDefault(); }
+    else if (e.key === 'End') { go(slides.length - 1); e.preventDefault(); }
+  });
+  window.addEventListener('hashchange', function () { var k = idx(location.hash); if (k >= 0) go(k, true); });
+  var x0 = null;
+  deck.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+  var k0 = idx(location.hash); go(k0 < 0 ? 0 : k0, k0 < 0);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-geo'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, CX = 452, CY = 254, R = 146;
+  var D2R = Math.PI / 180, TAU = 2 * Math.PI;
+  var TILT = 23.4 * D2R, ELEV = 13 * D2R, MAGT = 10 * D2R;
+  var cT = Math.cos(TILT), sT = Math.sin(TILT), cE = Math.cos(ELEV), sE = Math.sin(ELEV);
+  var cM = Math.cos(MAGT), sM = Math.sin(MAGT);
+  var WE = TAU / 18;                         // Dünya: bir tur 18 s; iç çekirdek ve alan da bu hızla döner
+  var RI = 0.22, RO = 0.55;                  // iç çekirdek, dış çekirdek (Dünya yarıçapı birimi)
 
-Mimari ve tasarım ilkeleri: `ARCHITECTURE.md`. Sembol sözlüğü: [Semboller](symbols.qmd). Tüm simülasyonlar tek sayfada: [Simülasyon Laboratuvarı](simulations.qmd).
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-## P1 · Temeller: Matematik Dili
+  // gövde (y: dönme ekseni) -> ekran: önce eksen etrafında dönme, sonra hafif yukarıdan bakış, sonra eksen eğikliği
+  var P = [0, 0, 0];
+  function proj(x, y, z, th) {
+    var c = Math.cos(th), s = Math.sin(th);
+    var x1 = x * c + z * s, z1 = -x * s + z * c;
+    var y2 = y * cE - z1 * sE, z2 = y * sE + z1 * cE;
+    var x3 = x1 * cT + y2 * sT, y3 = -x1 * sT + y2 * cT;
+    P[0] = CX + x3 * R; P[1] = CY - y3 * R; P[2] = z2; return P;
+  }
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M00 · Matematiksel Temeller: Vektörler ve Kompleks Sayılar](modules/m00-matematiksel-temeller.qmd) | 001–007 (7) | Vektör: üç sayı, bir ok … Gerçek sinyal iki oktur; Fourier bu yüzden kompleks |
-| [M01 · Kalkülüs ve Diferansiyel Denklemlere Hazırlık](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd) | 008–014 (7) | Fonksiyon, türev ve diferansiyel denklem … dz/dt = a·z: sönme, dönme, spiral |
-| [M02 · Atomdan görüntüye MR problemi](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd) | 015–016 (2) | Protondan görüntüye tek zincir … Spin, moment, manyetizasyon, sinyal: dört ayrı basamak |
+  // kara: kaba kıta sınırları (boylam, enlem)
+  var POLY = [
+    [-168,66,-156,71,-130,70,-110,73,-90,72,-80,68,-75,62,-65,60,-60,52,-55,48,-66,44,-70,42,-76,38,-76,35,-81,31,-80,26,-82,25,-83,29,-90,30,-97,27,-97,22,-92,18,-88,16,-84,11,-80,8,-78,8,-83,10,-87,13,-92,15,-97,16,-105,20,-110,24,-112,29,-117,32,-121,35,-124,40,-124,47,-128,51,-133,56,-140,60,-150,61,-158,58,-165,61],
+    [-80,8,-77,1,-81,-4,-79,-10,-76,-14,-71,-18,-70,-24,-72,-32,-73,-40,-75,-50,-70,-55,-66,-55,-68,-50,-65,-45,-62,-39,-57,-36,-53,-33,-48,-26,-41,-22,-39,-15,-35,-8,-35,-5,-41,-2,-50,0,-52,4,-58,7,-62,10,-68,11,-73,11,-77,9],
+    [-17,21,-16,15,-17,12,-13,8,-8,4,-2,5,5,6,9,4,10,1,9,-3,12,-6,13,-12,12,-18,15,-27,18,-33,20,-35,26,-34,31,-29,33,-25,35,-21,40,-16,41,-11,39,-5,42,-1,46,2,51,11,44,11,43,13,39,16,37,20,35,24,33,28,32,31,25,32,20,31,15,32,11,33,10,37,3,37,-2,35,-6,36,-10,30,-13,27],
+    [-10,36,-9,43,-2,44,-5,48,0,50,5,53,8,57,5,62,12,66,20,70,30,71,40,68,45,68,55,70,70,73,80,73,95,76,110,77,130,72,140,72,160,70,170,68,180,66,178,62,163,60,160,55,156,51,150,59,143,59,140,54,136,47,130,42,127,38,126,35,122,31,121,28,117,23,110,21,108,16,109,12,105,9,103,10,100,13,99,8,102,3,104,1,101,3,98,8,98,16,94,17,92,22,87,21,80,15,77,8,73,17,72,21,67,24,62,25,57,26,56,24,59,22,55,17,52,16,45,13,43,15,39,21,35,28,34,31,35,36,30,36,27,37,26,40,23,40,22,37,20,40,19,42,16,43,13,45,12,44,15,40,16,38,12,38,10,44,7,43,3,43,0,41,-1,37,-5,36],
+    [114,-22,114,-26,115,-34,118,-35,124,-34,131,-31,137,-33,140,-38,146,-39,150,-37,153,-32,153,-25,146,-19,145,-15,142,-11,141,-17,136,-12,131,-12,127,-14,122,-18],
+    [-73,78,-60,82,-30,83,-20,80,-20,72,-25,68,-40,65,-43,60,-50,62,-54,67,-58,75],
+    [-6,50,-5,58,-2,58,1,52], [130,31,135,34,141,38,142,45,140,42,136,36,130,33],
+    [44,-25,47,-25,50,-15,49,-12,44,-17], [109,1,114,4,118,6,119,1,116,-4,110,-3],
+    [95,5,98,4,106,-6,102,-4], [131,-1,141,-3,150,-10,141,-9,134,-4],
+    [166,-46,172,-41,178,-38,174,-41,168,-47], [-24,64,-14,64,-15,66,-22,66]
+  ];
+  function inPoly(x, y, p) {
+    var inside = false;
+    for (var i = 0, j = p.length - 2; i < p.length; j = i, i += 2) {
+      var xi = p[i], yi = p[i + 1], xj = p[j], yj = p[j + 1];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function isLand(lon, lat) {
+    if (lat < -70 + 3 * Math.sin(3 * lon * D2R)) return true;
+    for (var k = 0; k < POLY.length; k++) if (inPoly(lon, lat, POLY[k])) return true;
+    return false;
+  }
+  function fib(n) {
+    var a = [], ga = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < n; i++) {
+      var y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), ph = i * ga;
+      a.push(r * Math.sin(ph), y, r * Math.cos(ph));
+    }
+    return a;
+  }
+  var land = [], all = fib(9000);
+  for (var i = 0; i < all.length; i += 3) {
+    var lat = Math.asin(all[i + 1]) / D2R, lon = Math.atan2(all[i], all[i + 2]) / D2R;
+    if (isLand(lon, lat)) land.push(all[i], all[i + 1], all[i + 2]);
+  }
+  // sıvı dış çekirdek: konveksiyon döngüleri. İç çekirdeğin yanında ısınan demir dışarı yükselir, dışta soğur ve
+  // geri çöker. Döngüler dört meridyen yarı-düzleminde, her birinde kuzey ve güney olmak üzere ikişer tane; sıcak kol
+  // ekvatorda yükselir, soğuk kol kutba yakın çöker. Dünya'nın dönmesi döngüleri hafifçe burar (düzlem dışı kayma).
+  // Döngüler Dünya ile birlikte döner (gövde koordinatı).
+  var NL = 8, RM = (RI + RO) / 2, AR = 0.125, PER = 7;
+  var LOOPS = [];
+  for (var lq = 0; lq < NL; lq++) {
+    var north = lq % 2 === 0;
+    LOOPS.push({ ph: Math.floor(lq / 2) * TAU / 4 + 0.35, tm: (north ? 50 : 130) * D2R, at: 37 * D2R, sg: north ? -1 : 1 });
+  }
+  function spow(v, e) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), e); }
+  var Q = [0, 0, 0];
+  function loopPos(L, u, j) {           // u: döngü üzerindeki konum (0–1), j: bant içindeki kayma
+    var a = TAU * u, r = RM - (AR + j) * spow(Math.cos(a), 0.6), th = L.tm + L.sg * (L.at + j) * spow(Math.sin(a), 0.6);
+    var ph = L.ph + 0.22 * Math.sin(a);                         // dönmenin burması
+    var st = Math.sin(th);
+    Q[0] = r * st * Math.sin(ph); Q[1] = r * Math.cos(th); Q[2] = r * st * Math.cos(ph); return Q;
+  }
+  function heat(u) { return 0.5 + 0.5 * Math.cos(TAU * (u - 0.62)); }   // 1: sıcak (yükselen kol), 0: soğuk
+  var rnd = rng(11), PT = [];
+  for (var k = 0; k < NL * 34; k++) PT.push({ L: LOOPS[k % NL], u0: rnd(), j: (rnd() - 0.5) * 0.05 });
+  function loopLines(th, front) {                               // döngülerin soluk yolu
+    ctx.lineWidth = 1; ctx.strokeStyle = front ? 'rgba(255,220,160,0.22)' : 'rgba(255,200,140,0.10)';
+    for (var lq = 0; lq < NL; lq++) {
+      ctx.beginPath(); var on = false;
+      for (var q = 0; q <= 64; q++) {
+        var c = loopPos(LOOPS[lq], q / 64, 0); proj(c[0], c[1], c[2], th);
+        if ((P[2] >= 0) === front) { if (on) ctx.lineTo(P[0], P[1]); else ctx.moveTo(P[0], P[1]); on = true; } else on = false;
+      }
+      ctx.stroke();
+    }
+  }
+  function flowColor(h, a) {                                     // sıcak: açık sarı, soğuk: koyu turuncu-kırmızı
+    return 'rgba(' + Math.round(205 + 50 * h) + ',' + Math.round(55 + 190 * h) + ',' + Math.round(40 + 165 * h) + ',' + a.toFixed(3) + ')';
+  }
 
-## P2 · Spin, Manyetik Moment ve Denge Manyetizasyonu
+  // manyetik alan çizgileri (dipol, ekseni dönme ekseninden 10° sapık; Dünya ile birlikte döner)
+  var FL = [];
+  [1.5, 2.05, 2.75].forEach(function (Lv) {
+    for (var q = 0; q < 6; q++) {
+      var pm = q * Math.PI / 3 + 0.35, t0 = Math.asin(1 / Math.sqrt(Lv)), pts = [];
+      for (var j = 0; j <= 90; j++) {
+        var th = (Math.PI - t0) - (Math.PI - 2 * t0) * j / 90;      // güney yarımküreden kuzeye
+        var r = Lv * Math.sin(th) * Math.sin(th);
+        var xm = r * Math.sin(th) * Math.cos(pm), ym = r * Math.cos(th), zm = r * Math.sin(th) * Math.sin(pm);
+        pts.push(xm * cM + ym * sM, -xm * sM + ym * cM, zm);
+      }
+      FL.push(pts);
+    }
+  });
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M03 · Atomdan Hidrojen Çekirdeğine](modules/m03-atomdan-hidrojen-cekirdegine.qmd) | 017–019 (3) | Ne ölçüyoruz: hidrojen çekirdeği … Ölçünce yalnız iki sonuç: ↑ ya da ↓ |
-| [M04 · Manyetik Moment ve Spin: Fiziksel Sezgi](modules/m04-manyetik-moment-ve-spin.qmd) | 020–024 (5) | Eğik ok: ölçüm olasılığı … Sinyal: dönen dik pay bobinde gerilim üretir |
-| [M05 · Manyetik Alan B₀ ve Zeeman Fiziği](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd) | 025–028 (4) | B₀ ve iki enerji seviyesi … M₀ neye bağlı: alan ve proton yoğunluğu |
-| [M06 · Larmor Frekansı ve Presesyon](modules/m06-larmor-frekansi-ve-presesyon.qmd) | 029–031 (3) | Bilgi yavaş değişimde: taşıyıcı ve zarf … Frekans farkı: dönen çerçevede yavaş dönme ve faz |
-| [M07 · Çok Sayıda Spin ve Faz Dağılımı](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd) | 032–034 (3) | Enine manyetizasyon: dik payları dört adımda toplamak … Faz dağılması |
+  var srnd = rng(5), STARS = [];
+  for (var k2 = 0; k2 < 150; k2++) STARS.push([srnd() * W0, srnd() * H0, 0.4 + srnd() * 1.1, srnd() * TAU, 0.5 + srnd() * 1.5]);
 
-## P3 · Uyarma ve Dinamik: RF, Bloch, Relaxation
+  function fieldPass(th, t, front) {
+    ctx.lineWidth = 1.2;
+    for (var f = 0; f < FL.length; f++) {
+      var pts = FL[f], prevX = 0, prevY = 0, prevZ = 0;
+      ctx.beginPath();
+      for (var j = 0; j < pts.length; j += 3) {
+        proj(pts[j], pts[j + 1], pts[j + 2], th);
+        if (j > 0 && ((prevZ + P[2] >= 0) === front)) { ctx.moveTo(prevX, prevY); ctx.lineTo(P[0], P[1]); }
+        prevX = P[0]; prevY = P[1]; prevZ = P[2];
+      }
+      ctx.strokeStyle = front ? 'rgba(125,200,255,0.42)' : 'rgba(125,200,255,0.16)';
+      ctx.stroke();
+      // çizginin tepesinde yerinde duran bir yön oku (güneyden kuzeye); çizgiyle birlikte döner, çizgi boyunca kaymaz
+      var jm = 45 * 3, a0 = proj(pts[jm - 3], pts[jm - 2], pts[jm - 1], th).slice(), a1 = proj(pts[jm + 3], pts[jm + 4], pts[jm + 5], th).slice();
+      var am = proj(pts[jm], pts[jm + 1], pts[jm + 2], th);
+      if ((am[2] >= 0) === front) {
+        var ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), sz = front ? 6.5 : 4.5;
+        ctx.fillStyle = front ? 'rgba(190,230,255,0.9)' : 'rgba(190,230,255,0.3)';
+        ctx.beginPath();
+        ctx.moveTo(am[0] + sz * Math.cos(ang), am[1] + sz * Math.sin(ang));
+        ctx.lineTo(am[0] + sz * Math.cos(ang + 2.5), am[1] + sz * Math.sin(ang + 2.5));
+        ctx.lineTo(am[0] + sz * Math.cos(ang - 2.5), am[1] + sz * Math.sin(ang - 2.5));
+        ctx.fill();
+      }
+    }
+  }
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M08 · RF Alanı B₁ ve Rezonans](modules/m08-rf-alani-b1-ve-rezonans.qmd) | 035–040 (6) | B₁: B₀'a dik, Larmor frekansında dönen zayıf alan … Bant genişliği ve seçici darbe |
-| [M09 · Bloch Denklemlerine Giriş](modules/m09-bloch-denklemlerine-giris.qmd) | 041–043 (3) | Bloch denklemi: döndür ve dengeye çek … Bloch denklemini sayısal çözmek |
-| [M10 · 90° ve 180° Pulse Sonrası Dinamikler](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd) | 044–047 (4) | Darbeden sonra: başlangıç ve genel çözüm … T₁ ve T₂ yan yana |
-| [M11 · T1 Relaxation](modules/m11-t1-relaxation.qmd) | 048–051 (4) | T₁'in ölçeği: %63, %95, 5T₁ … T₁ haritası ile T1-ağırlıklı görüntü farklıdır |
-| [M12 · T2 ve T2* Relaxation](modules/m12-t2-ve-t2-relaxation.qmd) | 052–054 (3) | T₂: dik payın geri alınamaz kaybı … FID T₂* ile söner; echo T₂'yi kurtarır |
+  function axisSeg(y0, y1, style, dash) {
+    var a = proj(0, y0, 0, 0).slice(), b = proj(0, y1, 0, 0);
+    ctx.strokeStyle = style; ctx.lineWidth = 1.4; ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+  }
 
-## P4 · Sinyal, Örnekleme ve Echo
+  function draw(t) {
+    var th = WE * t;
+    // uzay
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#060b1e'); g.addColorStop(1, '#0d1938');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    for (var k = 0; k < STARS.length; k++) {
+      var s = STARS[k];
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * s[4] + s[3]))).toFixed(3) + ')';
+      ctx.fillRect(s[0], s[1], s[2], s[2]);
+    }
+    // arka: alan çizgileri, eksenin güney ucu
+    fieldPass(th, t, false);
+    axisSeg(-1.5, -1.0, 'rgba(255,255,255,0.35)', [5, 5]);
+    // gezegen gövdesi
+    var b = ctx.createRadialGradient(CX - 0.35 * R, CY - 0.4 * R, 0.1 * R, CX, CY, R);
+    b.addColorStop(0, '#16305e'); b.addColorStop(1, '#081430');
+    ctx.fillStyle = b; ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.fill();
+    // arka yüzdeki karalar (gövdenin içinden soluk)
+    ctx.fillStyle = 'rgba(120,190,140,0.10)';
+    for (var i = 0; i < land.length; i += 3) {
+      proj(land[i], land[i + 1], land[i + 2], th);
+      if (P[2] < 0) ctx.fillRect(P[0] - 0.8, P[1] - 0.8, 1.6, 1.6);
+    }
+    // manto
+    var m = ctx.createRadialGradient(CX, CY, RO * R, CX, CY, 0.98 * R);
+    m.addColorStop(0, 'rgba(190,70,35,0.55)'); m.addColorStop(0.55, 'rgba(140,45,35,0.30)'); m.addColorStop(1, 'rgba(70,25,40,0.05)');
+    ctx.fillStyle = m; ctx.beginPath(); ctx.arc(CX, CY, 0.98 * R, 0, TAU); ctx.fill();
+    // sıvı dış çekirdek: parlayan hacim
+    var o = ctx.createRadialGradient(CX, CY, RI * R, CX, CY, RO * R);
+    o.addColorStop(0, 'rgba(255,175,70,0.62)'); o.addColorStop(0.7, 'rgba(235,105,30,0.42)'); o.addColorStop(1, 'rgba(200,60,25,0.2)');
+    ctx.save(); ctx.shadowColor = 'rgba(255,140,40,0.6)'; ctx.shadowBlur = 22;
+    ctx.fillStyle = o; ctx.beginPath(); ctx.arc(CX, CY, RO * R, 0, TAU); ctx.fill(); ctx.restore();
+    // akış: önce arkadakiler, iç çekirdek, sonra öndekiler
+    var front = [];
+    loopLines(th, false);
+    ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (var k3 = 0; k3 < PT.length; k3++) {                  // iz: döngü boyunca beş anlık konum
+      var p = PT[k3], tr = [], u = 0;
+      for (var e = 4; e >= 0; e--) {
+        var te = t - 0.1 * e; u = ((p.u0 + te / PER) % 1 + 1) % 1;
+        var cc = loopPos(p.L, u, p.j); proj(cc[0], cc[1], cc[2], WE * te); tr.push(P[0], P[1]);
+      }
+      if (P[2] >= 0) { front.push(tr, P[2], heat(u)); continue; }
+      ctx.strokeStyle = flowColor(heat(u), 0.32);
+      ctx.beginPath(); ctx.moveTo(tr[0], tr[1]);
+      for (var e2 = 2; e2 < tr.length; e2 += 2) ctx.lineTo(tr[e2], tr[e2 + 1]);
+      ctx.stroke();
+    }
+    // katı iç çekirdek: pürüzsüz; Dünya ile aynı hızda döndüğü için ayrıca hareket etmez
+    var ic = ctx.createRadialGradient(CX - 0.35 * RI * R, CY - 0.4 * RI * R, 1, CX, CY, RI * R);
+    ic.addColorStop(0, '#fffbe6'); ic.addColorStop(0.45, '#ffd75a'); ic.addColorStop(1, '#d9901c');
+    ctx.save(); ctx.shadowColor = 'rgba(255,230,140,0.9)'; ctx.shadowBlur = 18;
+    ctx.fillStyle = ic; ctx.beginPath(); ctx.arc(CX, CY, RI * R, 0, TAU); ctx.fill(); ctx.restore();
+    loopLines(th, true);
+    ctx.lineWidth = 2;
+    for (var f2 = 0; f2 < front.length; f2 += 3) {
+      var q2 = front[f2];
+      ctx.strokeStyle = flowColor(front[f2 + 2], 0.6 + 0.4 * front[f2 + 1]);
+      ctx.beginPath(); ctx.moveTo(q2[0], q2[1]);
+      for (var e3 = 2; e3 < q2.length; e3 += 2) ctx.lineTo(q2[e3], q2[e3 + 1]);
+      ctx.stroke();
+    }
+    // eksen gövdenin içinden
+    axisSeg(-1.0, 1.0, 'rgba(255,255,255,0.22)', [4, 5]);
+    // okyanus kabuğu: camsı mavi, kenarda koyulaşır
+    var sh = ctx.createRadialGradient(CX, CY, 0.55 * R, CX, CY, R);
+    sh.addColorStop(0, 'rgba(40,110,210,0.10)'); sh.addColorStop(0.8, 'rgba(45,120,220,0.30)'); sh.addColorStop(1, 'rgba(90,170,255,0.55)');
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.fill();
+    // ön yüzdeki karalar
+    for (var i3 = 0; i3 < land.length; i3 += 3) {
+      proj(land[i3], land[i3 + 1], land[i3 + 2], th);
+      if (P[2] >= 0) {
+        ctx.fillStyle = 'rgba(150,215,150,' + (0.25 + 0.7 * P[2]).toFixed(3) + ')';
+        ctx.fillRect(P[0] - 1.1, P[1] - 1.1, 2.2, 2.2);
+      }
+    }
+    // ışık ve atmosfer
+    var lg = ctx.createLinearGradient(CX - R, CY - R, CX + R, CY + R);
+    lg.addColorStop(0, 'rgba(255,255,255,0.10)'); lg.addColorStop(0.55, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(0,0,20,0.35)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.fill();
+    ctx.save(); ctx.shadowColor = 'rgba(120,190,255,0.9)'; ctx.shadowBlur = 16;
+    ctx.strokeStyle = 'rgba(150,205,255,0.7)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(CX, CY, R + 0.5, 0, TAU); ctx.stroke(); ctx.restore();
+    // ön: eksenin kuzey ucu, dönüş yönü, alan çizgileri
+    axisSeg(1.0, 1.55, 'rgba(255,255,255,0.75)', [5, 5]);
+    var ry = 1.32, rr2 = 0.2, a0 = -0.6, a1 = a0 + 1.6 * Math.PI;
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var q = 0; q <= 48; q++) {
+      var a = a0 + (a1 - a0) * q / 48; proj(rr2 * Math.sin(a), ry, rr2 * Math.cos(a), 0);
+      if (q === 0) ctx.moveTo(P[0], P[1]); else ctx.lineTo(P[0], P[1]);
+    }
+    ctx.stroke();
+    var e1 = proj(rr2 * Math.sin(a1 - 0.25), ry, rr2 * Math.cos(a1 - 0.25), 0).slice(), e2 = proj(rr2 * Math.sin(a1), ry, rr2 * Math.cos(a1), 0);
+    var ang = Math.atan2(e2[1] - e1[1], e2[0] - e1[0]);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.beginPath();
+    ctx.moveTo(e2[0] + 6 * Math.cos(ang), e2[1] + 6 * Math.sin(ang));
+    ctx.lineTo(e2[0] + 6 * Math.cos(ang + 2.5), e2[1] + 6 * Math.sin(ang + 2.5));
+    ctx.lineTo(e2[0] + 6 * Math.cos(ang - 2.5), e2[1] + 6 * Math.sin(ang - 2.5)); ctx.fill();
+    var ad = th % TAU; proj(rr2 * Math.sin(ad), ry, rr2 * Math.cos(ad), 0);
+    ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.arc(P[0], P[1], 2.4, 0, TAU); ctx.fill();
+    fieldPass(th, t, true);
+  }
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M13 · MR Sinyalinin Fiziksel Oluşumu](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd) | 055–059 (5) | Bobin: dönen dik pay gerilim üretir … Ham veri: gürültülü FID ve SNR |
-| [M14 · ADC, Sampling ve Dijital Sinyal](modules/m14-adc-sampling-ve-dijital-sinyal.qmd) | 060–063 (4) | ADC: her Δt'de bir sayı … Okuma süresi, çözünürlük, bant genişliği |
-| [M15 · Spin Echo ve Echo Kavramı](modules/m15-spin-echo-ve-echo-kavrami.qmd) | 064–067 (4) | Spin echo sırası: 90° → 180° → echo … TE düğmesi: T₂ ağırlığı |
+  var t0 = null, scale = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) return;                    // slayt görünmüyorsa çizme
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    scale = cv.width / W0;
+    if (t0 === null) t0 = now;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-wind'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, EX = 585, EY = 248, S = 12.5;       // alan GEO_BOX ile aynı; Dünya merkezi (px), ölçek (px / Dünya yarıçapı)
+  var TAU = 2 * Math.PI, RE = 1.5;                               // Dünya çizimde 1.5 birim (görünsün diye büyütüldü)
+  var A = 10;                                                    // manyetopozun burnu: 10 Dünya yarıçapı
+  var U = 9;                                                     // rüzgâr hızı (birim / s)
+  function sx(x) { return EX + x * S; }
+  function sy(y) { return EY - y * S; }
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-## P5 · Uzamsal Kodlama ve k-Uzayı
+  // manyetopoz: düzgün akış + kaynak (Rankine yarı-cismi). Gündüz yönünden açı p (0: Güneş'e bakan burun).
+  function Rmp(p) { return p < 1e-4 ? A : A * p / Math.sin(p); }
+  function Rbs(p) { return 13 * Math.pow(p < 1e-4 ? 1 : p / Math.sin(p), 1.25); }   // yay şoku
+  function inside(x, y) {                                        // manyetosferin içinde mi?
+    var r = Math.hypot(x, y), p = Math.atan2(Math.abs(y), -x);
+    return p < Math.PI - 1e-3 && r < Rmp(p);
+  }
+  function vel(x, y) {                                           // yarı-cisim etrafında potansiyel akış
+    var r2 = x * x + y * y + 1e-6;
+    return [U * (1 + A * x / r2), U * (A * y / r2)];
+  }
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M16 · Gradient Manyetik Alanları](modules/m16-gradient-manyetik-alanlari.qmd) | 068–071 (4) | Gradient: alanı konuma göre eğmek … Donanım sınırları: slew rate ve dB/dt |
-| [M17 · Spatial Encoding](modules/m17-spatial-encoding.qmd) | 072–076 (5) | Dilim seçme: B_z açıkken seçici B₁ darbesi … Gradient echo: satırın ortasında k = 0 |
-| [M18 · k‑Space](modules/m18-k-space.qmd) | 077–081 (5) | k-uzayı görüntü değildir: her hücre bir desen … Satır sırası: merkez ne zaman alınır? |
+  // alan çizgileri (birim: Dünya yarıçapı; x gece tarafına doğru +, y kuzey +)
+  var LINES = [];                                               // {pts:[x,y,...], ax, ay, ang}
+  function closed(L, side) {
+    var l0 = Math.acos(Math.sqrt(RE / L)), pts = [];
+    for (var k = 0; k <= 60; k++) {
+      var lam = -l0 + 2 * l0 * k / 60, r = L * Math.cos(lam) * Math.cos(lam), x, y;
+      if (side < 0) {                                            // gündüz: burunda sıkışır
+        var p = Math.abs(lam), Rm = 0.93 * Rmp(p), rc = r / Math.pow(1 + Math.pow(r / Rm, 3), 1 / 3);
+        x = -rc * Math.cos(lam); y = rc * Math.sin(lam);
+      } else {                                                   // gece: kuyruğa doğru uzar
+        x = r * Math.cos(lam) * (1 + 0.012 * Math.min(L, 9) * Math.min(L, 9)); y = r * Math.sin(lam);
+      }
+      pts.push(x, y);
+    }
+    return pts;
+  }
+  [2.4, 3.4, 4.8, 6.6, 9.0, 12.5].forEach(function (L, n) {     // yön oku yalnız dış çizgilerde (kalabalık olmasın)
+    [-1, 1].forEach(function (side) { LINES.push({ pts: closed(L, side), arrow: n >= 3 ? 30 : -1, dir: 1 }); });
+  });
+  function bez(p0, p1, p2, p3) {
+    var pts = [];
+    for (var k = 0; k <= 60; k++) {
+      var t = k / 60, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+      pts.push(a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]);
+    }
+    return pts;
+  }
+  [[75, 5.6], [83, 8.0], [91, 10.5], [99, 13.0]].forEach(function (o) {   // açık çizgiler: kutup başlığından kuyruğa
+    [1, -1].forEach(function (ns) {
+      var al = o[0] * Math.PI / 180, cx = Math.cos(al), cy = Math.sin(al) * ns;
+      var pts = bez([RE * cx, RE * cy], [4.6 * cx, 4.6 * cy], [8, o[1] * ns], [34, o[1] * 1.12 * ns]);
+      LINES.push({ pts: pts, arrow: 36, dir: ns > 0 ? -1 : 1 });  // kuzey lobu Dünya'ya, güney lobu Dünya'dan
+    });
+  });
 
-## P6 · Fourier, Rekonstrüksiyon ve Radon/CT
+  // Güneş rüzgârı
+  var rnd = rng(3), WP = [], NW = 320;
+  function spawn(p, first) {
+    p.x = (first ? -46 + rnd() * 70 : -46 + rnd() * 3); p.y = (rnd() * 2 - 1) * 21; p.b = 0.6 + 0.4 * rnd();
+    if (inside(p.x, p.y)) p.x = -46;
+  }
+  for (var k = 0; k < NW; k++) { var p = {}; spawn(p, true); WP.push(p); }
+  function stepWind(dt) {
+    for (var i = 0; i < WP.length; i++) {
+      var p = WP[i];
+      for (var sub = 0; sub < 3; sub++) {
+        var v = vel(p.x, p.y), h = dt / 3, nx = p.x + v[0] * h, ny = p.y + v[1] * h;
+        if (inside(nx, ny)) {                                   // sınırdan içeri girmesin: dışa it
+          var pp = Math.atan2(Math.abs(ny), -nx), rr = Rmp(pp) * 1.01;
+          nx = -rr * Math.cos(pp); ny = rr * Math.sin(pp) * (ny < 0 ? -1 : 1);
+        }
+        p.x = nx; p.y = ny;
+      }
+      if (sx(p.x) > W0 + 10 || Math.abs(sy(p.y) - H0 / 2) > H0 / 2 + 20) spawn(p, false);
+    }
+  }
+  for (var w0 = 0; w0 < 600; w0++) stepWind(1 / 60);            // açılışta dengeye otursun (geçici yığılma olmasın)
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M19 · Fourier Dönüşümüne Giriş](modules/m19-fourier-donusumune-giris.qmd) | 082–087 (6) | Fourier fikri: sinyal = dönen fazörlerin toplamı … İki boyut; büyüklük “ne kadar”, faz “nerede” |
-| [M20 · k‑Space → Image Reconstruction](modules/m20-k-space-image-reconstruction.qmd) | 088–093 (6) | Rekonstrüksiyon: ρ̂ = ifft2c(S) … Hareket ve faz tutarsızlığı: hayaletler |
-| [M21 · Radon Dönüşümü ve CT ile Karşılaştırma](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd) | 094–097 (4) | Radon dönüşümü: projeksiyon ve sinogram … Radyal MRI: MRI'nın kendi sinogramı |
+  // kutup ışığına inen parçacıklar: burun-kutup arasındaki girişten (kasp) kutba
+  var CUSP = [1, -1].map(function (ns) {
+    var p0 = [-Rmp(1.0) * Math.cos(1.0), Rmp(1.0) * Math.sin(1.0) * ns], al = 100 * Math.PI / 180;
+    return bez(p0, [-5.5, 6.8 * ns], [-1.6, 3.4 * ns], [RE * Math.cos(al), RE * Math.sin(al) * ns]);
+  });
 
-## P7 · Sekanslar ve T1-Weighted Kontrast
+  var srnd = rng(9), STARS = [];
+  for (var s = 0; s < 120; s++) STARS.push([srnd() * W0, srnd() * H0, 0.4 + srnd() * 1.0, srnd() * TAU, 0.5 + srnd() * 1.5]);
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M22 · Sekans ve Kontrast Düğmeleri](modules/m22-sekans-ve-kontrast-dugmeleri.qmd) | 098–101 (4) | Sekans: zaman programı ve üç düğme … Inversion recovery: dokuyu susturmak (STIR, FLAIR) |
-| [M23 · T1‑Weighted Görüntü Baştan Sona](modules/m23-t1w-goruntu-bastan-sona.qmd) | 102–103 (2) | Dijital hastadan görüntüye: tek denklem, tek zincir … Düğmeleri çevir: T1w, T2w, PD ve CNR |
+  function polyline(pts) {
+    ctx.beginPath(); ctx.moveTo(sx(pts[0]), sy(pts[1]));
+    for (var i = 2; i < pts.length; i += 2) ctx.lineTo(sx(pts[i]), sy(pts[i + 1]));
+  }
+  function arrowAt(pts, k, dir, col) {
+    var i = 2 * k, x = sx(pts[i]), y = sy(pts[i + 1]);
+    var ang = Math.atan2(sy(pts[i + 3]) - sy(pts[i - 1]), sx(pts[i + 2]) - sx(pts[i - 2])) + (dir < 0 ? Math.PI : 0);
+    ctx.fillStyle = col; ctx.beginPath();
+    ctx.moveTo(x + 6 * Math.cos(ang), y + 6 * Math.sin(ang));
+    ctx.lineTo(x + 6 * Math.cos(ang + 2.5), y + 6 * Math.sin(ang + 2.5));
+    ctx.lineTo(x + 6 * Math.cos(ang - 2.5), y + 6 * Math.sin(ang - 2.5)); ctx.fill();
+  }
+  function boundary(fn, pmax) {
+    ctx.beginPath();
+    for (var k = -100; k <= 100; k++) {
+      var p = pmax * k / 100, r = fn(Math.abs(p)), x = -r * Math.cos(p), y = r * Math.sin(p);
+      if (k === -100) ctx.moveTo(sx(x), sy(y)); else ctx.lineTo(sx(x), sy(y));
+    }
+  }
 
-## P8 · Gerçek Görüntü: Kalite, Hız ve Cihaz
+  var last = null;
+  function draw(t, dt) {
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#060b1e'); g.addColorStop(1, '#0d1938');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    for (var k = 0; k < STARS.length; k++) {
+      var st = STARS[k];
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.2 + 0.3 * (0.5 + 0.5 * Math.sin(t * st[4] + st[3]))).toFixed(3) + ')';
+      ctx.fillRect(st[0], st[1], st[2], st[2]);
+    }
+    // Güneş
+    var scx = -175, scy = EY, sr = 232, fl = 1 + 0.03 * Math.sin(t * 1.7);
+    var co = ctx.createRadialGradient(scx, scy, sr * 0.9, scx, scy, sr * 1.45 * fl);
+    co.addColorStop(0, 'rgba(255,200,90,0.55)'); co.addColorStop(1, 'rgba(255,140,40,0)');
+    ctx.fillStyle = co; ctx.beginPath(); ctx.arc(scx, scy, sr * 1.45 * fl, 0, TAU); ctx.fill();
+    var sg = ctx.createRadialGradient(scx + 60, scy - 40, 20, scx, scy, sr);
+    sg.addColorStop(0, '#fff6d0'); sg.addColorStop(0.7, '#ffcf4a'); sg.addColorStop(1, '#f39a1f');
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(scx, scy, sr, 0, TAU); ctx.fill();
+    // korunan boşluk (manyetosfer) ve sınırları
+    boundary(Rmp, 2.6);
+    var mg = ctx.createRadialGradient(sx(0), sy(0), 10, sx(0), sy(0), 22 * S);
+    mg.addColorStop(0, 'rgba(90,160,255,0.16)'); mg.addColorStop(1, 'rgba(90,160,255,0.04)');
+    ctx.fillStyle = mg; ctx.closePath(); ctx.fill();             // uçlar ekranın çok dışında; kapanış görünmez
+    boundary(Rmp, 2.6);
+    ctx.strokeStyle = 'rgba(140,200,255,0.45)'; ctx.lineWidth = 2; ctx.stroke();
+    boundary(Rbs, 2.2);
+    ctx.strokeStyle = 'rgba(255,225,170,0.22)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
+    // alan çizgileri ve yön okları
+    ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(125,200,255,0.45)';
+    for (var l = 0; l < LINES.length; l++) { polyline(LINES[l].pts); ctx.stroke(); }
+    for (var l2 = 0; l2 < LINES.length; l2++)
+      if (LINES[l2].arrow > 0) arrowAt(LINES[l2].pts, LINES[l2].arrow, LINES[l2].dir, 'rgba(190,230,255,0.85)');
+    // Güneş rüzgârı: parçacıklar akışla ilerler, manyetosferin önünde yayılıp dolaşır
+    if (dt > 0) stepWind(dt);
+    ctx.lineCap = 'round'; ctx.lineWidth = 1.6;
+    for (var i = 0; i < WP.length; i++) {
+      var p = WP[i];
+      var v2 = vel(p.x, p.y), sp = Math.hypot(v2[0], v2[1]) + 1e-6;
+      var len = 0.55 + 0.9 * sp / U;
+      var r = Math.hypot(p.x, p.y), pa = Math.atan2(Math.abs(p.y), -p.x);
+      var sheath = pa < 2.2 && r < Rbs(pa);
+      ctx.strokeStyle = sheath ? 'rgba(255,170,95,' + (0.75 * p.b).toFixed(3) + ')' : 'rgba(255,238,175,' + (0.7 * p.b).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(sx(p.x - v2[0] / sp * len), sy(p.y - v2[1] / sp * len)); ctx.lineTo(sx(p.x), sy(p.y)); ctx.stroke();
+    }
+    // Dünya
+    var eg = ctx.createRadialGradient(sx(-0.6), sy(0.5), 2, sx(0), sy(0), RE * S);
+    eg.addColorStop(0, '#9fd3ff'); eg.addColorStop(0.5, '#2f7ad6'); eg.addColorStop(1, '#0d2550');
+    ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(sx(0), sy(0), RE * S, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,20,0.45)'; ctx.beginPath(); ctx.arc(sx(0), sy(0), RE * S, -Math.PI / 2, Math.PI / 2); ctx.fill();
+    // kutup ışıkları
+    var au = 0.55 + 0.35 * Math.sin(t * 2.3);
+    [1, -1].forEach(function (ns) {
+      ctx.save(); ctx.shadowColor = 'rgba(90,255,170,0.95)'; ctx.shadowBlur = 14;
+      ctx.strokeStyle = 'rgba(110,255,180,' + au.toFixed(3) + ')'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(sx(0), sy(ns * RE * 0.93), RE * S * 0.42, RE * S * 0.13, 0, 0, TAU); ctx.stroke();
+      ctx.restore();
+    });
+    // kasptan kutba inen parçacıklar
+    for (var c = 0; c < CUSP.length; c++) {
+      var pts = CUSP[c];
+      for (var d = 0; d < 5; d++) {
+        var u = (t / 3.2 + d / 5 + c * 0.1) % 1, kk = Math.floor(u * 60) * 2;
+        ctx.fillStyle = 'rgba(140,255,190,' + (0.35 + 0.6 * u).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(sx(pts[kk]), sy(pts[kk + 1]), 1.8, 0, TAU); ctx.fill();
+      }
+    }
+  }
 
-| Modül | Adımlar | İçerik |
-|---|---|---|
-| [M24 · Görüntü Kalitesi: Gürültü ve Artefaktlar](modules/m24-goruntu-kalitesi.qmd) | 104–106 (3) | Gürültü ve SNR bütçesi … Genel sinyal denklemi: suçlu terimi bul |
-| [M25 · Hızlı Görüntüleme: Echo Treni, EPI ve 3B](modules/m25-hizli-goruntuleme.qmd) | 107–109 (3) | k-uzayını hızlı doldurmak: echo treni, partial Fourier, paralel … 3B: ikinci faz kodlama ve izotropik voksel |
-| [M26 · Cihazdan DICOM'a](modules/m26-cihazdan-dicoma.qmd) | 110–112 (3) | Donanım: mıknatıs, gradient, RF ve alıcı zinciri … Nereye gidilir |
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { last = null; return; }     // sayfa görünmüyorsa çizme
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    var dt = last === null ? 0 : Math.min((now - last) / 1000, 0.05); last = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000, dt);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-proton'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;   // GEO_BOX ile aynı (tam çerçeve)
+  var OM = TAU / 1.6;                                   // gösterimde bir tur 1.6 s (gerçekte 1/2100 s)
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = rng(21);
 
-## Tüm adımlar
+  // insan silueti (ayakta, önden)
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.arcTo(x + w, y, x + w, y + r, r); p.lineTo(x + w, y + h - r);
+    p.arcTo(x + w, y + h, x + w - r, y + h, r); p.lineTo(x + r, y + h); p.arcTo(x, y + h, x, y + h - r, r);
+    p.lineTo(x, y + r); p.arcTo(x, y, x + r, y, r); p.closePath();
+  }
+  var HX = 610, HK = 1.3, FY = 478, body = new Path2D();             // HK: ölçek, FY: ayak tabanı
+  function hy(y) { return FY - (352 - y) * HK; }                       // 352: ölçeksiz çizimde ayak tabanı
+  body.moveTo(HX + 17 * HK, hy(112)); body.arc(HX, hy(112), 17 * HK, 0, TAU); body.closePath();
+  rr(body, HX - 7 * HK, hy(122), 14 * HK, 16 * HK, 4 * HK);             // boyun
+  rr(body, HX - 28 * HK, hy(133), 56 * HK, 112 * HK, 14 * HK);
+  rr(body, HX - 46 * HK, hy(138), 16 * HK, 98 * HK, 8 * HK); rr(body, HX + 30 * HK, hy(138), 16 * HK, 98 * HK, 8 * HK);
+  rr(body, HX - 25 * HK, hy(238), 23 * HK, 114 * HK, 9 * HK); rr(body, HX + 2 * HK, hy(238), 23 * HK, 114 * HK, 9 * HK);
 
-**M00 Matematiksel Temeller: Vektörler ve Kompleks Sayılar** — [001](modules/m00-matematiksel-temeller.qmd#s001) · [002](modules/m00-matematiksel-temeller.qmd#s002) · [003](modules/m00-matematiksel-temeller.qmd#s003) · [004](modules/m00-matematiksel-temeller.qmd#s004) · [005](modules/m00-matematiksel-temeller.qmd#s005) · [006](modules/m00-matematiksel-temeller.qmd#s006) · [007](modules/m00-matematiksel-temeller.qmd#s007)
+  // protonlar: denizde ve bedende; hepsi aynı hızda (OM), başlangıç açıları rastgele
+  var PR = [], KX = 265, KY = 330, KS = 34;                 // KX, KY, KS: denizdeki 1 mm³ küpün yeri ve boyu
+  for (var cx = 30; cx <= 500; cx += 47)
+    for (var cy = 268; cy <= 478; cy += 42) {
+      var px0 = cx + (rnd() - 0.5) * 12, py0 = cy + (rnd() - 0.5) * 10, pp0 = rnd() * TAU;
+      if (px0 > KX - 40 && px0 < KX + 40 && py0 > KY - 75 && py0 < KY + 66) continue;   // küpün ve çizginin yeri boş
+      PR.push({ x: px0, y: py0, p: pp0 });
+    }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (var by = hy(150); by <= FY - 4; by += 19)
+    for (var bx = HX - 58; bx <= HX + 58; bx += 17)
+      if (ctx.isPointInPath(body, bx, by) && ctx.isPointInPath(body, bx, by - 14) &&
+          ctx.isPointInPath(body, bx - 6, by - 7) && ctx.isPointInPath(body, bx + 6, by - 7))
+        PR.push({ x: bx, y: by, p: rnd() * TAU });
 
-**M01 Kalkülüs ve Diferansiyel Denklemlere Hazırlık** — [008](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s008) · [009](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s009) · [010](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s010) · [011](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s011) · [012](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s012) · [013](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s013) · [014](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s014)
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  function proton(x, y, ph, h, a, b, big) {             // taban (x, y); ucu yüksekliği h olan koni tabanında döner
+    var s = Math.sin(ph), c = Math.cos(ph), tx = x + a * s, ty = y - h - b * c, far = c > 0;
+    var col = far ? 'rgba(235,245,255,0.55)' : 'rgba(255,255,255,0.95)';
+    ctx.strokeStyle = col; ctx.lineWidth = big ? 2.8 : 1.5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+    arrowHead(x, y, tx, ty, big ? 11 : 4.5, col);
+    var g = ctx.createRadialGradient(x - 0.3 * (big ? 10 : 2.6), y - 0.3 * (big ? 10 : 2.6), 0.5, x, y, big ? 10 : 2.8);
+    g.addColorStop(0, '#ffd9b0'); g.addColorStop(1, '#e76f51');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, big ? 10 : 2.8, 0, TAU); ctx.fill();
+  }
+  function eqText(cx, y) {
+    ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic';
+    var s1 = 'ω = γB', s2 = 'Dünya';
+    ctx.font = 'italic 30px ' + EQF; var w1 = ctx.measureText(s1).width;
+    ctx.font = 'italic 16px ' + EQF; var w2 = ctx.measureText(s2).width;
+    var x0 = cx - (w1 + w2) / 2;
+    ctx.font = 'italic 30px ' + EQF; ctx.textAlign = 'left'; ctx.fillText(s1, x0, y);
+    ctx.font = 'italic 16px ' + EQF; ctx.fillText(s2, x0 + w1 + 1, y + 8);
+  }
 
-**M02 Atomdan görüntüye MR problemi** — [015](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd#s015) · [016](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd#s016)
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    // deniz
+    var sea = ctx.createLinearGradient(0, 160, 0, H0);
+    sea.addColorStop(0, 'rgba(32,110,190,0.85)'); sea.addColorStop(1, 'rgba(10,40,90,0.95)');
+    ctx.fillStyle = sea; ctx.beginPath(); ctx.moveTo(0, H0);
+    for (var x = 0; x <= 520; x += 8) ctx.lineTo(x, 222 + 5 * Math.sin(0.024 * x + 1.1 * t) + 3 * Math.sin(0.061 * x - 0.7 * t));
+    ctx.lineTo(548, H0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(160,215,255,0.55)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var x2 = 0; x2 <= 520; x2 += 8) {
+      var yy = 222 + 5 * Math.sin(0.024 * x2 + 1.1 * t) + 3 * Math.sin(0.061 * x2 - 0.7 * t);
+      if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
+    }
+    ctx.stroke();
+    // kıyı ve insan
+    ctx.fillStyle = 'rgba(190,160,110,0.35)'; ctx.beginPath();
+    ctx.moveTo(520, H0); ctx.lineTo(548, FY); ctx.lineTo(684, FY); ctx.lineTo(684, H0); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.shadowColor = 'rgba(255,220,190,0.55)'; ctx.shadowBlur = 14;      // tek parça siluet: iç kenar yok
+    ctx.fillStyle = 'rgba(250,215,185,0.22)'; ctx.fill(body); ctx.restore();
+    // Dünya'nın alanı: her yerde aynı yönde, denizin ve bedenin içinden geçer
+    ctx.strokeStyle = 'rgba(125,200,255,0.22)'; ctx.lineWidth = 1.2;
+    for (var k = 0; k < 8; k++) {
+      var lx = 40 + 85 * k;
+      ctx.beginPath(); ctx.moveTo(lx, H0 - 8); ctx.lineTo(lx, 26); ctx.stroke();
+      arrowHead(lx, 60, lx, 22, 8, 'rgba(125,200,255,0.55)');
+    }
+    ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 18px ' + EQF; ctx.textAlign = 'left';
+    ctx.fillText('B', 50, 40); ctx.font = 'italic 12px ' + EQF; ctx.fillText('Dünya', 62, 46);
+    // protonlar
+    var ph = OM * t;
+    for (var i = 0; i < PR.length; i++) proton(PR[i].x, PR[i].y, PR[i].p + ph, 13, 6.5, 2, false);
+    // denizde 1 mm³ su küpü (izometrik) ve üstteki boşlukta proton sayısı
+    var kdx = KS * 0.87, kdy = KS * 0.5;
+    var kT = [[KX, KY - kdy], [KX + kdx, KY], [KX, KY + kdy], [KX - kdx, KY]];
+    var kL = [[KX - kdx, KY], [KX, KY + kdy], [KX, KY + kdy + KS], [KX - kdx, KY + KS]];
+    var kR = [[KX, KY + kdy], [KX + kdx, KY], [KX + kdx, KY + KS], [KX, KY + kdy + KS]];
+    [[kL, 'rgba(70,150,230,0.55)'], [kR, 'rgba(50,120,205,0.6)'], [kT, 'rgba(130,195,250,0.6)']].forEach(function (f) {
+      ctx.fillStyle = f[1]; ctx.beginPath(); ctx.moveTo(f[0][0][0], f[0][0][1]);
+      for (var q = 1; q < 4; q++) ctx.lineTo(f[0][q][0], f[0][q][1]); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(210,235,255,0.95)'; ctx.lineWidth = 1.3; ctx.stroke();
+    });
+    var kr = rng(5);                                       // küpün içinde ışıldayan sayısız proton
+    for (var kq = 0; kq < 60; kq++) {
+      var ku = kr(), kv = kr(), kw = kr(), kpx = KX - kdx + 2 * kdx * ku, kpy = KY - kdy + kv * (2 * kdy + KS);
+      if (Math.abs(kpx - KX) / kdx + Math.abs(kpy - (KY + KS / 2)) / (kdy + KS / 2) > 1) continue;
+      ctx.fillStyle = 'rgba(255,225,195,' + (0.4 + 0.45 * (0.5 + 0.5 * Math.sin(t * (1 + 2 * kw) + 9 * ku))).toFixed(3) + ')';
+      ctx.fillRect(kpx, kpy, 1.5, 1.5);
+    }
+    var BXc = KX, BY0 = 92, BY1 = 170;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,211,138,0.7)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(KX, BY1); ctx.lineTo(KX, KY - kdy - 4); ctx.stroke(); ctx.setLineDash([]);
+    var lb = new Path2D(); rr(lb, BXc - 128, BY0, 256, BY1 - BY0, 12);
+    ctx.fillStyle = 'rgba(7,16,39,0.82)'; ctx.fill(lb);
+    ctx.strokeStyle = 'rgba(255,211,138,0.45)'; ctx.lineWidth = 1.2; ctx.stroke(lb);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '600 17px system-ui, sans-serif';
+    ctx.fillText('1 mm³ suda', BXc, BY0 + 28);
+    var n1 = '6.7 × 10¹⁹', n2 = ' proton';
+    ctx.font = '800 28px system-ui, sans-serif'; var w1 = ctx.measureText(n1).width;
+    ctx.font = '600 18px system-ui, sans-serif'; var w2 = ctx.measureText(n2).width;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffd38a'; ctx.font = '800 28px system-ui, sans-serif'; ctx.fillText(n1, BXc - (w1 + w2) / 2, BY0 + 64);
+    ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '600 18px system-ui, sans-serif';
+    ctx.fillText(n2, BXc - (w1 + w2) / 2 + w1, BY0 + 64);
+    // sağ panel: tek protonun yakın planı, denklem ve hız
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
+    var pp = new Path2D(); rr(pp, 694, 10, 200, H0 - 20, 12); ctx.fill(pp); ctx.stroke(pp);
+    eqText(794, 66);
+    var X = 794, PY = 352, EYc = 186, RX = 46, RY = 12;
+    ctx.strokeStyle = 'rgba(125,200,255,0.9)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, 392); ctx.lineTo(X, 122); ctx.stroke();
+    arrowHead(X, 146, X, 116, 10, 'rgba(125,200,255,0.95)');
+    ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 16px ' + EQF; ctx.fillText('B', X + 9, 128);
+    ctx.font = 'italic 11px ' + EQF; ctx.fillText('Dünya', X + 20, 133);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(X, EYc, RX, RY, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X, PY); ctx.lineTo(X - RX, EYc); ctx.moveTo(X, PY); ctx.lineTo(X + RX, EYc); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,214,140,0.85)'; ctx.lineWidth = 2.4; ctx.beginPath();   // ucun izi: dönüş yönü
+    for (var q = 0; q <= 24; q++) {
+      var a2 = ph - 1.3 + 1.3 * q / 24;
+      var ex = X + RX * Math.sin(a2), ey = EYc - RY * Math.cos(a2);
+      if (q === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+    }
+    ctx.stroke();
+    proton(X, PY, ph, PY - EYc, RX, RY, true);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('proton', X, 382);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', X, 446);
+    ctx.textAlign = 'left';
+  }
 
-**M03 Atomdan Hidrojen Çekirdeğine** — [017](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s017) · [018](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s018) · [019](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s019)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) return;                    // sayfa görünmüyorsa çizme
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-mr'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var OM_E = TAU / 1.6, OM_M = TAU / 0.11;   // gösterimde Dünya'da bir tur 1.6 s, MR'da 0.11 s (gerçek oran 60 000)
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rnd = rng(31);
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.arcTo(x + w, y, x + w, y + r, r); p.lineTo(x + w, y + h - r);
+    p.arcTo(x + w, y + h, x + w - r, y + h, r); p.lineTo(x + r, y + h); p.arcTo(x, y + h, x, y + h - r, r);
+    p.lineTo(x, y + r); p.arcTo(x, y, x + r, y, r); p.closePath();
+  }
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  function sub(base, s, x, y, big, small, col) {        // "B" + alt indis
+    ctx.fillStyle = col; ctx.textAlign = 'left';
+    ctx.font = 'italic ' + big + 'px ' + EQF; ctx.fillText(base, x, y);
+    var w = ctx.measureText(base).width;
+    ctx.font = 'italic ' + small + 'px ' + EQF; ctx.fillText(s, x + w + 1, y + small * 0.45);
+  }
 
-**M04 Manyetik Moment ve Spin: Fiziksel Sezgi** — [020](modules/m04-manyetik-moment-ve-spin.qmd#s020) · [021](modules/m04-manyetik-moment-ve-spin.qmd#s021) · [022](modules/m04-manyetik-moment-ve-spin.qmd#s022) · [023](modules/m04-manyetik-moment-ve-spin.qmd#s023) · [024](modules/m04-manyetik-moment-ve-spin.qmd#s024)
+  // mıknatıs (yandan kesit): üst ve alt blok, aradaki tünel; hasta masada yatar, başı ve gövdesi tünelde
+  var BX0 = 300, BX1 = 600, BY0 = 170, BY1 = 352;
+  var body = new Path2D();
+  body.moveTo(562, 284); body.arc(540, 284, 22, 0, TAU); body.closePath();      // baş
+  rr(body, 512, 276, 12, 16, 3);                                               // boyun
+  rr(body, 378, 256, 138, 56, 18);                                             // gövde
+  rr(body, 150, 268, 236, 21, 9); rr(body, 150, 291, 236, 21, 9);              // bacaklar
+  var PR = [];
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (var py = 272; py <= 300; py += 22)
+    for (var px = BX0 + 12; px <= 545; px += 23)
+      if (ctx.isPointInPath(body, px, py) && ctx.isPointInPath(body, px + 16, py) &&
+          ctx.isPointInPath(body, px + 8, py - 7) && ctx.isPointInPath(body, px + 8, py + 7)) PR.push({ x: px, y: py, p: rnd() * TAU });
 
-**M05 Manyetik Alan B₀ ve Zeeman Fiziği** — [025](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s025) · [026](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s026) · [027](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s027) · [028](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s028)
+  function fastProton(x, y, ph) {                       // ekseni yatay (B₀ yönü): uç, dikey bir elips çizer
+    for (var k = 5; k >= 0; k--) {                      // hızdan bulanık iz
+      var a = ph - k * 0.55, tx = x + 15 + 2.2 * Math.cos(a), ty = y - 7.5 * Math.sin(a);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (k ? 0.13 : 0.95) + ')'; ctx.lineWidth = k ? 1.4 : 1.8;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+      if (!k) arrowHead(x, y, tx, ty, 6, 'rgba(255,255,255,0.95)');
+    }
+    var g = ctx.createRadialGradient(x - 1, y - 1, 0.4, x, y, 3.6);
+    g.addColorStop(0, '#ffd9b0'); g.addColorStop(1, '#e76f51');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, TAU); ctx.fill();
+  }
+  function cone(X, PY, EYc, RX, RY, ph, blur) {         // panel: ekseni dikey koni, dönen moment
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(X, EYc, RX, RY, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X, PY); ctx.lineTo(X - RX, EYc); ctx.moveTo(X, PY); ctx.lineTo(X + RX, EYc); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(125,200,255,0.9)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(X, PY + 18); ctx.lineTo(X, EYc - 30); ctx.stroke();
+    arrowHead(X, EYc - 10, X, EYc - 36, 9, 'rgba(125,200,255,0.95)');
+    var n = blur ? 7 : 0;
+    for (var k = n; k >= 0; k--) {
+      var a = ph - k * 0.5, tx = X + RX * Math.sin(a), ty = EYc - RY * Math.cos(a), far = Math.cos(a) > 0;
+      var al = k ? 0.13 : (far ? 0.6 : 0.95);
+      ctx.strokeStyle = 'rgba(255,255,255,' + al + ')'; ctx.lineWidth = k ? 2 : 2.6;
+      ctx.beginPath(); ctx.moveTo(X, PY); ctx.lineTo(tx, ty); ctx.stroke();
+      if (!k) arrowHead(X, PY, tx, ty, 9, 'rgba(255,255,255,' + al + ')');
+    }
+    var g = ctx.createRadialGradient(X - 3, PY - 3, 1, X, PY, 8);
+    g.addColorStop(0, '#ffd9b0'); g.addColorStop(1, '#e76f51');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, PY, 8, 0, TAU); ctx.fill();
+  }
 
-**M06 Larmor Frekansı ve Presesyon** — [029](modules/m06-larmor-frekansi-ve-presesyon.qmd#s029) · [030](modules/m06-larmor-frekansi-ve-presesyon.qmd#s030) · [031](modules/m06-larmor-frekansi-ve-presesyon.qmd#s031)
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    // tünelin dışında yalnız Dünya'nın zayıf alanı
+    ctx.strokeStyle = 'rgba(125,200,255,0.18)'; ctx.lineWidth = 1.1;
+    [40, 115, 190, 640].forEach(function (lx) {
+      ctx.beginPath(); ctx.moveTo(lx, 440); ctx.lineTo(lx, 30); ctx.stroke();
+      arrowHead(lx, 60, lx, 26, 7, 'rgba(125,200,255,0.45)');
+    });
+    sub('B', 'Dünya', 50, 44, 16, 11, 'rgba(160,215,255,0.9)');
+    // zemin
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(20, 432); ctx.lineTo(672, 432); ctx.stroke();
+    // tünelin içi ve güçlü B₀
+    ctx.fillStyle = 'rgba(20,45,95,0.55)'; ctx.fillRect(BX0, BY0, BX1 - BX0, BY1 - BY0);
+    ctx.strokeStyle = 'rgba(125,200,255,0.55)'; ctx.lineWidth = 1.6;
+    [188, 212, 236, 336].forEach(function (ly) {
+      ctx.beginPath(); ctx.moveTo(BX0 + 6, ly); ctx.lineTo(BX1 - 8, ly); ctx.stroke();
+      arrowHead(BX1 - 40, ly, BX1 - 6, ly, 8, 'rgba(125,200,255,0.85)');
+    });
+    // mıknatıs blokları
+    var mg = ctx.createLinearGradient(0, 70, 0, 432);
+    mg.addColorStop(0, 'rgba(120,160,205,0.42)'); mg.addColorStop(1, 'rgba(70,105,150,0.42)');
+    var top = new Path2D(); rr(top, BX0, 70, BX1 - BX0, BY0 - 70, 16);
+    var bot = new Path2D(); rr(bot, BX0, BY1, BX1 - BX0, 432 - BY1, 16);
+    ctx.fillStyle = mg; ctx.fill(top); ctx.fill(bot);
+    ctx.strokeStyle = 'rgba(160,200,240,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(top); ctx.stroke(bot);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '700 15px system-ui, sans-serif';
+    ctx.fillText('MR mıknatısı', (BX0 + BX1) / 2, 104);
+    var bw = 0; ctx.font = 'italic 26px ' + EQF; bw = ctx.measureText('B').width;
+    sub('B', '0', (BX0 + BX1) / 2 - 44, 142, 26, 15, 'rgba(160,215,255,0.95)');
+    ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = '700 22px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('= 3 T', (BX0 + BX1) / 2 - 44 + bw + 16, 142);
+    // tünel ağzı
+    ctx.strokeStyle = 'rgba(160,200,240,0.6)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(BX0, (BY0 + BY1) / 2, 16, (BY1 - BY0) / 2, 0, 0, TAU); ctx.stroke();
+    // masa ve hasta
+    ctx.fillStyle = 'rgba(200,210,225,0.35)'; ctx.fillRect(60, 312, 560, 10);
+    ctx.fillStyle = 'rgba(200,210,225,0.22)'; ctx.fillRect(110, 322, 34, 110);
+    ctx.save(); ctx.shadowColor = 'rgba(255,220,190,0.5)'; ctx.shadowBlur = 12;
+    ctx.fillStyle = 'rgba(250,215,185,0.24)'; ctx.fill(body); ctx.restore();
+    // tüneldeki protonlar: hepsi aynı ve çok yüksek hızda
+    for (var i = 0; i < PR.length; i++) fastProton(PR[i].x, PR[i].y, PR[i].p + OM_M * t);
+    // sağ panel: denklem ve iki proton
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
+    var pp = new Path2D(); rr(pp, 694, 10, 200, H0 - 20, 12); ctx.fill(pp); ctx.stroke(pp);
+    ctx.font = 'italic 30px ' + EQF; var w1 = ctx.measureText('ω').width, w2 = ctx.measureText(' = γB').width;
+    ctx.font = 'italic 16px ' + EQF; var w0 = ctx.measureText('0').width;
+    var x0 = 794 - (w1 + w0 + w2 + w0) / 2;
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left';
+    ctx.font = 'italic 30px ' + EQF; ctx.fillText('ω', x0, 62);
+    ctx.font = 'italic 16px ' + EQF; ctx.fillText('0', x0 + w1 + 1, 70);
+    ctx.font = 'italic 30px ' + EQF; ctx.fillText(' = γB', x0 + w1 + w0 + 1, 62);
+    ctx.font = 'italic 16px ' + EQF; ctx.fillText('0', x0 + w1 + w0 + w2 + 2, 70);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillText('Dünya · 50 µT', 794, 104);
+    cone(794, 212, 152, 28, 8, OM_E * t, false);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', 794, 246);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(714, 266); ctx.lineTo(874, 266); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText('MR · 3 T', 794, 292);
+    cone(794, 400, 340, 28, 8, OM_M * t, true);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 128 milyon tur', 794, 434);
+    ctx.fillStyle = 'rgba(255,214,140,0.95)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText('60 000 kat hızlı', 794, 462);
+    ctx.textAlign = 'left';
+  }
 
-**M07 Çok Sayıda Spin ve Faz Dağılımı** — [032](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s032) · [033](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s033) · [034](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s034)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) return;                    // sayfa görünmüyorsa çizme
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-m0'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI, PER = 11;   // bir döngü 11 s: çırpınma → eşleşme → fazlalık → M₀
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.arcTo(x + w, y, x + w, y + r, r); p.lineTo(x + w, y + h - r);
+    p.arcTo(x + w, y + h, x + w - r, y + h, r); p.lineTo(x + r, y + h); p.arcTo(x, y + h, x, y + h - r, r);
+    p.lineTo(x, y + r); p.arcTo(x, y, x + r, y, r); p.closePath();
+  }
+  function arrow(x, y, dir, len, col, w) {               // dir: +1 yukarı, -1 aşağı; (x, y) okun ortası
+    var y0 = y + dir * len / 2, y1 = y - dir * len / 2;
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    var s = Math.max(5, w * 2.6);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y1 - dir * 1);
+    ctx.lineTo(x - s * 0.55, y1 + dir * s); ctx.lineTo(x + s * 0.55, y1 + dir * s); ctx.fill();
+  }
+  function smooth(a, b, t) { var u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); }
 
-**M08 RF Alanı B₁ ve Rezonans** — [035](modules/m08-rf-alani-b1-ve-rezonans.qmd#s035) · [036](modules/m08-rf-alani-b1-ve-rezonans.qmd#s036) · [037](modules/m08-rf-alani-b1-ve-rezonans.qmd#s037) · [038](modules/m08-rf-alani-b1-ve-rezonans.qmd#s038) · [039](modules/m08-rf-alani-b1-ve-rezonans.qmd#s039) · [040](modules/m08-rf-alani-b1-ve-rezonans.qmd#s040)
+  // büyütülmüş kesit: 16 × 7 hücre; yan yana iki hücre bir yuva. 51 yuvada ↑↓ çifti (sırası rastgele), 5 yuvada iki fazla ↑
+  var rnd = rng(17), COLS = 16, ROWS = 7, GX = 336, GY = 112, CW = 24, CH = 50;
+  var slots = [];
+  for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c += 2) slots.push([r, c]);
+  for (var i = slots.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), tmp = slots[i]; slots[i] = slots[j]; slots[j] = tmp; }
+  var A = [];                                           // {x, y, dir, extra, pair, f, p}
+  slots.forEach(function (s, k) {
+    var x0 = GX + s[1] * CW + CW / 2, y0 = GY + s[0] * CH, extra = k < 5;
+    var d0 = extra ? 1 : (rnd() < 0.5 ? 1 : -1);
+    [0, 1].forEach(function (q) {
+      A.push({ x: x0 + q * CW + (rnd() - 0.5) * 3, y: y0 + (rnd() - 0.5) * 4, dir: extra ? 1 : (q ? -d0 : d0),
+               extra: extra, pair: extra ? -1 : k, f: 2 + rnd() * 5, p: rnd() * TAU, tilt: (rnd() - 0.5) * 0.25 });
+    });
+  });
+  var EXTRA = A.filter(function (a) { return a.extra; });
+  var MX = 812, MY0 = 372, MY1 = 150;                   // M₀ okunun yeri
 
-**M09 Bloch Denklemlerine Giriş** — [041](modules/m09-bloch-denklemlerine-giris.qmd#s041) · [042](modules/m09-bloch-denklemlerine-giris.qmd#s042) · [043](modules/m09-bloch-denklemlerine-giris.qmd#s043)
+  function draw(tt) {
+    var t = tt % PER;
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    // evreler (soldaki ölçü aleti de bunlara bağlı)
+    var shake = 1 - smooth(1.6, 3, t);                  // 0–3 s: ısı çırpındırır
+    var pairFade = smooth(3.4, 5.2, t);                 // 3.4–5.2 s: çiftler birbirini götürür
+    var glow = smooth(5.2, 6.2, t);                     // fazlalık parlar
+    var fly = smooth(6.8, 8.8, t);                      // fazlalık M₀ okunda toplanır
+    var reset = smooth(10.3, 11, t);                    // döngü başına dön
+    var grow = smooth(7.6, 9.2, t) * (1 - reset);       // M₀ oku büyür; bobinin duyduğu sinyal de onunla
+    // doku (bedenden bir parça): içinde ışıldayan sayısız proton
+    var tp = new Path2D(); rr(tp, 40, 352, 220, 104, 24);
+    var tg = ctx.createLinearGradient(0, 352, 0, 456);
+    tg.addColorStop(0, 'rgba(214,120,140,0.42)'); tg.addColorStop(1, 'rgba(150,70,105,0.42)');
+    ctx.fillStyle = tg; ctx.fill(tp); ctx.strokeStyle = 'rgba(255,190,200,0.45)'; ctx.lineWidth = 1.2; ctx.stroke(tp);
+    var sr = rng(5);
+    for (var k = 0; k < 110; k++) {
+      var u = sr(), v = sr(), w = sr(), px = 52 + 196 * u, py = 362 + 84 * v;
+      ctx.fillStyle = 'rgba(255,225,200,' + (0.3 + 0.4 * (0.5 + 0.5 * Math.sin(tt * (1 + 2 * w) + 9 * u))).toFixed(3) + ')';
+      ctx.fillRect(px, py, 1.6, 1.6);
+    }
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
+    ctx.fillText('doku', 120, 440);
+    // büyüteç: dokudaki küçük bir bölge sağdaki panelde büyütülmüş
+    ctx.strokeStyle = 'rgba(170,215,255,0.85)'; ctx.lineWidth = 1.2; ctx.strokeRect(232, 380, 18, 18);
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(250, 380); ctx.lineTo(312, 22); ctx.moveTo(250, 398); ctx.lineTo(312, 474); ctx.stroke();
+    ctx.setLineDash([]);
+    // alıcı bobin: dokunun hemen üstünde bakır sarımlar; fazlalık toplanınca parlar
+    ctx.save();
+    if (grow > 0) { ctx.shadowColor = 'rgba(255,210,120,' + (0.9 * grow).toFixed(3) + ')'; ctx.shadowBlur = 14 * grow; }
+    ctx.strokeStyle = 'rgb(' + Math.round(208 + 47 * grow) + ',' + Math.round(138 + 73 * grow) + ',' + Math.round(74 + 64 * grow) + ')';
+    ctx.lineWidth = 4;
+    for (var q = 0; q < 3; q++) { ctx.beginPath(); ctx.ellipse(150, 314 + q * 8, 92, 18, 0, 0, TAU); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
+    ctx.fillText('alıcı bobin', 165, 280);
+    // kablo: bobinden ölçü aletine; sinyal varken üstünde akan ışık noktaları
+    var C0 = [58, 322], C1 = [24, 280], C2 = [72, 232], C3 = [98, 200];
+    function bez(s, i) { var r = 1 - s; return r * r * r * C0[i] + 3 * r * r * s * C1[i] + 3 * r * s * s * C2[i] + s * s * s * C3[i]; }
+    ctx.strokeStyle = 'rgba(170,215,255,0.55)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(C0[0], C0[1]); ctx.bezierCurveTo(C1[0], C1[1], C2[0], C2[1], C3[0], C3[1]); ctx.stroke();
+    if (grow > 0) {
+      ctx.fillStyle = 'rgba(255,211,138,' + grow.toFixed(3) + ')';
+      for (var d = 0; d < 4; d++) { var sd = (tt * 0.7 + d / 4) % 1; ctx.beginPath(); ctx.arc(bez(sd, 0), bez(sd, 1), 3.2, 0, TAU); ctx.fill(); }
+    }
+    // ölçü aleti: çiftler birbirini götürürken ibre sıfırda titrer; fazlalık toplanınca kalkar
+    var hp = new Path2D(); rr(hp, 48, 40, 204, 160, 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1; ctx.fill(hp); ctx.stroke(hp);
+    var DX = 150, DY = 166, RD = 92, A0 = Math.PI + 0.3, A1 = TAU - 0.3;
+    ctx.strokeStyle = 'rgba(170,215,255,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(DX, DY, RD, A0, A1); ctx.stroke();
+    for (var k2 = 0; k2 <= 10; k2++) {
+      var aa = A0 + (A1 - A0) * k2 / 10, r1 = RD - (k2 % 5 ? 7 : 13);
+      ctx.beginPath(); ctx.moveTo(DX + RD * Math.cos(aa), DY + RD * Math.sin(aa));
+      ctx.lineTo(DX + r1 * Math.cos(aa), DY + r1 * Math.sin(aa)); ctx.stroke();
+    }
+    var val = 0.02 + 0.015 * Math.sin(tt * 23) * Math.sin(tt * 7.3) + 0.8 * grow + 0.012 * grow * Math.sin(tt * 9);
+    var an = A0 + (A1 - A0) * val;
+    if (grow > 0) {
+      ctx.strokeStyle = 'rgba(255,211,138,' + grow.toFixed(3) + ')'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(DX, DY, RD, A0, an); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgb(' + Math.round(235 + 20 * grow) + ',' + Math.round(240 - 29 * grow) + ',' + Math.round(255 - 117 * grow) + ')';
+    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(DX, DY);
+    ctx.lineTo(DX + (RD - 10) * Math.cos(an), DY + (RD - 10) * Math.sin(an)); ctx.stroke();
+    ctx.fillStyle = 'rgba(235,240,255,0.95)'; ctx.beginPath(); ctx.arc(DX, DY, 5, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
+    ctx.fillText('sinyal', DX, DY + 26);
+    // büyütülmüş kesit paneli
+    var pp = new Path2D(); rr(pp, 312, 22, 580, 452, 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1; ctx.fill(pp); ctx.stroke(pp);
+    ctx.fillStyle = '#ffd38a'; ctx.font = '800 26px system-ui, sans-serif';
+    ctx.fillText('milyonda yalnız 10 fazla', 602, 72);
+    // protonlar
+    for (var n = 0; n < A.length; n++) {
+      var a = A[n];
+      var flip = shake > 0 && Math.sin(a.f * tt + a.p) > 1 - 0.9 * shake;
+      var dir = flip ? -a.dir : a.dir;
+      if (a.extra) {
+        var x = a.x + (MX - a.x) * fly, y = a.y + (((MY0 + MY1) / 2) - a.y) * fly;
+        var al = (1 - fly * 0.9) * (1 - reset);
+        var col = glow > 0 && !flip ? 'rgba(255,' + Math.round(255 - 45 * glow) + ',' + Math.round(255 - 140 * glow) + ',' + al.toFixed(3) + ')'
+                                    : 'rgba(255,255,255,' + (0.9 * al).toFixed(3) + ')';
+        if (glow > 0) { ctx.save(); ctx.shadowColor = 'rgba(255,210,120,' + (0.9 * glow * al).toFixed(3) + ')'; ctx.shadowBlur = 12; }
+        arrow(x, y, dir, 28, col, 2.2 + glow);
+        if (glow > 0) ctx.restore();
+      } else {
+        var al2 = (0.9 - 0.75 * pairFade) * (1 - reset) + 0.9 * reset;
+        if (reset > 0) al2 = 0.15 + 0.75 * reset;
+        arrow(a.x, a.y, dir, 28, 'rgba(235,240,255,' + al2.toFixed(3) + ')', 1.8);
+      }
+    }
+    // çiftleri birleştiren köprü: ↑ ile ↓ birbirini götürür
+    if (pairFade > 0 && pairFade < 1) {
+      ctx.strokeStyle = 'rgba(170,215,255,' + (0.6 * Math.sin(Math.PI * pairFade)).toFixed(3) + ')'; ctx.lineWidth = 1.4;
+      for (var m = 0; m < A.length; m += 2) {
+        if (A[m].extra) continue;
+        ctx.beginPath(); ctx.moveTo(A[m].x, A[m].y + 20); ctx.lineTo(A[m].x, A[m].y + 24);
+        ctx.lineTo(A[m + 1].x, A[m + 1].y + 24); ctx.lineTo(A[m + 1].x, A[m + 1].y + 20); ctx.stroke();
+      }
+    }
+    // M₀: fazlalığın toplamı
+    if (grow > 0) {
+      var top = MY0 - (MY0 - MY1) * grow;
+      ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.9)'; ctx.shadowBlur = 18;
+      ctx.strokeStyle = 'rgba(255,211,138,' + grow.toFixed(3) + ')'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(MX, MY0); ctx.lineTo(MX, top + 18); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,211,138,' + grow.toFixed(3) + ')'; ctx.beginPath();
+      ctx.moveTo(MX, top - 4); ctx.lineTo(MX - 15, top + 22); ctx.lineTo(MX + 15, top + 22); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,211,138,' + grow.toFixed(3) + ')'; ctx.textAlign = 'left';
+      ctx.font = 'italic 30px ' + EQF; ctx.fillText('M', MX + 20, MY0 - 70);
+      var wm = ctx.measureText('M').width; ctx.font = 'italic 17px ' + EQF; ctx.fillText('0', MX + 21 + wm, MY0 - 62);
+    }
+    ctx.textAlign = 'left';
+  }
 
-**M10 90° ve 180° Pulse Sonrası Dinamikler** — [044](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s044) · [045](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s045) · [046](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s046) · [047](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s047)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-faraday'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI, OM = TAU / 1.7;   // gösterimde bir tur 1.7 s
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.arcTo(x + w, y, x + w, y + r, r); p.lineTo(x + w, y + h - r);
+    p.arcTo(x + w, y + h, x + w - r, y + h, r); p.lineTo(x + r, y + h); p.arcTo(x, y + h, x, y + h - r, r);
+    p.lineTo(x, y + r); p.arcTo(x, y, x + r, y, r); p.closePath();
+  }
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  // beden (içerisi) ve bobin, ekran (dışarısı)
+  var body = new Path2D();
+  body.moveTo(250 + 36, 92); body.arc(250, 92, 36, 0, TAU); body.closePath();
+  rr(body, 236, 120, 28, 26, 6);
+  rr(body, 150, 140, 200, 330, 48);
+  var PX = 250, PY = 330, H = 150, RX = 92, RY = 26;       // M'nin dayanak noktası, koni yüksekliği, tabanın yarıçapları
+  var CX = 470, CY = 300, CRX = 20, CRY = 74;               // bobin (ekseni yatay: M'ye bakar)
+  var SX0 = 600, SY0 = 150, SW = 270, SH = 200;             // gerilim ekranı
 
-**M11 T1 Relaxation** — [048](modules/m11-t1-relaxation.qmd#s048) · [049](modules/m11-t1-relaxation.qmd#s049) · [050](modules/m11-t1-relaxation.qmd#s050) · [051](modules/m11-t1-relaxation.qmd#s051)
+  function sig(ph) { return Math.sin(ph); }                 // bobinde gerilim ∝ akının değişimi (M bobine dönükken akı en büyük)
 
-**M12 T2 ve T2* Relaxation** — [052](modules/m12-t2-ve-t2-relaxation.qmd#s052) · [053](modules/m12-t2-ve-t2-relaxation.qmd#s053) · [054](modules/m12-t2-ve-t2-relaxation.qmd#s054)
+  function draw(t) {
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    var ph = OM * t, s = sig(ph), amp = Math.abs(s);
+    // beden
+    ctx.save(); ctx.shadowColor = 'rgba(255,220,190,0.45)'; ctx.shadowBlur = 16;
+    ctx.fillStyle = 'rgba(250,215,185,0.16)'; ctx.fill(body); ctx.restore();
+    // dönme ekseni (B₀)
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(125,200,255,0.45)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(PX, PY + 40); ctx.lineTo(PX, PY - H - 40); ctx.stroke(); ctx.setLineDash([]);
+    arrowHead(PX, PY - H - 20, PX, PY - H - 46, 9, 'rgba(125,200,255,0.7)');
+    // koninin tabanı ve ucun izi
+    var EY = PY - H * 0.62;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(PX, EY, RX, RY, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,211,138,0.8)'; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (var q = 0; q <= 30; q++) {
+      var a = ph - 1.4 + 1.4 * q / 30, ex = PX + RX * Math.cos(a), ey = EY + RY * Math.sin(a);
+      if (q === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+    }
+    ctx.stroke();
+    // M: bobine (sağa) dönükken cos = 1
+    var tx = PX + RX * Math.cos(ph), ty = EY + RY * Math.sin(ph), far = Math.sin(ph) < 0;
+    ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.9)'; ctx.shadowBlur = 14;
+    ctx.strokeStyle = far ? 'rgba(255,211,138,0.6)' : 'rgba(255,211,138,1)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(PX, PY); ctx.lineTo(tx, ty); ctx.stroke();
+    arrowHead(PX, PY, tx, ty, 18, far ? 'rgba(255,211,138,0.6)' : 'rgba(255,211,138,1)');
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,211,138,0.95)'; ctx.textAlign = 'left'; ctx.font = 'italic 26px ' + EQF;
+    ctx.fillText('M', PX + 16, PY + 30);
+    var gp = ctx.createRadialGradient(PX - 3, PY - 3, 1, PX, PY, 9);
+    gp.addColorStop(0, '#ffd9b0'); gp.addColorStop(1, '#e76f51');
+    ctx.fillStyle = gp; ctx.beginPath(); ctx.arc(PX, PY, 9, 0, TAU); ctx.fill();
+    // M'nin alanı bobine uzanır (M bobine dönükken yoğun)
+    var fx = Math.max(0, Math.cos(ph));
+    ctx.strokeStyle = 'rgba(255,211,138,' + (0.08 + 0.4 * fx).toFixed(3) + ')'; ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 5]);                                  // kesikli: kablolarla karışmasın
+    for (var k = -2; k <= 2; k++) {
+      ctx.beginPath(); ctx.moveTo(tx, ty);
+      ctx.quadraticCurveTo((tx + CX) / 2, ty + k * 34, CX - 4, CY + k * 26); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // bobin: birkaç sarım; içinden geçen akı değiştikçe akım akar, bobin parlar
+    for (var w = 0; w < 4; w++) {
+      var ox = CX + w * 9;
+      ctx.save(); ctx.shadowColor = 'rgba(255,170,90,' + (0.9 * amp).toFixed(3) + ')'; ctx.shadowBlur = 4 + 16 * amp;
+      ctx.strokeStyle = 'rgba(' + Math.round(200 + 55 * amp) + ',' + Math.round(130 + 80 * amp) + ',' + Math.round(70 + 60 * amp) + ',0.95)';
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(ox, CY, CRX, CRY, 0, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+    // kablolar
+    ctx.strokeStyle = 'rgba(' + Math.round(200 + 55 * amp) + ',150,90,0.8)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(CX + 27, CY - CRY + 6); ctx.bezierCurveTo(540, 180, 560, 200, SX0, SY0 + 40); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(CX + 27, CY + CRY - 6); ctx.bezierCurveTo(540, 420, 560, 330, SX0, SY0 + SH - 40); ctx.stroke();
+    // gerilim ekranı: dönüşle eş zamanlı sinüs
+    var sp = new Path2D(); rr(sp, SX0, SY0, SW, SH, 12);
+    ctx.fillStyle = 'rgba(10,30,25,0.85)'; ctx.fill(sp);
+    ctx.strokeStyle = 'rgba(120,230,170,0.45)'; ctx.lineWidth = 1.4; ctx.stroke(sp);
+    ctx.strokeStyle = 'rgba(120,230,170,0.15)'; ctx.lineWidth = 1;
+    for (var gx = 1; gx < 6; gx++) { ctx.beginPath(); ctx.moveTo(SX0 + gx * SW / 6, SY0 + 8); ctx.lineTo(SX0 + gx * SW / 6, SY0 + SH - 8); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(SX0 + 8, SY0 + SH / 2); ctx.lineTo(SX0 + SW - 8, SY0 + SH / 2); ctx.stroke();
+    var mid = SY0 + SH / 2, A = SH * 0.36, pxs = 110;      // pxs: ekranın kayma hızı (px / s)
+    ctx.save(); ctx.shadowColor = 'rgba(120,255,180,0.9)'; ctx.shadowBlur = 8;
+    ctx.strokeStyle = 'rgba(140,255,190,0.95)'; ctx.lineWidth = 2.4; ctx.beginPath();
+    for (var x = 0; x <= SW - 24; x += 2) {
+      var tb = t - (SW - 24 - x) / pxs, yv = mid - A * sig(OM * tb);
+      if (x === 0) ctx.moveTo(SX0 + 12 + x, yv); else ctx.lineTo(SX0 + 12 + x, yv);
+    }
+    ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#d8ffe8'; ctx.beginPath(); ctx.arc(SX0 + SW - 12, mid - A * s, 4.5, 0, TAU); ctx.fill();
+    // etiketler
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '600 14px system-ui, sans-serif';
+    ctx.fillText('bobin', CX + 14, CY + CRY + 28);
+    ctx.fillText('gerilim', SX0 + SW / 2, SY0 - 14);
+    ctx.textAlign = 'left';
+  }
 
-**M13 MR Sinyalinin Fiziksel Oluşumu** — [055](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s055) · [056](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s056) · [057](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s057) · [058](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s058) · [059](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s059)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) return;                    // sayfa görünmüyorsa çizme
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-rez'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI, PER = 10, OM = TAU / 1.2;   // döngü 10 s; gösterimde bir dönüş 1.2 s
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  function rr(p, x, y, w, h, r) {
+    p.moveTo(x + r, y); p.lineTo(x + w - r, y); p.arcTo(x + w, y, x + w, y + r, r); p.lineTo(x + w, y + h - r);
+    p.arcTo(x + w, y + h, x + w - r, y + h, r); p.lineTo(x + r, y + h); p.arcTo(x, y + h, x, y + h - r, r);
+    p.lineTo(x, y + r); p.arcTo(x, y, x + r, y, r); p.closePath();
+  }
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  function smooth(a, b, t) { var u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); }
+  var RF0 = 1.4, RF1 = 4.6;                                   // RF açık aralığı (s)
+  var L = 140;                                                // M'nin boyu
 
-**M14 ADC, Sampling ve Dijital Sinyal** — [060](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s060) · [061](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s061) · [062](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s062) · [063](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s063)
+  // eğim θ (0: B₀ yönünde dik, π/2: yatırılmış) ve dönüş açısı φ'den ucun ekrandaki yeri
+  function tip(cx, cy, th, ph) {
+    return [cx + L * Math.sin(th) * Math.cos(ph), cy - L * Math.cos(th) + 0.3 * L * Math.sin(th) * Math.sin(ph)];
+  }
+  function thetaOf(match, t) {
+    if (match) {
+      if (t < RF0) return 0;
+      if (t < RF1) return (Math.PI / 2) * smooth(RF0, RF1, t);
+      if (t < 7.8) return Math.PI / 2;
+      return (Math.PI / 2) * (1 - smooth(7.8, 9.8, t));       // RF kesildikten sonra yavaşça toparlanır
+    }
+    if (t < RF0 || t > RF1) return 0;                         // frekans tutmuyor: yalnız küçük bir titreme
+    var u = (t - RF0) / (RF1 - RF0);
+    return 0.22 * 0.5 * (1 - Math.cos(TAU * 3 * u));
+  }
 
-**M15 Spin Echo ve Echo Kavramı** — [064](modules/m15-spin-echo-ve-echo-kavrami.qmd#s064) · [065](modules/m15-spin-echo-ve-echo-kavrami.qmd#s065) · [066](modules/m15-spin-echo-ve-echo-kavrami.qmd#s066) · [067](modules/m15-spin-echo-ve-echo-kavrami.qmd#s067)
+  function panel(x0, match, t, tt) {
+    var w = 430, cx = x0 + 250, cy = 340;
+    var col = match ? 'rgba(120,235,160,' : 'rgba(255,150,110,';
+    var pp = new Path2D(); rr(pp, x0, 14, w, 468, 14);
+    ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = col + '0.45)'; ctx.lineWidth = 1.4; ctx.fill(pp); ctx.stroke(pp);
+    ctx.textAlign = 'center'; ctx.fillStyle = col + '1)'; ctx.font = '800 20px system-ui, sans-serif';
+    ctx.fillText(match ? 'RF = protonun frekansı' : 'RF ≠ protonun frekansı', x0 + w / 2, 50);
+    // B₀ ekseni
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(125,200,255,0.5)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx, cy + 60); ctx.lineTo(cx, cy - L - 40); ctx.stroke(); ctx.setLineDash([]);
+    arrowHead(cx, cy - L - 20, cx, cy - L - 48, 9, 'rgba(125,200,255,0.8)');
+    ctx.fillStyle = 'rgba(160,215,255,0.9)'; ctx.textAlign = 'left'; ctx.font = 'italic 18px ' + EQF;
+    ctx.fillText('B', cx + 10, cy - L - 32); ctx.font = 'italic 12px ' + EQF; ctx.fillText('0', cx + 22, cy - L - 27);
+    // yatay düzlem (yatırılınca M'nin döndüğü yer)
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(cx, cy, L, 0.3 * L, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    // RF anteni ve dalgası
+    var ax = x0 + 46, ay = cy - 70, on = t > RF0 && t < RF1;
+    ctx.strokeStyle = col + (on ? '0.95)' : '0.4)'); ctx.lineWidth = 2.4;
+    for (var k = 0; k < 4; k++) { ctx.beginPath(); ctx.ellipse(ax + k * 7, ay, 7, 26, 0, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = col + '0.9)'; ctx.textAlign = 'center'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText('RF', ax + 10, ay + 50);
+    if (on) {
+      var fade = Math.min(1, (t - RF0) / 0.3, (RF1 - t) / 0.3);
+      var k0 = match ? 0.085 : 0.13;                          // dalga boyu farkı: frekans farkının görüntüsü
+      ctx.save(); ctx.shadowColor = col + '0.9)'; ctx.shadowBlur = 8;
+      ctx.strokeStyle = col + (0.9 * fade).toFixed(3) + ')'; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (var x = ax + 34; x <= cx - 26; x += 3) {
+        var d = (x - ax - 34) / (cx - 26 - ax - 34), yv = ay + 40 * d + 16 * Math.sin(k0 * x - 9 * tt) * (1 - 0.3 * d);
+        if (x === ax + 34) ctx.moveTo(x, yv); else ctx.lineTo(x, yv);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    // M: eğim ve dönüş
+    var th = thetaOf(match, t), ph = OM * tt;
+    if (match && t > RF0 && t < RF1 + 0.6) {                  // yatırılırken ucun sarmal izi
+      ctx.strokeStyle = 'rgba(255,211,138,0.55)'; ctx.lineWidth = 1.6; ctx.beginPath();
+      var first = true;
+      for (var s = Math.max(RF0, t - 2.6); s <= t; s += 0.02) {
+        var p2 = tip(cx, cy, thetaOf(true, s), OM * (tt - (t - s)));
+        if (first) { ctx.moveTo(p2[0], p2[1]); first = false; } else ctx.lineTo(p2[0], p2[1]);
+      }
+      ctx.stroke();
+    }
+    var p = tip(cx, cy, th, ph), far = th > 0.3 && Math.sin(ph) < 0;
+    ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.9)'; ctx.shadowBlur = 14;
+    ctx.strokeStyle = far ? 'rgba(255,211,138,0.6)' : 'rgba(255,211,138,1)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    arrowHead(cx, cy, p[0], p[1], 18, far ? 'rgba(255,211,138,0.6)' : 'rgba(255,211,138,1)');
+    ctx.restore();
+    var g = ctx.createRadialGradient(cx - 3, cy - 3, 1, cx, cy, 9);
+    g.addColorStop(0, '#ffd9b0'); g.addColorStop(1, '#e76f51');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,211,138,0.95)'; ctx.textAlign = 'left'; ctx.font = 'italic 24px ' + EQF;
+    ctx.fillText('M', cx - 34, cy + 30);
+    // sonuç
+    var res = match ? smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t)) : smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t));
+    if (res > 0) {
+      ctx.textAlign = 'center'; ctx.fillStyle = col + res.toFixed(3) + ')'; ctx.font = '700 18px system-ui, sans-serif';
+      ctx.fillText(match ? 'yatırıldı: 90°' : 'yatmadı', cx - 20, 452);
+    }
+  }
 
-**M16 Gradient Manyetik Alanları** — [068](modules/m16-gradient-manyetik-alanlari.qmd#s068) · [069](modules/m16-gradient-manyetik-alanlari.qmd#s069) · [070](modules/m16-gradient-manyetik-alanlari.qmd#s070) · [071](modules/m16-gradient-manyetik-alanlari.qmd#s071)
+  function draw(tt) {
+    var t = tt % PER;
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    panel(14, true, t, tt);
+    panel(460, false, t, tt);
+    ctx.textAlign = 'left';
+  }
 
-**M17 Spatial Encoding** — [072](modules/m17-spatial-encoding.qmd#s072) · [073](modules/m17-spatial-encoding.qmd#s073) · [074](modules/m17-spatial-encoding.qmd#s074) · [075](modules/m17-spatial-encoding.qmd#s075) · [076](modules/m17-spatial-encoding.qmd#s076)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-bloch'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var PER = 11.5, TEND = 10, OM = TAU / 1.25, T2 = 2.0, T1 = 3.6;   // gösterim: T₂ < T₁, bir dönüş 1.25 s
+  var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';
+  var CW = 'rgba(160,215,255,1)', CG = 'rgba(120,235,160,1)', CO = 'rgba(255,180,110,1)', CM = 'rgba(255,211,138,1)';
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  function vec(x0, y0, x1, y1, col, w, head) {
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (Math.hypot(x1 - x0, y1 - y0) > head) arrowHead(x0, y0, x1, y1, head, col);
+  }
+  function label(x, y, base, s, col, big, small, bold) {      // base + alt indis
+    ctx.fillStyle = col; ctx.textAlign = 'left';
+    ctx.font = (bold ? 'bold ' : '') + 'italic ' + big + 'px ' + EQF; ctx.fillText(base, x, y);
+    var w = ctx.measureText(base).width;
+    if (s) { ctx.font = 'italic ' + small + 'px ' + EQF; ctx.fillText(s, x + w + 1, y + small * 0.45); }
+  }
+  // Bloch denklemi: parçalar [metin, alt indis mi, kalın mı, renk, terim no]
+  var EQ = [['d', 0, 0, CW, 0], ['M', 0, 1, CW, 0], ['/dt = ', 0, 0, CW, 0],
+            ['γ ', 0, 0, CW, 1], ['M', 0, 1, CW, 1], [' × ', 0, 0, CW, 1], ['B', 0, 1, CW, 1],
+            ['  −  ', 0, 0, 'rgba(255,255,255,0.8)', 0],
+            ['M', 0, 1, CG, 2], ['xy', 1, 0, CG, 2], [' / T', 0, 0, CG, 2], ['2', 1, 0, CG, 2],
+            ['  −  ', 0, 0, 'rgba(255,255,255,0.8)', 0],
+            ['(M', 0, 0, CO, 3], ['z', 1, 0, CO, 3], [' − M', 0, 0, CO, 3], ['0', 1, 0, CO, 3], [') ẑ / T', 0, 0, CO, 3], ['1', 1, 0, CO, 3]];
+  function eqFont(p) { return (p[2] ? 'bold ' : '') + 'italic ' + (p[1] ? 15 : 26) + 'px ' + EQF; }
+  function drawEq(cx, y) {
+    var tot = 0, ws = [];
+    EQ.forEach(function (p) { ctx.font = eqFont(p); var w = ctx.measureText(p[0]).width; ws.push(w); tot += w; });
+    var x = cx - tot / 2, span = { 1: [1e9, -1e9], 2: [1e9, -1e9], 3: [1e9, -1e9] };
+    ctx.textAlign = 'left';
+    EQ.forEach(function (p, i) {
+      ctx.font = eqFont(p); ctx.fillStyle = p[3]; ctx.fillText(p[0], x, y + (p[1] ? 7 : 0));
+      if (p[4]) { span[p[4]][0] = Math.min(span[p[4]][0], x); span[p[4]][1] = Math.max(span[p[4]][1], x + ws[i]); }
+      x += ws[i];
+    });
+    ctx.textAlign = 'center'; ctx.font = '700 13px system-ui, sans-serif';
+    [[1, 'döndürür', CW], [2, 'söndürür', CG], [3, 'toparlar', CO]].forEach(function (q) {
+      var s = span[q[0]], mx = (s[0] + s[1]) / 2;
+      ctx.strokeStyle = q[2]; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(s[0], y + 14); ctx.lineTo(s[1], y + 14); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.fillStyle = q[2]; ctx.fillText(q[1], mx, y + 32);
+    });
+  }
 
-**M18 k‑Space** — [077](modules/m18-k-space.qmd#s077) · [078](modules/m18-k-space.qmd#s078) · [079](modules/m18-k-space.qmd#s079) · [080](modules/m18-k-space.qmd#s080) · [081](modules/m18-k-space.qmd#s081)
+  // 3B görünüm: z dikey (B₀), x sağa, y derinlik (0.32 basık)
+  var OX = 235, OY = 352, LL = 150;
+  function P(mx, my, mz) { return [OX + LL * mx, OY - LL * mz + 0.32 * LL * my]; }
+  function state(t) {                                     // 90° darbeden t s sonra
+    var mxy = Math.exp(-t / T2), mz = 1 - Math.exp(-t / T1), ph = OM * t;
+    return { mx: mxy * Math.cos(ph), my: mxy * Math.sin(ph), mz: mz, mxy: mxy };
+  }
+  // grafikler
+  var GX0 = 520, GX1 = 880, G1Y = 205, G1A = 62, G2Y0 = 452, G2Y1 = 330;
+  function gx(t) { return GX0 + (GX1 - GX0) * t / TEND; }
 
-**M19 Fourier Dönüşümüne Giriş** — [082](modules/m19-fourier-donusumune-giris.qmd#s082) · [083](modules/m19-fourier-donusumune-giris.qmd#s083) · [084](modules/m19-fourier-donusumune-giris.qmd#s084) · [085](modules/m19-fourier-donusumune-giris.qmd#s085) · [086](modules/m19-fourier-donusumune-giris.qmd#s086) · [087](modules/m19-fourier-donusumune-giris.qmd#s087)
+  function draw(tt) {
+    var t = Math.min(tt % PER, TEND);
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    drawEq(W0 / 2, 52);
+    // eksenler ve yatay düzlem
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.ellipse(OX, OY, LL, 0.32 * LL, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.beginPath(); ctx.moveTo(OX - LL - 10, OY); ctx.lineTo(OX + LL + 10, OY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(OX - 0.32 * LL * 0.9, OY - 0.32 * LL * 0.9 * 0.2); ctx.lineTo(OX + 0.32 * LL * 0.9, OY + 0.32 * LL * 0.9 * 0.2); ctx.stroke();
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(125,200,255,0.55)';
+    ctx.beginPath(); ctx.moveTo(OX, OY + 40); ctx.lineTo(OX, OY - LL - 34); ctx.stroke(); ctx.setLineDash([]);
+    arrowHead(OX, OY - LL - 14, OX, OY - LL - 42, 9, 'rgba(125,200,255,0.8)');
+    label(OX + 10, OY - LL - 26, 'B', '0', 'rgba(160,215,255,0.9)', 18, 12);
+    // ucun izi: sarmal
+    ctx.strokeStyle = 'rgba(255,211,138,0.45)'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var s = 0, first = true; s <= t; s += 0.02) {
+      var q = state(s), pq = P(q.mx, q.my, q.mz);
+      if (first) { ctx.moveTo(pq[0], pq[1]); first = false; } else ctx.lineTo(pq[0], pq[1]);
+    }
+    ctx.stroke();
+    var st = state(t), pt = P(st.mx, st.my, st.mz), pxy = P(st.mx, st.my, 0), pz = P(0, 0, st.mz);
+    // M_xy: yatay düzlemdeki pay (yeşil); M_z: dikey pay (turuncu)
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pt[0], pt[1]); ctx.lineTo(pxy[0], pxy[1]); ctx.moveTo(pt[0], pt[1]); ctx.lineTo(pz[0], pz[1]); ctx.stroke();
+    ctx.setLineDash([]);
+    vec(OX, OY, pxy[0], pxy[1], CG, 4, 12);
+    vec(OX, OY, pz[0], pz[1], CO, 4, 12);
+    ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.9)'; ctx.shadowBlur = 12;
+    vec(OX, OY, pt[0], pt[1], CM, 5.5, 16); ctx.restore();
+    var gp = ctx.createRadialGradient(OX - 3, OY - 3, 1, OX, OY, 8);
+    gp.addColorStop(0, '#ffd9b0'); gp.addColorStop(1, '#e76f51');
+    ctx.fillStyle = gp; ctx.beginPath(); ctx.arc(OX, OY, 8, 0, TAU); ctx.fill();
+    label(pt[0] + 10, pt[1] - 8, 'M', '', CM, 24, 0, true);
+    label(pxy[0] + (st.mx >= 0 ? 8 : -46), pxy[1] + 26, 'M', 'xy', CG, 20, 13, true);
+    label(st.mx < 0 ? OX + 12 : OX - 46, pz[1] + 6, 'M', 'z', CO, 20, 13, false);   // M'nin olmadığı tarafta
+    // grafik 1: M_xy salınımı ve zarfı (söner)
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(GX0, G1Y); ctx.lineTo(GX1, G1Y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(GX0, G1Y - G1A - 12); ctx.lineTo(GX0, G1Y + G1A + 12); ctx.stroke();
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(120,235,160,0.45)';
+    [1, -1].forEach(function (sg) {
+      ctx.beginPath();
+      for (var s2 = 0; s2 <= TEND; s2 += 0.05) { var yv = G1Y - sg * G1A * Math.exp(-s2 / T2); if (s2 === 0) ctx.moveTo(gx(s2), yv); else ctx.lineTo(gx(s2), yv); }
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.strokeStyle = CG; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (var s3 = 0; s3 <= t; s3 += 0.01) { var q3 = state(s3), y3 = G1Y - G1A * q3.mx; if (s3 === 0) ctx.moveTo(gx(s3), y3); else ctx.lineTo(gx(s3), y3); }
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(gx(t), G1Y - G1A * st.mx, 4, 0, TAU); ctx.fill();
+    label(GX0 + 6, G1Y - G1A - 18, 'M', 'xy', CG, 20, 13, true);
+    // grafik 2: M_z toparlanması
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(GX0, G2Y0); ctx.lineTo(GX1, G2Y0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(GX0, G2Y0); ctx.lineTo(GX0, G2Y1 - 14); ctx.stroke();
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,180,110,0.45)';
+    ctx.beginPath(); ctx.moveTo(GX0, G2Y1); ctx.lineTo(GX1, G2Y1); ctx.stroke(); ctx.setLineDash([]);
+    label(GX1 - 30, G2Y1 - 8, 'M', '0', 'rgba(255,180,110,0.8)', 16, 11);
+    ctx.strokeStyle = CO; ctx.lineWidth = 2.4; ctx.beginPath();
+    for (var s4 = 0; s4 <= t; s4 += 0.02) { var y4 = G2Y0 - (G2Y0 - G2Y1) * state(s4).mz; if (s4 === 0) ctx.moveTo(gx(s4), y4); else ctx.lineTo(gx(s4), y4); }
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(gx(t), G2Y0 - (G2Y0 - G2Y1) * st.mz, 4, 0, TAU); ctx.fill();
+    label(GX0 + 6, G2Y1 - 22, 'M', 'z', CO, 20, 13, false);
+    ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.textAlign = 'right'; ctx.font = 'italic 15px ' + EQF;
+    ctx.fillText('t', GX1, G2Y0 + 20); ctx.fillText('t', GX1, G1Y + 20);
+    ctx.textAlign = 'left';
+  }
 
-**M20 k‑Space → Image Reconstruction** — [088](modules/m20-k-space-image-reconstruction.qmd#s088) · [089](modules/m20-k-space-image-reconstruction.qmd#s089) · [090](modules/m20-k-space-image-reconstruction.qmd#s090) · [091](modules/m20-k-space-image-reconstruction.qmd#s091) · [092](modules/m20-k-space-image-reconstruction.qmd#s092) · [093](modules/m20-k-space-image-reconstruction.qmd#s093)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-echo'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var TE = 6, PER = 10, FLIP = 0.5, T2 = 14;               // gösterim: 90° t = 0, 180° t = TE/2, echo t = TE
+  var N = 9, DW = [], COL = [];
+  for (var i = 0; i < N; i++) {                             // yavaştan (mavi) hızlıya (kırmızı) dönen protonlar
+    DW.push((i - (N - 1) / 2) * 0.24);
+    var h = 210 - 200 * i / (N - 1);
+    COL.push('hsl(' + h + ',85%,65%)');
+  }
+  function arrowHead(x0, y0, x1, y1, s, col) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  // bir protonun yatay düzlemdeki yönü (dx, dy): dy > 0 yukarı. 180° yatay eksen etrafında aynalar (dy → −dy).
+  function dir(i, t) {
+    var h = TE / 2;
+    if (t <= h) { var a = DW[i] * t; return [Math.sin(a), Math.cos(a)]; }
+    if (t <= h + FLIP) {                                    // 180° darbe: aynalanma (döner gibi çevrilir)
+      var a2 = DW[i] * h, u = (t - h) / FLIP;
+      return [Math.sin(a2), Math.cos(a2) * Math.cos(Math.PI * u)];
+    }
+    var a3 = Math.PI - DW[i] * h + DW[i] * (t - h - FLIP);   // aynalandıktan sonra aynı hızla devam: TE'de hepsi aynı yönde
+    return [Math.sin(a3), Math.cos(a3)];
+  }
+  function sumAt(t) {
+    var sx = 0, sy = 0;
+    for (var i = 0; i < N; i++) { var d = dir(i, t); sx += d[0]; sy += d[1]; }
+    var dec = Math.exp(-t / T2);
+    return [sx / N * dec, sy / N * dec];
+  }
+  // zaman çizelgesi
+  var TX0 = 470, TX1 = 880, RFY = 150, SY = 380, SA = 150;
+  function tx(t) { return TX0 + (TX1 - TX0) * t / 8.5; }
+  function sinc(x0, amp, w) {
+    ctx.beginPath();
+    for (var k = -40; k <= 40; k++) {
+      var u = k / 40, v = Math.abs(u) < 1e-6 ? 1 : Math.sin(3 * Math.PI * u) / (3 * Math.PI * u);
+      var x = x0 + u * w, y = RFY - amp * v * (0.54 + 0.46 * Math.cos(Math.PI * u));
+      if (k === -40) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  // sinyal büyüklüğü (|toplam|), TE ile hizalı: 180° aynalaması TE'de sinyali geri getirir
+  var SIG = [];
+  for (var s = 0; s <= 8.5 + 1e-9; s += 0.02) { var q = sumAt(s); SIG.push([s, Math.hypot(q[0], q[1])]); }
 
-**M21 Radon Dönüşümü ve CT ile Karşılaştırma** — [094](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s094) · [095](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s095) · [096](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s096) · [097](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s097)
+  function draw(tt) {
+    var t = tt % PER, tc = Math.min(t, 8.5);
+    var g = ctx.createLinearGradient(0, 0, 0, H0);
+    g.addColorStop(0, '#071027'); g.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W0, H0);
+    // yatay düzlem (yukarıdan)
+    var CX = 220, CY = 250, R = 170;
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(CX, CY, R, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(CX - R, CY); ctx.lineTo(CX + R, CY); ctx.moveTo(CX, CY - R); ctx.lineTo(CX, CY + R); ctx.stroke();
+    var h = TE / 2, flash = tc > h && tc < h + FLIP ? Math.sin(Math.PI * (tc - h) / FLIP) : 0;
+    if (flash > 0) {                                         // 180° darbe anı
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.5 * flash).toFixed(3) + ')'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(CX - R - 10, CY); ctx.lineTo(CX + R + 10, CY); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + flash.toFixed(3) + ')'; ctx.font = '800 22px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('180°', CX + R - 30, CY - 14);
+    }
+    var dec = Math.exp(-tc / T2);
+    for (var i = 0; i < N; i++) {
+      var d = dir(i, tc), x1 = CX + R * 0.88 * dec * d[0], y1 = CY - R * 0.88 * dec * d[1];
+      ctx.strokeStyle = COL[i]; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(x1, y1); ctx.stroke();
+      arrowHead(CX, CY, x1, y1, 11, COL[i]);
+    }
+    var sm = sumAt(tc), sx = CX + R * 0.88 * sm[0], sy = CY - R * 0.88 * sm[1];
+    ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.95)'; ctx.shadowBlur = 16;
+    ctx.strokeStyle = 'rgba(255,211,138,1)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(sx, sy); ctx.stroke();
+    if (Math.hypot(sx - CX, sy - CY) > 20) arrowHead(CX, CY, sx, sy, 20, 'rgba(255,211,138,1)');
+    ctx.restore();
+    ctx.fillStyle = '#ffd9b0'; ctx.beginPath(); ctx.arc(CX, CY, 7, 0, TAU); ctx.fill();
+    // zaman çizelgesi: RF darbeleri
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(TX0 - 6, RFY); ctx.lineTo(TX1, RFY); ctx.moveTo(TX0 - 6, SY); ctx.lineTo(TX1, SY); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2;
+    sinc(tx(0) + 10, 34, 18); sinc(tx(h + FLIP / 2), 62, 18);
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '700 15px system-ui, sans-serif';
+    ctx.fillText('90°', tx(0) + 10, RFY + 26); ctx.fillText('180°', tx(h + FLIP / 2), RFY + 26);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('RF', TX0 - 6, RFY - 74);
+    ctx.fillText('sinyal', TX0 - 6, SY - SA - 22);
+    // sinyal: FID söner, TE'de echo
+    ctx.fillStyle = 'rgba(120,235,160,0.16)'; ctx.strokeStyle = 'rgba(120,235,160,0.95)'; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(tx(0), SY);
+    for (var k2 = 0; k2 < SIG.length && SIG[k2][0] <= tc; k2++) ctx.lineTo(tx(SIG[k2][0]), SY - SA * SIG[k2][1]);
+    var last = Math.min(k2 - 1, SIG.length - 1);
+    ctx.lineTo(tx(SIG[Math.max(last, 0)][0]), SY); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(tx(0), SY - SA * SIG[0][1]);
+    for (var k3 = 1; k3 < SIG.length && SIG[k3][0] <= tc; k3++) ctx.lineTo(tx(SIG[k3][0]), SY - SA * SIG[k3][1]);
+    ctx.stroke();
+    // TE işareti ve imleç
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tx(TE + FLIP), RFY + 40); ctx.lineTo(tx(TE + FLIP), SY + 6); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 14px system-ui, sans-serif';
+    ctx.fillText('TE', tx(TE + FLIP), SY + 26);
+    if (tc > 0.6) { ctx.fillStyle = 'rgba(120,235,160,0.9)'; ctx.fillText('FID', tx(0.55), SY - SA * 0.55); }
+    if (tc > TE + FLIP - 0.4) { ctx.fillStyle = 'rgba(120,235,160,1)'; ctx.font = '800 17px system-ui, sans-serif'; ctx.fillText('echo', tx(TE + FLIP), SY - SA - 10); }
+    ctx.strokeStyle = 'rgba(255,211,138,0.85)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(tx(tc), RFY - 70); ctx.lineTo(tx(tc), SY + 6); ctx.stroke();
+    ctx.textAlign = 'left';
+  }
 
-**M22 Sekans ve Kontrast Düğmeleri** — [098](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s098) · [099](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s099) · [100](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s100) · [101](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s101)
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-grad'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var PER = 10.8, T1 = 2.8, T2 = 4.0, FADE = 0.4;          // 0–2.8 s gradient kapalı, 2.8–4 s açılır, sonra açık
+  var N = 9, XC = 470, DX = 84, W = 0.55 * TAU, SPREAD = 0.6;
+  var X = [], RAMP = [], GOLD = [255, 211, 138];
+  function hsl(h, s, l) {
+    s /= 100; l /= 100;
+    var a = s * Math.min(l, 1 - l);
+    function f(n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }
+    return [f(0), f(8), f(4)];
+  }
+  for (var i = 0; i < N; i++) { X.push(XC + (i - 4) * DX); RAMP.push(hsl(210 - 200 * i / (N - 1), 85, 65)); }
+  function smooth(u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
+  function gAt(t) { return smooth((t - T1) / (T2 - T1)); }
+  function gInt(t) {                                         // ∫g dt, analitik: fazlar kare hızından bağımsız
+    var L = T2 - T1;
+    if (t <= T1) return 0;
+    if (t <= T2) { var u = (t - T1) / L; return L * (u * u * u - u * u * u * u / 2); }
+    return L / 2 + (t - T2);
+  }
+  function col(i, g, a) {                                    // kapalıyken hepsi altın; açıldıkça yavaş mavi → hızlı kırmızı
+    var c = RAMP[i];
+    return 'rgba(' + Math.round(GOLD[0] + (c[0] - GOLD[0]) * g) + ',' + Math.round(GOLD[1] + (c[1] - GOLD[1]) * g) + ',' +
+      Math.round(GOLD[2] + (c[2] - GOLD[2]) * g) + ',' + a + ')';
+  }
+  function arrowHead(x0, y0, x1, y1, s, c) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - s * Math.cos(a - 0.45), y1 - s * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - s * Math.cos(a + 0.45), y1 - s * Math.sin(a + 0.45)); ctx.fill();
+  }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function txt(s, x, y, a, font, c, align) {
+    if (a <= 0.01) return;
+    ctx.globalAlpha = a; ctx.fillStyle = c; ctx.font = font; ctx.textAlign = align || 'center';
+    ctx.fillText(s, x, y); ctx.globalAlpha = 1;
+  }
+  var F13 = '600 13px system-ui, sans-serif', F14 = '600 14px system-ui, sans-serif';
 
-**M23 T1‑Weighted Görüntü Baştan Sona** — [102](modules/m23-t1w-goruntu-bastan-sona.qmd#s102) · [103](modules/m23-t1w-goruntu-bastan-sona.qmd#s103)
+  function draw(tt) {
+    var t = tt % PER, g = gAt(t), G = gInt(t);
+    var bg = ctx.createLinearGradient(0, 0, 0, H0);
+    bg.addColorStop(0, '#071027'); bg.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W0, H0);
+    var PH = [];
+    for (var i = 0; i < N; i++) PH.push(W * t + W * SPREAD * (i - 4) / 4 * G);
 
-**M24 Görüntü Kalitesi: Gürültü ve Artefaktlar** — [104](modules/m24-goruntu-kalitesi.qmd#s104) · [105](modules/m24-goruntu-kalitesi.qmd#s105) · [106](modules/m24-goruntu-kalitesi.qmd#s106)
+    // satır adları
+    var dim = 'rgba(255,255,255,0.45)';
+    txt('alan', 18, 118, 1, F13, dim, 'left'); txt('protonlar', 18, 252, 1, F13, dim, 'left');
+    txt('sinyal', 18, 380, 1, F13, dim, 'left'); txt('frekans', 18, 453, 1, F13, dim, 'left');
 
-**M25 Hızlı Görüntüleme: Echo Treni, EPI ve 3B** — [107](modules/m25-hizli-goruntuleme.qmd#s107) · [108](modules/m25-hizli-goruntuleme.qmd#s108) · [109](modules/m25-hizli-goruntuleme.qmd#s109)
+    // anahtar: gradient kapalı / açık
+    var PX = XC - 100, PY = 12;
+    rr(PX, PY, 200, 34, 17); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+    ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.stroke();
+    ctx.globalAlpha = g; ctx.strokeStyle = 'rgba(255,211,138,0.9)'; ctx.stroke(); ctx.globalAlpha = 1;
+    rr(PX + 14, PY + 9, 34, 16, 8); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+    ctx.globalAlpha = g; ctx.fillStyle = 'rgba(255,211,138,0.9)'; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(PX + 22 + 18 * g, PY + 17, 6, 0, TAU); ctx.fill();
+    txt('gradient kapalı', PX + 60, PY + 22, 1 - g, '700 15px system-ui, sans-serif', 'rgba(255,255,255,0.85)', 'left');
+    txt('gradient açık', PX + 60, PY + 22, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)', 'left');
 
-**M26 Cihazdan DICOM'a** — [110](modules/m26-cihazdan-dicoma.qmd#s110) · [111](modules/m26-cihazdan-dicoma.qmd#s111) · [112](modules/m26-cihazdan-dicoma.qmd#s112)
+    // sütun kılavuzları: açıkken her proton, sinyali ve frekansı aynı dikeyde
+    ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.04 + 0.12 * g).toFixed(3) + ')';
+    ctx.beginPath();
+    for (var c0 = 0; c0 < N; c0++) { ctx.moveTo(X[c0], 162); ctx.lineTo(X[c0], 438); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // alan: kapalıyken her yerde eşit, açıkken soldan sağa artar
+    var BY = 152, xa = X[0] - 36, xb = X[N - 1] + 36;
+    function Lx(x) { return 52 + g * 28 * (x - XC) / (4 * DX); }
+    ctx.fillStyle = 'rgba(110,170,255,0.08)';
+    ctx.beginPath(); ctx.moveTo(xa, BY); ctx.lineTo(xa, BY - Lx(xa)); ctx.lineTo(xb, BY - Lx(xb)); ctx.lineTo(xb, BY); ctx.closePath(); ctx.fill();
+    ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(140,190,255,0.35)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(xa, BY - Lx(xa)); ctx.lineTo(xb, BY - Lx(xb)); ctx.stroke(); ctx.setLineDash([]);
+    for (var a1 = 0; a1 < N; a1++) {
+      var L = Lx(X[a1]), fc = 'rgba(150,195,255,0.95)';
+      ctx.strokeStyle = fc; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(X[a1], BY); ctx.lineTo(X[a1], BY - L + 9); ctx.stroke();
+      arrowHead(X[a1], BY, X[a1], BY - L, 12, fc);
+    }
+    txt('her yerde aynı alan', XC, 86, 1 - g, F14, 'rgba(170,205,255,0.9)');
+    txt('zayıf alan', X[0], BY - Lx(X[0]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+    txt('güçlü alan', X[N - 1], BY - Lx(X[N - 1]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+
+    // kesit ve protonlar
+    rr(100, 172, 740, 140, 18); ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.2; ctx.stroke();
+    var PY0 = 292, EY = 216, RX = 20, RY = 6;
+    for (var p = 0; p < N; p++) {
+      var cx = X[p], ph = PH[p], cc = col(p, g, 1);
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, PY0); ctx.lineTo(cx, EY - 16); ctx.stroke();
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath(); ctx.ellipse(cx, EY, RX, RY, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = col(p, g, 0.5); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, EY, RX, RY, 0, ph - 1.4, ph); ctx.stroke();
+      var tx = cx + RX * Math.cos(ph), ty = EY + RY * Math.sin(ph);
+      var ang = Math.atan2(ty - PY0, tx - cx), hx = tx - 9 * Math.cos(ang), hy = ty - 9 * Math.sin(ang);
+      ctx.strokeStyle = cc; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, PY0); ctx.lineTo(hx, hy); ctx.stroke();
+      arrowHead(cx, PY0, tx, ty, 12, cc);
+      ctx.save(); ctx.shadowColor = cc; ctx.shadowBlur = 10;
+      ctx.fillStyle = cc; ctx.beginPath(); ctx.arc(cx, PY0, 5.5, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    txt('hepsi aynı hızda döner', XC, 334, 1 - g, F13, 'rgba(255,255,255,0.7)');
+    txt('yavaş', X[0], 334, g, F13, 'rgba(255,255,255,0.7)');
+    txt('hızlı', X[N - 1], 334, g, F13, 'rgba(255,255,255,0.7)');
+
+    // sinyal: her proton kendi hızında salınır
+    var WY = 376, WW = 64;
+    for (var s = 0; s < N; s++) {
+      var cyc = 1.5 * (1 + SPREAD * g * (s - 4) / 4), x0 = X[s] - WW / 2;
+      ctx.strokeStyle = col(s, g, 0.95); ctx.lineWidth = 2.2; ctx.beginPath();
+      for (var k = 0; k <= 48; k++) {
+        var u = k / 48, y = WY - 17 * Math.sin(PH[s] - TAU * cyc * u);
+        if (k === 0) ctx.moveTo(x0 + u * WW, y); else ctx.lineTo(x0 + u * WW, y);
+      }
+      ctx.stroke();
+    }
+
+    // frekans ekseni: kapalıyken hepsi tek noktada, açıkken her biri kendi yerinde
+    var AY = 448;
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(104, AY); ctx.lineTo(836, AY); ctx.stroke();
+    arrowHead(104, AY, 846, AY, 10, 'rgba(255,255,255,0.35)');
+    for (var d = 0; d < N; d++) {
+      var px = XC + g * (X[d] - XC), dc = col(d, g, 1);
+      ctx.save(); ctx.shadowColor = dc; ctx.shadowBlur = 12;
+      ctx.fillStyle = dc; ctx.beginPath(); ctx.arc(px, AY, 7, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    txt('tek frekans: yerler ayırt edilemez', XC, 428, 1 - g, F14, 'rgba(255,211,138,0.95)');
+    txt('düşük', X[0], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt('yüksek', X[N - 1], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt('her konumun kendi frekansı var', XC, 476, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+
+    // döngü başı ve sonu yumuşak geçiş
+    var fa = t < FADE ? 1 - t / FADE : (t > PER - FADE ? (t - PER + FADE) / FADE : 0);
+    if (fa > 0) { ctx.fillStyle = 'rgba(9,22,48,' + fa.toFixed(3) + ')'; ctx.fillRect(0, 0, W0, H0); }
+    ctx.textAlign = 'left';
+  }
+
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-kspace'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var NR = 9, NC = 11, R = 0.02;                           // 9 satır (her biri bir TR), satırda 11 örnek; R: gradient rampası
+  var DUR = [], START = [], PER = 0, HOLD = 2.8, FADE = 0.4;
+  for (var n0 = 0; n0 < NR; n0++) { DUR.push(n0 < 2 ? 3.6 : 1.8); START.push(PER); PER += DUR[n0]; }
+  var TFILL = PER; PER += HOLD;                            // ilk iki TR yavaş, sonra hızlı; sonunda dolu k-uzayı bekler
+  // bir TR içindeki zamanlar (0–1): RF, Gy + Gx(−), Gx(+) okuma, ADC penceresi
+  var RF1 = 0.10, P0 = 0.14, P1 = 0.30, X0 = 0.34, X1 = 0.86, A0 = 0.36, A1 = 0.84;
+  var SC = NC / (A1 - A0);                                 // Gx alanı → hücre (kx)
+  var PRE = -0.5 * (X1 - X0 - R) / (P1 - P0 - R);          // Gx(−): alanı okumanın yarısı, echo satır ortasında
+  var TK = [];
+  for (var k0 = 0; k0 < NC; k0++) TK.push(A0 + (k0 + 0.5) / NC * (A1 - A0));   // örnek anları = hücre merkezleri
+  var STEP = [[0, 0.12], [0.12, 0.32], [0.32, 0.88], [0.88, 1]];
+  var PILL = ['RF: protonları yatır', 'Gy + Gx(−): satıra git', 'Gx(+) + ADC: hücreye yaz', 'bekle, sonraki TR'];
+
+  function trapV(u, t0, t1) {                              // birim genlikli yamuk gradient
+    if (u <= t0 || u >= t1) return 0;
+    return Math.min(1, (u - t0) / R, (t1 - u) / R);
+  }
+  function trapA(u, t0, t1) {                              // yamuğun t0'dan u'ya kadar alanı
+    if (u <= t0) return 0;
+    var L = t1 - t0, x = Math.min(u, t1) - t0;
+    if (x <= R) return x * x / (2 * R);
+    if (x <= L - R) return R / 2 + (x - R);
+    var y = L - x; return (L - R) - y * y / (2 * R);
+  }
+  function kxAt(u) { return SC * (PRE * trapA(u, P0, P1) + trapA(u, X0, X1)); }        // k = gradient alanı
+  function kyAt(u, n) { return (n - 4) * trapA(u, P0, P1) / (P1 - P0 - R); }
+  function sinc(x) { return Math.abs(x) < 1e-6 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x); }
+  function mag(a, b) { return Math.abs(sinc(0.18 * a) * sinc(0.2 * b)); }                // o k'deki sinyal büyüklüğü
+
+  var TX0 = 140, TX1 = 580, RFY = 82, GYY = 160, GXY = 255, SY = 362, ADY = 368;
+  function tx(u) { return TX0 + (TX1 - TX0) * u; }
+  var CS = 24, GX0 = 615, GY0 = 100;
+  function kX(a) { return GX0 + (a + NC / 2) * CS; }
+  function kY(b) { return GY0 + (NR / 2 - b) * CS; }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function txt(s, x, y, font, c, align) { ctx.fillStyle = c; ctx.font = font; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); }
+  function curve(f, u0, u1, base) {                        // f(u) → y; base verilirse alan kapatılır
+    ctx.beginPath();
+    if (base !== undefined) ctx.moveTo(tx(u0), base);
+    for (var v = u0; v <= u1 + 1e-9; v += 0.002) {
+      if (base === undefined && v === u0) ctx.moveTo(tx(v), f(v)); else ctx.lineTo(tx(v), f(v));
+    }
+    if (base !== undefined) { ctx.lineTo(tx(u1), base); ctx.closePath(); }
+  }
+  function upTo(u, fn) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, tx(u), H0); ctx.clip(); fn(); ctx.restore(); }
+  var F12 = '600 12px system-ui, sans-serif', F13 = '600 13px system-ui, sans-serif', F15 = '700 15px system-ui, sans-serif';
+
+  function draw(tt) {
+    var t = tt % PER, hold = t >= TFILL, n = NR, u = 1;
+    if (!hold) { n = 0; while (n < NR - 1 && t >= START[n + 1]) n++; u = (t - START[n]) / DUR[n]; }
+    var st = hold ? -1 : (u < 0.12 ? 0 : u < 0.32 ? 1 : u < 0.88 ? 2 : 3);
+    var bg = ctx.createLinearGradient(0, 0, 0, H0);
+    bg.addColorStop(0, '#071027'); bg.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W0, H0);
+
+    // adım bantları ve numaraları
+    for (var b = 0; b < 4; b++) {
+      var on = b === st, xa = tx(STEP[b][0]), xb = tx(STEP[b][1]);
+      ctx.fillStyle = on ? 'rgba(255,211,138,0.09)' : 'rgba(255,255,255,0.025)';
+      ctx.fillRect(xa + 1, 36, xb - xa - 2, 352);
+      ctx.fillStyle = on ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.16)';
+      ctx.beginPath(); ctx.arc((xa + xb) / 2, 22, 10, 0, TAU); ctx.fill();
+      txt(String(b + 1), (xa + xb) / 2, 27, '800 13px system-ui, sans-serif', on ? '#1a1206' : 'rgba(255,255,255,0.8)', 'center');
+    }
+    // satır adları ve taban çizgileri
+    var lab = 'rgba(255,255,255,0.8)', dim = 'rgba(255,255,255,0.45)';
+    txt('RF', 20, RFY + 5, F15, lab);
+    txt('Gy', 20, GYY - 2, F15, lab); txt('faz · y', 20, GYY + 16, F12, dim);
+    txt('Gx', 20, GXY - 2, F15, lab); txt('frekans · x', 20, GXY + 16, F12, dim);
+    txt('sinyal', 20, SY - 14, F15, lab); txt('ADC', 20, ADY + 11, F15, lab);
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.beginPath();
+    [RFY, GYY, GXY, SY].forEach(function (y) { ctx.moveTo(TX0, y); ctx.lineTo(TX1, y); });
+    ctx.stroke();
+
+    // RF darbesi
+    var rf = function (v) {
+      if (v >= RF1) return RFY;
+      var w = (v - RF1 / 2) / (RF1 / 2), s = Math.abs(w) < 1e-6 ? 1 : Math.sin(3 * Math.PI * w) / (3 * Math.PI * w);
+      return RFY - 40 * s * (0.54 + 0.46 * Math.cos(Math.PI * w));
+    };
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.25)'; curve(rf, 0, RF1); ctx.stroke();
+    if (!hold) upTo(u, function () { ctx.strokeStyle = 'rgba(255,255,255,0.95)'; curve(rf, 0, RF1); ctx.stroke(); });
+
+    // Gy: her TR'de bir basamak (merdiven); bu TR'ninki vurgulu
+    for (var m = 0; m < NR; m++) {
+      var am = 36 * (m - 4) / 4;
+      ctx.strokeStyle = 'rgba(140,190,255,0.16)'; ctx.lineWidth = 1;
+      curve(function (v) { return GYY - am * trapV(v, P0, P1); }, P0 - 0.01, P1 + 0.01); ctx.stroke();
+    }
+    if (!hold) {
+      var an = 36 * (n - 4) / 4, gy = function (v) { return GYY - an * trapV(v, P0, P1); };
+      ctx.fillStyle = 'rgba(140,190,255,0.14)'; curve(gy, P0, P1, GYY); ctx.fill();
+      upTo(u, function () {
+        ctx.fillStyle = 'rgba(140,190,255,0.35)'; curve(gy, P0, P1, GYY); ctx.fill();
+        ctx.strokeStyle = 'rgba(160,205,255,1)'; ctx.lineWidth = 2.4; curve(gy, P0 - 0.01, P1 + 0.01); ctx.stroke();
+      });
+    }
+
+    // Gx: önce ters (−) sonra okuma (+); her TR'de aynı
+    var gx = function (v) { return GXY - 26 * (PRE * trapV(v, P0, P1) + trapV(v, X0, X1)); };
+    ctx.fillStyle = 'rgba(140,190,255,0.12)'; curve(gx, P0, X1, GXY); ctx.fill();
+    ctx.strokeStyle = 'rgba(140,190,255,0.3)'; ctx.lineWidth = 1.4; curve(gx, 0.12, 0.88); ctx.stroke();
+    if (!hold) upTo(u, function () {
+      ctx.fillStyle = 'rgba(140,190,255,0.35)'; curve(gx, P0, X1, GXY); ctx.fill();
+      ctx.strokeStyle = 'rgba(160,205,255,1)'; ctx.lineWidth = 2.4; curve(gx, 0.12, Math.min(u, 0.88)); ctx.stroke();
+    });
+    txt('−', tx((P0 + P1) / 2), GXY + 62, '800 16px system-ui, sans-serif', 'rgba(160,205,255,0.8)', 'center');
+    txt('+', tx(0.6), GXY - 34, '800 16px system-ui, sans-serif', 'rgba(160,205,255,0.8)', 'center');
+
+    // sinyal: o anki k'deki büyüklük (FID söner, satırın ortasında echo)
+    var adcOn = !hold && u >= A0 && u <= A1;
+    if (!hold && u > RF1) {
+      var sg = function (v) { return SY - 48 * mag(kxAt(v), kyAt(v, n)); };
+      ctx.fillStyle = 'rgba(120,235,160,0.16)'; curve(sg, RF1, u, SY); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,235,160,0.95)'; ctx.lineWidth = 2.2; curve(sg, RF1, u); ctx.stroke();
+    }
+    // ADC penceresi ve örnek anları
+    rr(tx(A0), ADY, tx(A1) - tx(A0), 14, 5);
+    ctx.fillStyle = adcOn ? 'rgba(255,211,138,0.35)' : 'rgba(255,255,255,0.07)'; ctx.fill();
+    ctx.strokeStyle = adcOn ? 'rgba(255,211,138,0.9)' : 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1; ctx.stroke();
+    for (var k = 0; k < NC; k++) {
+      var xs = tx(TK[k]), got = hold || u >= TK[k];
+      ctx.fillStyle = got && !hold ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.arc(xs, ADY + 7, got && !hold ? 3.5 : 2.5, 0, TAU); ctx.fill();
+      if (got && !hold) {
+        var ys = SY - 48 * mag(k - 5, n - 4);
+        ctx.strokeStyle = 'rgba(255,211,138,0.35)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(xs, ys); ctx.lineTo(xs, ADY); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,211,138,1)'; ctx.beginPath(); ctx.arc(xs, ys, 3.5, 0, TAU); ctx.fill();
+      }
+    }
+    // imleç
+    if (!hold) {
+      ctx.strokeStyle = 'rgba(255,211,138,0.9)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(tx(u), 34); ctx.lineTo(tx(u), 388); ctx.stroke();
+    }
+
+    // k-uzayı
+    txt('k-uzayı', GX0 + NC * CS / 2, 80, F15, lab, 'center');
+    txt('ky ↑', GX0, 92, F12, dim); txt('kx →', GX0 + NC * CS, GY0 + NR * CS + 18, F12, dim, 'right');
+    for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
+      var x = GX0 + c * CS, y = GY0 + (NR - 1 - r) * CS;
+      var w = hold || r < n || (r === n && u >= TK[c]);
+      if (w) {
+        var br = Math.pow(mag(c - 5, r - 4), 0.6);
+        ctx.fillStyle = 'rgba(255,226,170,' + (0.1 + 0.9 * br).toFixed(3) + ')';
+      } else ctx.fillStyle = 'rgba(255,255,255,0.03)';
+      ctx.fillRect(x + 1, y + 1, CS - 2, CS - 2);
+      if (!hold && r === n && w) {
+        var age = (u - TK[c]) * DUR[n];
+        if (age < 0.35) {                                    // yeni yazılan hücre: parlar, örnekten çizgi gelir
+          var al = 1 - age / 0.35;
+          ctx.strokeStyle = 'rgba(255,211,138,' + al.toFixed(3) + ')'; ctx.lineWidth = 2.5; ctx.strokeRect(x + 1, y + 1, CS - 2, CS - 2);
+          ctx.strokeStyle = 'rgba(255,211,138,' + (0.6 * al).toFixed(3) + ')'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(tx(TK[c]), SY - 48 * mag(c - 5, n - 4)); ctx.lineTo(x + CS / 2, y + CS / 2); ctx.stroke();
+        }
+      }
+    }
+    ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(kX(0), GY0); ctx.lineTo(kX(0), GY0 + NR * CS); ctx.moveTo(GX0, kY(0)); ctx.lineTo(GX0 + NC * CS, kY(0));
+    ctx.stroke(); ctx.setLineDash([]);
+    if (!hold) {
+      ctx.strokeStyle = 'rgba(255,211,138,0.8)'; ctx.lineWidth = 1.6; ctx.strokeRect(GX0, kY(n - 4) - CS / 2, NC * CS, CS);
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,211,138,0.6)'; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (var v = 0; v <= u + 1e-9; v += 0.004) {
+        var px = kX(kxAt(v)), py = kY(kyAt(v, n));
+        if (v === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      var dx = kX(kxAt(u)), dy = kY(kyAt(u, n));
+      ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.95)'; ctx.shadowBlur = 12;
+      ctx.fillStyle = 'rgba(255,211,138,1)'; ctx.beginPath(); ctx.arc(dx, dy, 6, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    txt(hold ? 'k-uzayı doldu: 9 / 9 satır' : 'TR ' + (n + 1) + ' / 9 · satır ' + (n + 1) + ' yazılıyor',
+        GX0 + NC * CS / 2, GY0 + NR * CS + 44, F13, hold ? 'rgba(255,211,138,1)' : lab, 'center');
+
+    // adımlar (alttaki değişen açıklama satırı kullanıcı isteğiyle kaldırıldı)
+    var PW = 207;
+    for (var p = 0; p < 4; p++) {
+      var pon = p === st, px0 = 20 + p * (PW + 12);
+      rr(px0, 424, PW, 28, 14);
+      ctx.fillStyle = pon ? 'rgba(255,211,138,0.16)' : 'rgba(255,255,255,0.04)'; ctx.fill();
+      ctx.strokeStyle = pon ? 'rgba(255,211,138,0.9)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.2; ctx.stroke();
+      txt((p + 1) + '  ' + PILL[p], px0 + 14, 443, F13, pon ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.6)');
+    }
+
+    // döngü başı ve sonu yumuşak geçiş
+    var fa = t < FADE ? 1 - t / FADE : (t > PER - FADE ? (t - PER + FADE) / FADE : 0);
+    if (fa > 0) { ctx.fillStyle = 'rgba(9,22,48,' + fa.toFixed(3) + ')'; ctx.fillRect(0, 0, W0, H0); }
+    ctx.textAlign = 'left';
+  }
+
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-fourier'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI, N = 64, H = N / 2;
+  var CT = new Float64Array(N), ST = new Float64Array(N);
+  for (var q = 0; q < N; q++) { CT[q] = Math.cos(TAU * q / N); ST[q] = Math.sin(TAU * q / N); }
+  // fantom: kafa kesitine benzer elipsler (merkez u, v; yarı eksenler; dönme°; değer), 2 × 2 alt örnekleme
+  var EL = [[0, 0, 0.70, 0.90, 0, 1.0], [0, -0.02, 0.64, 0.84, 0, -0.55], [0.2, 0.05, 0.10, 0.28, -18, -0.3],
+            [-0.2, 0.05, 0.13, 0.34, 18, -0.3], [0, -0.45, 0.07, 0.07, 0, 0.4], [0, 0.5, 0.16, 0.10, 0, 0.25]];
+  function phantom(u, v) {
+    var s = 0;
+    for (var e = 0; e < EL.length; e++) {
+      var E = EL[e], a = E[4] * Math.PI / 180, du = u - E[0], dv = v - E[1];
+      var ru = du * Math.cos(a) + dv * Math.sin(a), rv = -du * Math.sin(a) + dv * Math.cos(a);
+      if (ru * ru / (E[2] * E[2]) + rv * rv / (E[3] * E[3]) <= 1) s += E[5];
+    }
+    return s;
+  }
+  var F0 = new Float64Array(N * N);
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
+    var acc = 0;
+    for (var sy = 0; sy < 2; sy++) for (var sx = 0; sx < 2; sx++)
+      acc += phantom(-1 + (2 * c + 0.5 + sx) / N, 1 - (2 * r + 0.5 + sy) / N);
+    F0[r * N + c] = acc / 4;
+  }
+  // 2B ayrık Fourier dönüşümü (önce satırlar, sonra sütunlar): k-uzayı
+  var Rr = new Float64Array(N * N), Ri = new Float64Array(N * N), Kr = new Float64Array(N * N), Ki = new Float64Array(N * N);
+  for (var y0 = 0; y0 < N; y0++) for (var kx0 = 0; kx0 < N; kx0++) {
+    var K = kx0 - H, sr = 0, si = 0;
+    for (var x0 = 0; x0 < N; x0++) { var i0 = ((K * x0) % N + N) % N; sr += F0[y0 * N + x0] * CT[i0]; si -= F0[y0 * N + x0] * ST[i0]; }
+    Rr[y0 * N + kx0] = sr; Ri[y0 * N + kx0] = si;
+  }
+  for (var ky1 = 0; ky1 < N; ky1++) for (var kx1 = 0; kx1 < N; kx1++) {
+    var KY = ky1 - H, sr2 = 0, si2 = 0;
+    for (var y1 = 0; y1 < N; y1++) {
+      var i1 = ((KY * y1) % N + N) % N, cr = CT[i1], ci = -ST[i1], ar = Rr[y1 * N + kx1], ai = Ri[y1 * N + kx1];
+      sr2 += ar * cr - ai * ci; si2 += ar * ci + ai * cr;
+    }
+    Kr[ky1 * N + kx1] = sr2; Ki[ky1 * N + kx1] = si2;
+  }
+  // ekleme sırası: merkezden dışa; her adımda k ve −k birlikte (toplam hep gerçel)
+  function wrap(k) { return ((k + H) % N + N) % N - H; }
+  function ix(kx, ky) { return (ky + H) * N + (kx + H); }
+  var ORD = [];
+  for (var a1 = 0; a1 < N; a1++) for (var b1 = 0; b1 < N; b1++) ORD.push([b1 - H, a1 - H]);
+  ORD.sort(function (p, q) {
+    return (p[0] * p[0] + p[1] * p[1]) - (q[0] * q[0] + q[1] * q[1]) || Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0]);
+  });
+  var seen = new Uint8Array(N * N), GRP = [];
+  for (var g = 0; g < ORD.length; g++) {
+    var A = ORD[g], j0 = ix(A[0], A[1]); if (seen[j0]) continue;
+    var j1 = ix(wrap(-A[0]), wrap(-A[1]));
+    seen[j0] = 1; seen[j1] = 1;
+    GRP.push(j1 === j0 ? [j0] : [j0, j1]);
+  }
+  var STEPS = GRP.length, TB = 12, HOLD = 3, PER = TB + HOLD, RATE = Math.log(STEPS) / TB, FADE = 0.4;
+  var stepOf = new Int32Array(N * N);
+  for (var s1 = 0; s1 < STEPS; s1++) for (var m1 = 0; m1 < GRP[s1].length; m1++) stepOf[GRP[s1][m1]] = s1;
+  var IMG = new Float64Array(N * N), done = 0;
+  function addStep(s) {
+    var G = GRP[s];
+    for (var m = 0; m < G.length; m++) {
+      var id = G[m], kx = id % N - H, ky = Math.floor(id / N) - H, fr = Kr[id] / (N * N), fi = Ki[id] / (N * N);
+      for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+        var t = (((kx * x + ky * y) % N) + N) % N;
+        IMG[y * N + x] += fr * CT[t] - fi * ST[t];
+      }
+    }
+  }
+  function off() { var e = document.createElement('canvas'); e.width = N; e.height = N; return e; }
+  var cK = off(), cP = off(), cI = off(), xK = cK.getContext('2d'), xP = cP.getContext('2d'), xI = cI.getContext('2d');
+  var dK = xK.createImageData(N, N), dP = xP.createImageData(N, N), dI = xI.createImageData(N, N);
+  var LOGK = new Float64Array(N * N), mx = 0;
+  for (var z0 = 0; z0 < N * N; z0++) { LOGK[z0] = Math.log(1 + Math.hypot(Kr[z0], Ki[z0])); if (LOGK[z0] > mx) mx = LOGK[z0]; }
+  for (var z1 = 0; z1 < N * N; z1++) LOGK[z1] /= mx;
+  function putK(m) {                                       // kullanılmış hücreler parlak, sıradakiler sönük
+    var d = dK.data;
+    for (var z = 0; z < N * N; z++) {
+      var v = LOGK[z], b = stepOf[z] < m ? 30 + 225 * v : 8 + 34 * v;
+      d[4 * z] = b; d[4 * z + 1] = b * 0.94; d[4 * z + 2] = b * 0.82; d[4 * z + 3] = 255;
+    }
+    xK.putImageData(dK, 0, 0);
+  }
+  function putI() {
+    var d = dI.data;
+    for (var z = 0; z < N * N; z++) {
+      var b = 255 * Math.max(0, Math.min(1, IMG[z]));
+      d[4 * z] = b; d[4 * z + 1] = b; d[4 * z + 2] = b; d[4 * z + 3] = 255;
+    }
+    xI.putImageData(dI, 0, 0);
+  }
+  function putP(s) {                                       // seçilen hücrenin deseni (kendi fazıyla)
+    var id = GRP[s][0], kx = id % N - H, ky = Math.floor(id / N) - H, phs = Math.atan2(Ki[id], Kr[id]), d = dP.data;
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var b = 255 * (0.5 + 0.5 * Math.cos(TAU * (kx * x + ky * y) / N + phs)), z = y * N + x;
+      d[4 * z] = b; d[4 * z + 1] = b * 0.92; d[4 * z + 2] = b * 0.75; d[4 * z + 3] = 255;
+    }
+    xP.putImageData(dP, 0, 0);
+  }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function txt(s, x, y, font, col) { ctx.fillStyle = col; ctx.font = font; ctx.textAlign = 'center'; ctx.fillText(s, x, y); }
+  var PS = 270, PX = [20, 317, 614], PY = 108, lastM = -1, lastPat = -1, patT = -1e9;
+  var TIT = ['k-uzayı', 'bu hücrenin deseni', 'desenlerin toplamı'];
+  var CAP = ['merkez kaba, kenar ince desen', 'yönü ve sıklığı hücrenin yerinden', 'eklendikçe görüntü keskinleşir'];
+  var GOLD = 'rgba(255,211,138,1)';
+
+  function draw(tt) {
+    var t = tt % PER, m = Math.min(STEPS, Math.max(1, Math.floor(Math.exp(RATE * t))));
+    if (m < done) { IMG.fill(0); done = 0; }               // döngü başı: baştan kur
+    while (done < m) { addStep(done); done++; }
+    if (m !== lastM) { putK(m); putI(); lastM = m; }
+    var ps = m - 1;
+    if (ps !== lastPat && (ps < 30 || tt - patT > 0.12 || tt < patT)) { putP(ps); lastPat = ps; patT = tt; }
+
+    var bg = ctx.createLinearGradient(0, 0, 0, H0);
+    bg.addColorStop(0, '#071027'); bg.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W0, H0);
+    var SRC = [cK, cP, cI], hold = m >= STEPS;
+    for (var p = 0; p < 3; p++) {
+      ctx.save(); rr(PX[p], PY, PS, PS, 10); ctx.clip();
+      ctx.imageSmoothingEnabled = p === 2;
+      ctx.globalAlpha = p === 1 && hold ? 0.3 : 1;
+      ctx.drawImage(SRC[p], PX[p], PY, PS, PS);
+      ctx.restore(); ctx.globalAlpha = 1;
+      rr(PX[p], PY, PS, PS, 10); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2; ctx.stroke();
+      txt(TIT[p], PX[p] + PS / 2, PY - 14, '700 16px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+      txt(CAP[p], PX[p] + PS / 2, PY + PS + 28, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.55)');
+    }
+    if (!hold) {                                             // k-uzayında seçilen hücre(ler)
+      var G = GRP[ps];
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2;
+      for (var q2 = 0; q2 < G.length; q2++) {
+        var cx = PX[0] + (G[q2] % N + 0.5) * PS / N, cy = PY + (Math.floor(G[q2] / N) + 0.5) * PS / N;
+        ctx.beginPath(); ctx.arc(cx, cy, 7, 0, TAU); ctx.stroke();
+      }
+    }
+    txt('→', (PX[0] + PS + PX[1]) / 2, PY + PS / 2 + 9, '800 26px system-ui, sans-serif', GOLD);
+    txt('+', (PX[1] + PS + PX[2]) / 2, PY + PS / 2 + 10, '800 30px system-ui, sans-serif', GOLD);
+
+    var fa = t < FADE ? 1 - t / FADE : (t > PER - FADE ? (t - PER + FADE) / FADE : 0);
+    if (fa > 0) { ctx.fillStyle = 'rgba(9,22,48,' + fa.toFixed(3) + ')'; ctx.fillRect(0, 0, W0, H0); }
+    ctx.textAlign = 'left';
+  }
+
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-t1'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  // dokular: ad, T₁ (ms, 3 T), renk
+  var TIS = [['yağ', 380, '#FFC46B'], ['beyaz cevher', 830, '#8EC5FF'], ['gri cevher', 1330, '#C9A7FF'], ['BOS', 4000, '#5FD4B8']];
+  var X0 = 70, X1 = 520, YT = 92, YB = 380, TMAX = 2000, MARK = [500, 2000];
+  var LEAD = 0.6, RUN = 6, FADE = 0.4;                      // bir kez: 0.6 s bekle, 6 s çiz, uzun TR kesiti 0.5 s belirsin, dur
+  function X(ms) { return X0 + (X1 - X0) * ms / TMAX; }
+  function Y(v) { return YB - (YB - YT) * v; }
+  function mz(ms, T1) { return 1 - Math.exp(-ms / T1); }
+  function clamp(u) { return Math.max(0, Math.min(1, u)); }
+  // her TR'de okunan Mz; görüntü kendi en parlağına göre pencerelenir
+  var VAL = MARK.map(function (tr) {
+    var v = TIS.map(function (d) { return mz(tr, d[1]); }), mx = Math.max.apply(null, v);
+    return v.map(function (a) { return a / mx; });
+  });
+  function txt(s, x, y, font, col, align) { ctx.fillStyle = col; ctx.font = font; ctx.textAlign = align || 'left'; ctx.fillText(s, x, y); }
+  function gray(v, a) { var b = Math.round(255 * (0.05 + 0.95 * v * a)); return 'rgb(' + b + ',' + b + ',' + b + ')'; }
+  function blob(cx, cy, rx, ry, amp, lobes) {
+    ctx.beginPath();
+    for (var k = 0; k <= 160; k++) {
+      var th = TAU * k / 160, f = 1 + amp * Math.sin(lobes * th), x = cx + rx * f * Math.cos(th), y = cy + ry * f * Math.sin(th);
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function head(cx, cy, v, a) {                            // v: [yağ, beyaz cevher, gri cevher, BOS] parlaklığı
+    ctx.fillStyle = gray(v[0], a); blob(cx, cy, 64, 78, 0, 0); ctx.fill();        // kafa derisi altı yağ
+    ctx.fillStyle = '#0a0a0a'; blob(cx, cy, 58, 72, 0, 0); ctx.fill();             // kemik: sinyal yok
+    ctx.fillStyle = gray(v[3], a); blob(cx, cy, 55, 69, 0, 0); ctx.fill();        // ince sıvı katmanı
+    ctx.fillStyle = gray(v[2], a); blob(cx, cy, 52, 66, 0.035, 11); ctx.fill();   // gri cevher (kıvrımlı)
+    ctx.fillStyle = gray(v[1], a); blob(cx, cy, 38, 51, 0.07, 9); ctx.fill();     // beyaz cevher
+    ctx.fillStyle = gray(v[3], a);                                                  // ventriküller (BOS)
+    ctx.beginPath(); ctx.ellipse(cx - 9, cy - 4, 6, 17, 0.25, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + 9, cy - 4, 6, 17, -0.25, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.18 * (1 - a)).toFixed(3) + ')'; ctx.lineWidth = 1;
+    blob(cx, cy, 64, 78, 0, 0); ctx.stroke();
+  }
+  var F12 = '600 12px system-ui, sans-serif', F13 = '600 13px system-ui, sans-serif', F15 = '700 15px system-ui, sans-serif';
+  var GOLD = 'rgba(255,211,138,1)', DIM = 'rgba(255,255,255,0.55)';
+
+  function draw(tt) {
+    var t = Math.min(tt, LEAD + RUN + 0.6), ms = Math.max(0, Math.min(TMAX, (t - LEAD) / RUN * TMAX));
+    var bg = ctx.createLinearGradient(0, 0, 0, H0);
+    bg.addColorStop(0, '#071027'); bg.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W0, H0);
+
+    // eksenler
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(X0, YT - 6); ctx.lineTo(X0, YB); ctx.lineTo(X1 + 12, YB); ctx.stroke();
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.beginPath(); ctx.moveTo(X0, YT); ctx.lineTo(X1, YT); ctx.stroke(); ctx.setLineDash([]);
+    txt('Mz', X0 - 10, YT + 5, F13, DIM, 'right'); txt('0', X0 - 10, YB + 4, F12, DIM, 'right');
+    for (var k = 0; k <= TMAX; k += 500) txt(String(k), X(k), YB + 20, F12, DIM, 'center');
+    txt('RF\'ten sonra geçen süre (ms)', (X0 + X1) / 2, YB + 40, F12, DIM, 'center');
+
+    // RF (t = 0): hepsi sıfırdan başlar
+    var rf = t < LEAD ? Math.sin(Math.PI * t / LEAD) : 0;
+    ctx.strokeStyle = 'rgba(255,211,138,' + (0.45 + 0.55 * rf).toFixed(3) + ')'; ctx.lineWidth = 2 + 3 * rf;
+    ctx.beginPath(); ctx.moveTo(X0, YT - 8); ctx.lineTo(X0, YB); ctx.stroke();
+    txt('RF', X0, YT - 16, F15, GOLD, 'center');
+    // okuma anları: kısa TR ve uzun TR
+    var LAB = ['kısa TR', 'uzun TR'];
+    for (var q = 0; q < 2; q++) {
+      var tc = LEAD + RUN * MARK[q] / TMAX, age = t - tc, glow = age >= 0 && age < 0.6 ? 1 - age / 0.6 : 0;
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,211,138,' + (0.45 + 0.5 * glow).toFixed(3) + ')';
+      ctx.lineWidth = 1.4 + 2.5 * glow;
+      ctx.beginPath(); ctx.moveTo(X(MARK[q]), YT - 8); ctx.lineTo(X(MARK[q]), YB); ctx.stroke(); ctx.setLineDash([]);
+      txt(LAB[q], X(MARK[q]), YT - 16, F15, GOLD, 'center');
+    }
+    // toparlanma eğrileri: gelecek kısmı soluk, geçilen kısmı parlak
+    for (var d = 0; d < TIS.length; d++) {
+      var T1 = TIS[d][1], col = TIS[d][2];
+      ctx.globalAlpha = 0.25; ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      for (var s = 0; s <= TMAX; s += 20) { if (s === 0) ctx.moveTo(X(s), Y(mz(s, T1))); else ctx.lineTo(X(s), Y(mz(s, T1))); }
+      ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      if (t >= LEAD) {
+        ctx.lineWidth = 2.8; ctx.beginPath();
+        for (var s2 = 0; s2 <= ms; s2 += 10) { if (s2 === 0) ctx.moveTo(X(s2), Y(mz(s2, T1))); else ctx.lineTo(X(s2), Y(mz(s2, T1))); }
+        ctx.lineTo(X(ms), Y(mz(ms, T1))); ctx.stroke();
+        if (ms < TMAX) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(ms), Y(mz(ms, T1)), 4, 0, TAU); ctx.fill(); }
+      }
+      for (var q2 = 0; q2 < 2; q2++) if (ms >= MARK[q2]) {
+        ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.arc(X(MARK[q2]), Y(mz(MARK[q2], T1)), 5.5, 0, TAU); ctx.fill(); ctx.restore();
+      }
+    }
+    if (t >= LEAD && ms < TMAX) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(ms), YT - 4); ctx.lineTo(X(ms), YB); ctx.stroke();
+    }
+    // renk anahtarı (T₁ değerleri)
+    var lx = X0;
+    txt('T₁:', lx, 470, F13, DIM); lx += 30;
+    for (var d2 = 0; d2 < TIS.length; d2++) {
+      ctx.strokeStyle = TIS[d2][2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx, 465); ctx.lineTo(lx + 16, 465); ctx.stroke();
+      var lab = TIS[d2][0] + ' ' + TIS[d2][1] + ' ms';
+      txt(lab, lx + 22, 470, F13, 'rgba(255,255,255,0.8)'); ctx.font = F13; lx += 22 + ctx.measureText(lab).width + 20;
+    }
+
+    // görüntüler: kısa TR'de okununca biri, uzun TR'de okununca öbürü belirir
+    var CX = 690, CY = [165, 365], TIT = ['kısa TR · 500 ms', 'uzun TR · 2000 ms'];
+    for (var g = 0; g < 2; g++) {
+      var a = clamp((t - (LEAD + RUN * MARK[g] / TMAX)) / 0.5);
+      head(CX, CY[g], VAL[g], a);
+      txt(TIT[g], CX, CY[g] - 90, F15, 'rgba(255,255,255,0.88)', 'center');
+    }
+    // üst görüntüde doku adları
+    var LB = [['yağ', 104, 733, 107], ['gri cevher', 132, 735, 140], ['beyaz cevher', 168, 718, 172], ['BOS', 200, 701, 175]];
+    for (var l = 0; l < LB.length; l++) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(772, LB[l][1] - 4); ctx.lineTo(LB[l][2], LB[l][3]); ctx.stroke();
+      txt(LB[l][0], 776, LB[l][1], F12, TIS[[0, 2, 1, 3][l]][2]);
+    }
+
+    var fa = t < FADE ? 1 - t / FADE : 0;                    // bir kez çalışır, sonda durur (döngü yok)
+    if (fa > 0) { ctx.fillStyle = 'rgba(9,22,48,' + fa.toFixed(3) + ')'; ctx.fillRect(0, 0, W0, H0); }
+    ctx.textAlign = 'left';
+  }
+
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function () {
+  var cv = document.getElementById('mana-unity'); if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
+  var BW = 88, BH = 110, GAP = 22, BX0 = 24, CY = 218, IX = 700, IS = 180;
+  // bütün aşamalar hep birlikte etkin; kutudan kutuya ilerleyen nabız ve döngü yok (kullanıcı isteği)
+  // ilimler: ad, renk, kapsadığı kutular (son grup görüntüyü de kapsar)
+  var ILM = [['Kuantum', '#C9A7FF', 0, 0], ['Termodinamik', '#FF9E7A', 1, 1], ['Dinamik', '#FFC46B', 2, 2],
+             ['Elektromanyetizma', '#8EC5FF', 3, 4], ['Sinyal işleme', '#5FD4B8', 5, 6]];
+  var COL = ['#C9A7FF', '#FF9E7A', '#FFC46B', '#8EC5FF', '#8EC5FF', '#5FD4B8'];
+  var LAB = ['proton döner', 'milyonda 10 fazla', 'RF yatırır', 'bobinde sinyal', 'gradient adres', 'k-uzayı dolar'];
+  function bx(i) { return BX0 + i * (BW + GAP); }
+  function cxOf(i) { return bx(i) + BW / 2; }
+  function clamp(u) { return Math.max(0, Math.min(1, u)); }
+  function hash(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function txt(s, x, y, font, col, align) { ctx.fillStyle = col; ctx.font = font; ctx.textAlign = align || 'center'; ctx.fillText(s, x, y); }
+  function arrow(x0, y0, x1, y1, col, w, hs) {
+    var a = Math.atan2(y1 - y0, x1 - x0);
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0);
+    ctx.lineTo(x1 - hs * 0.7 * Math.cos(a), y1 - hs * 0.7 * Math.sin(a)); ctx.stroke();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - hs * Math.cos(a - 0.45), y1 - hs * Math.sin(a - 0.45));
+    ctx.lineTo(x1 - hs * Math.cos(a + 0.45), y1 - hs * Math.sin(a + 0.45)); ctx.fill();
+  }
+  // küçük kesit görüntüsü (T₁ ağırlıklı)
+  function gray(v, a) { var b = Math.round(255 * (0.05 + 0.95 * v * a)); return 'rgb(' + b + ',' + b + ',' + b + ')'; }
+  function blob(cx, cy, rx, ry, amp, lobes) {
+    ctx.beginPath();
+    for (var k = 0; k <= 160; k++) {
+      var th = TAU * k / 160, f = 1 + amp * Math.sin(lobes * th);
+      if (k === 0) ctx.moveTo(cx + rx * f * Math.cos(th), cy + ry * f * Math.sin(th));
+      else ctx.lineTo(cx + rx * f * Math.cos(th), cy + ry * f * Math.sin(th));
+    }
+    ctx.closePath();
+  }
+  function head(cx, cy, a) {
+    var v = [1, 0.62, 0.42, 0.16];
+    ctx.fillStyle = gray(v[0], a); blob(cx, cy, 64, 78, 0, 0); ctx.fill();
+    ctx.fillStyle = '#0a0a0a'; blob(cx, cy, 58, 72, 0, 0); ctx.fill();
+    ctx.fillStyle = gray(v[3], a); blob(cx, cy, 55, 69, 0, 0); ctx.fill();
+    ctx.fillStyle = gray(v[2], a); blob(cx, cy, 52, 66, 0.035, 11); ctx.fill();
+    ctx.fillStyle = gray(v[1], a); blob(cx, cy, 38, 51, 0.07, 9); ctx.fill();
+    ctx.fillStyle = gray(v[3], a);
+    ctx.beginPath(); ctx.ellipse(cx - 9, cy - 4, 6, 17, 0.25, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + 9, cy - 4, 6, 17, -0.25, 0, TAU); ctx.fill();
+  }
+
+  // kutulardaki küçük hareketler
+  var G = [
+    function (cx, cy, tt) {                                  // 1 · proton B ekseni etrafında döner
+      ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, cy + 34); ctx.lineTo(cx, cy - 42); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx, cy - 24, 18, 5, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      var ph = TAU * 0.8 * tt;
+      arrow(cx, cy + 16, cx + 18 * Math.cos(ph), cy - 24 + 5 * Math.sin(ph), COL[0], 2.6, 9);
+      ctx.fillStyle = COL[0]; ctx.beginPath(); ctx.arc(cx, cy + 16, 7, 0, TAU); ctx.fill();
+    },
+    function (cx, cy, tt) {                                  // 2 · ısıl çalkantı; birkaçı fazladan yukarı
+      var step = Math.floor(tt * 2.5);
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 5; c++) {
+        var x = cx - 30 + 15 * c, y = cy - 26 + 18 * r, extra = (r === 1 && c === 1) || (r === 2 && c === 3);
+        var up = extra || hash(r * 5 + c, step) > 0.5, col = extra ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.55)';
+        if (up) arrow(x, y + 7, x, y - 7, col, extra ? 2.4 : 1.6, 5); else arrow(x, y - 7, x, y + 7, col, 1.6, 5);
+      }
+    },
+    function (cx, cy, tt) {                                  // 3 · RF M'yi yatırır, M dönerek iner ve döner
+      var u = (tt % 3.2) / 3.2, R = 34, by = cy + 14;
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(cx, by, R, R * 0.3, 0, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,196,107,0.45)'; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (var k = 0; k <= 30; k++) {
+        var tk = tt - 0.6 * (1 - k / 30), uk = ((tk % 3.2) + 3.2) % 3.2 / 3.2;
+        var th = Math.PI / 2 * Math.sin(Math.PI * uk), ph = TAU * 1.2 * tk;
+        var x = cx + R * Math.sin(th) * Math.cos(ph), y = by - R * Math.cos(th) + R * 0.3 * Math.sin(th) * Math.sin(ph);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      var th0 = Math.PI / 2 * Math.sin(Math.PI * u), ph0 = TAU * 1.2 * tt;
+      arrow(cx, by, cx + R * Math.sin(th0) * Math.cos(ph0), by - R * Math.cos(th0) + R * 0.3 * Math.sin(th0) * Math.sin(ph0), COL[2], 2.6, 9);
+    },
+    function (cx, cy, tt) {                                  // 4 · bobin ve gerilim
+      var s = Math.abs(Math.sin(TAU * 0.9 * tt));
+      ctx.strokeStyle = 'rgba(214,150,90,' + (0.55 + 0.45 * s).toFixed(3) + ')'; ctx.lineWidth = 2.2;
+      for (var k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(cx - 26 + 8 * k, cy, 6, 22, 0, 0, TAU); ctx.stroke(); }
+      ctx.strokeStyle = COL[3]; ctx.lineWidth = 2; ctx.beginPath();
+      for (var x = 0; x <= 40; x++) {
+        var y = cy - 14 * Math.sin(0.32 * x - TAU * 0.9 * tt);
+        if (x === 0) ctx.moveTo(cx + 2 + x, y); else ctx.lineTo(cx + 2 + x, y);
+      }
+      ctx.stroke();
+    },
+    function (cx, cy, tt) {                                  // 5 · gradient açılıp kapanır: alan soldan sağa artar
+      var g = 0.5 + 0.5 * Math.sin(TAU * 0.3 * tt);
+      for (var i = 0; i < 5; i++) {
+        var L = 34 + g * 20 * (i - 2) / 2, x = cx - 32 + 16 * i;
+        arrow(x, cy + 32, x, cy + 32 - L, COL[4], 2.2, 7);
+      }
+    },
+    function (cx, cy, tt) {                                  // 6 · k-uzayı satır satır dolar
+      var n = Math.floor(tt * 9) % 44, S = 10;
+      for (var r = 0; r < 6; r++) for (var c = 0; c < 6; c++) {
+        var idx = r * 6 + c, x = cx - 30 + S * c, y = cy + 20 - S * r;
+        var d = Math.hypot(c - 2.5, r - 2.5), b = Math.max(0.12, 1 - d / 3.6);
+        ctx.fillStyle = idx < n ? 'rgba(255,226,170,' + (0.15 + 0.85 * b).toFixed(3) + ')' : 'rgba(255,255,255,0.05)';
+        ctx.fillRect(x + 1, y - S + 1, S - 2, S - 2);
+        if (idx === n) { ctx.strokeStyle = 'rgba(255,211,138,1)'; ctx.lineWidth = 1.4; ctx.strokeRect(x + 0.5, y - S + 0.5, S - 1, S - 1); }
+      }
+    }
+  ];
+
+  function draw(tt) {
+    var bg = ctx.createLinearGradient(0, 0, 0, H0);
+    bg.addColorStop(0, '#071027'); bg.addColorStop(1, '#0c1d3d');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W0, H0);
+    // zincir oku
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(bx(0), CY); ctx.lineTo(IX - 6, CY); ctx.stroke();
+    for (var a = 0; a < 6; a++) {
+      var x1 = a < 5 ? bx(a + 1) - 3 : IX - 3;
+      arrow(bx(a) + BW + 3, CY, x1, CY, 'rgba(255,255,255,0.55)', 1.5, 7);
+    }
+    // aşamalar: hepsi etkin, küçük hareketleri sürekli
+    for (var i = 0; i < 6; i++) {
+      var x = bx(i), cx = cxOf(i);
+      rr(x, CY - BH / 2, BW, BH, 10); ctx.fillStyle = '#0b1733'; ctx.fill();
+      ctx.strokeStyle = COL[i]; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6;
+      rr(x, CY - BH / 2, BW, BH, 10); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.save(); rr(x, CY - BH / 2, BW, BH, 10); ctx.clip(); G[i](cx, CY, tt); ctx.restore();
+      txt(LAB[i], cx, CY + BH / 2 + 24, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+    }
+    // tek görüntü
+    rr(IX, CY - IS / 2, IS, IS, 12); ctx.fillStyle = '#05070d'; ctx.fill();
+    ctx.save(); rr(IX, CY - IS / 2, IS, IS, 12); ctx.clip(); head(IX + IS / 2, CY, 1); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,211,138,0.9)'; ctx.lineWidth = 1.6;
+    rr(IX, CY - IS / 2, IS, IS, 12); ctx.stroke();
+    txt('tek görüntü', IX + IS / 2, CY + IS / 2 + 24, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+    // ilimler
+    for (var k = 0; k < ILM.length; k++) {
+      var I = ILM[k], xa = bx(I[2]), xb = I[3] === 6 ? IX + IS : bx(I[3]) + BW, y = CY + IS / 2 + 44;
+      ctx.strokeStyle = I[1]; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xa + 2, y - 7); ctx.lineTo(xa + 2, y); ctx.lineTo(xb - 2, y); ctx.lineTo(xb - 2, y - 7); ctx.stroke();
+      txt(I[0], (xa + xb) / 2, y + 24, '700 14px system-ui, sans-serif', I[1]);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  var t0 = null;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (cv.offsetParent === null) { t0 = null; return; }    // sayfa görünmüyorsa çizme; açılınca baştan başla
+    var w = Math.round(cv.getBoundingClientRect().width * (window.devicePixelRatio || 1));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * H0 / W0); }
+    if (t0 === null) t0 = now;
+    ctx.setTransform(cv.width / W0, 0, 0, cv.width / W0, 0, 0);
+    draw((now - t0) / 1000);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+```

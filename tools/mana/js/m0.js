@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-m0'); if (!cv) return;
+  var cv = document.getElementById('mana-m0'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI, PER = 11;   // bir döngü 11 s: çırpınma → eşleşme → fazlalık → M₀
   var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';

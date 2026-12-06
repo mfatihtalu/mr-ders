@@ -33,5 +33,5 @@ async def main(pages):
         await b.close()
     srv.terminate()
     sys.exit(1 if bad else 0)
-pages = [pathlib.Path(a).resolve() for a in sys.argv[1:] if not a.startswith("--")] or sorted(ROOT.glob("modules/*.html")) + [ROOT/"index.html", ROOT/"simulations.html", ROOT/"symbols.html", ROOT/"akis.html", ROOT/"esma.html"]
+pages = [pathlib.Path(a).resolve() for a in sys.argv[1:] if not a.startswith("--")] or sorted(ROOT.glob("modules/*.html")) + [ROOT/"index.html", ROOT/"harita.html", ROOT/"simulations.html", ROOT/"symbols.html", ROOT/"akis.html"]
 asyncio.run(main(pages))

@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-proton'); if (!cv) return;
+  var cv = document.getElementById('mana-proton'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;   // GEO_BOX ile aynı (tam çerçeve)
   var OM = TAU / 1.6;                                   // gösterimde bir tur 1.6 s (gerçekte 1/2100 s)

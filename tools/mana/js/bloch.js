@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-bloch'); if (!cv) return;
+  var cv = document.getElementById('mana-bloch'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var PER = 11.5, TEND = 10, OM = TAU / 1.25, T2 = 2.0, T1 = 3.6;   // gösterim: T₂ < T₁, bir dönüş 1.25 s

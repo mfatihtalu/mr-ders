@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-grad'); if (!cv) return;
+  var cv = document.getElementById('mana-grad'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var PER = 10.8, T1 = 2.8, T2 = 4.0, FADE = 0.4;          // 0–2.8 s gradient kapalı, 2.8–4 s açılır, sonra açık

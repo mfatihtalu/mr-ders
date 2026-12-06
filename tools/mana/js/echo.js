@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-echo'); if (!cv) return;
+  var cv = document.getElementById('mana-echo'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var TE = 6, PER = 10, FLIP = 0.5, T2 = 14;               // gösterim: 90° t = 0, 180° t = TE/2, echo t = TE

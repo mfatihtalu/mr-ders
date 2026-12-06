@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-kspace'); if (!cv) return;
+  var cv = document.getElementById('mana-kspace'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var NR = 9, NC = 11, R = 0.02;                           // 9 satır (her biri bir TR), satırda 11 örnek; R: gradient rampası

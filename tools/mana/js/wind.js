@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-wind'); if (!cv) return;
+  var cv = document.getElementById('mana-wind'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, EX = 585, EY = 248, S = 12.5;       // alan GEO_BOX ile aynı; Dünya merkezi (px), ölçek (px / Dünya yarıçapı)
   var TAU = 2 * Math.PI, RE = 1.5;                               // Dünya çizimde 1.5 birim (görünsün diye büyütüldü)

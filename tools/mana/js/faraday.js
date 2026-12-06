@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-faraday'); if (!cv) return;
+  var cv = document.getElementById('mana-faraday'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI, OM = TAU / 1.7;   // gösterimde bir tur 1.7 s
   var EQF = '"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif';

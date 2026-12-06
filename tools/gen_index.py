@@ -1,4 +1,4 @@
-"""curriculum.json -> site/index.qmd (öğrenme haritası), site/simulations.qmd ve _quarto.yml kenar çubuğu.
+"""curriculum.json -> site/harita.qmd (öğrenme haritası), site/simulations.qmd ve _quarto.yml kenar çubuğu.
 
 curriculum.json, site/modules/*.qmd'den üretilir (adım yapısı: modül başına aşama şeridi,
 Girdi/Çıktı satırı, ardışık adım numaraları). Bu betik o haritadan gezinme sayfalarını kurar.
@@ -33,7 +33,7 @@ for p in c["parts"]:
 L += ['## Tüm adımlar', '']
 for m in c["modules"]:
     L += [f'**M{m["id"]:02d} {m["title"]}** — ' + ' · '.join(f'[{s["id"]:03d}]({m["file"]}#s{s["id"]:03d})' for s in m["steps"]), '']
-(ROOT / "site/index.qmd").write_text('\n'.join(L[:-1]) + '\n', encoding="utf-8", newline="\n")
+(ROOT / "site/harita.qmd").write_text('\n'.join(L[:-1]) + '\n', encoding="utf-8", newline="\n")
 
 sims = [("phasor", "e^{iθ} fazör"), ("vec3", "Vektörler, nokta/çapraz çarpım"), ("ode", "Üstel ODE: Euler vs RK4"),
         ("zeeman", "Zeeman seviyeleri, Boltzmann, M₀"), ("precession", "Larmor presesyonu (lab / dönen çerçeve)"),
@@ -50,10 +50,10 @@ S = ['---', 'title: "Simülasyon Laboratuvarı"', 'subtitle: "Tüm etkileşimli 
 for n, t in sims:
     S += [f'## `{n}` — {t}', '', f'<div class="mrsim" data-sim="{n}"></div>', '']
 (ROOT / "site/simulations.qmd").write_text('\n'.join(S[:-1]) + '\n', encoding="utf-8", newline="\n")
-print("index.qmd, simulations.qmd yazıldı")
+print("harita.qmd, simulations.qmd yazıldı")
 
 # --- _quarto.yml kenar çubuğu (yalnız var olan dosyalar) ---
-side = "  sidebar:\n    style: docked\n    collapse-level: 1\n    contents:\n      - index.qmd\n"
+side = "  sidebar:\n    style: docked\n    collapse-level: 1\n    contents:\n      - harita.qmd\n"
 for p in c["parts"]:
     side += f'      - section: "{p["id"]} · {p["title"]}"\n        contents:\n'
     for mid in p["modules"]:

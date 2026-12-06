@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-geo'); if (!cv) return;
+  var cv = document.getElementById('mana-geo'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, CX = 452, CY = 254, R = 146;
   var D2R = Math.PI / 180, TAU = 2 * Math.PI;

@@ -1,23 +1,23 @@
-"""Esmâ sayfasını (site/esma.qmd) üretir.
+"""Mana sayfasını (site/index.qmd: sitenin giriş sayfası) üretir.
 
 Düzen:
-  tools/gen_esma.py        slayt çerçevesi (SVG başlık, âyet bandı, canvas yuvası) ve build(): slaytların sırası,
+  tools/gen_mana.py        slayt çerçevesi (SVG başlık, âyet bandı, canvas yuvası) ve build(): slaytların sırası,
                            başlıkları, erişilebilirlik metinleri ve âyetleri. Sıra değiştirmek = build()'de bir add() taşımak.
-  tools/esma/js/<ad>.js    her slaydın hareketli görseli ayrı bir betik (ör. m0.js → canvas#esma-m0); deck.js gezinti.
+  tools/mana/js/<ad>.js    her slaydın hareketli görseli ayrı bir betik (ör. m0.js → canvas#mana-m0); deck.js gezinti.
                            Bir slaydın görselini değiştirmek için yalnız o dosya açılır.
 
 Sayfa ileri/geri düğmeleriyle, ← → tuşlarıyla ve #h3 gibi doğrudan bağlantılarla gezilir; stiller mrkit.css'teki
-"Esmâ" bölümündedir. esma.qmd elle düzenlenmez: bu dosyaları değiştirip yeniden çalıştır.
+"Mana" bölümündedir. index.qmd elle düzenlenmez: bu dosyaları değiştirip yeniden çalıştır.
 
-Kullanım:  python tools/gen_esma.py      (sonra: cd site && quarto render esma.qmd)
+Kullanım:  python tools/gen_mana.py      (sonra: cd site && quarto render index.qmd)
 """
 import html
 import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-QMD = ROOT / "site" / "esma.qmd"
-JS_DIR = pathlib.Path(__file__).resolve().parent / "esma" / "js"   # her slaydın betiği ayrı bir .js dosyasında
+QMD = ROOT / "site" / "index.qmd"
+JS_DIR = pathlib.Path(__file__).resolve().parent / "mana" / "js"   # her slaydın betiği ayrı bir .js dosyasında
 
 W, H = 960, 600                           # slayt koordinatları
 VX0, VY0, VX1, VY1 = 28, 84, 592, 446     # şekil alanı
@@ -163,10 +163,10 @@ def band_svg(sid, band):
     tıklanabilir boş alan kalır (mrkit.css). Betik yoksa ya da yazdırılırken açık görünür."""
     o = []
     by, bh = 462, 118
-    o.append('<g class="esma-band" role="button" tabindex="0" aria-expanded="false" '
+    o.append('<g class="mana-band" role="button" tabindex="0" aria-expanded="false" '
              'aria-label="İsmi, âyeti ve Arapçasını göster ya da gizle">')
-    o.append(R(28, by, 904, bh, 12, "var(--l-esma)", "var(--l-esma)", 1.4, fop=0.09))
-    o.append('<g class="esma-reveal">')
+    o.append(R(28, by, 904, bh, 12, "var(--l-mana)", "var(--l-mana)", 1.4, fop=0.09))
+    o.append('<g class="mana-reveal">')
     # Satırlar isim satırının taban çizgisine (nb) göre yerleşir: açıklama nb+23'ten 18.5 aralıkla, kaynak onun altında.
     # Blok şeritte dikeyde ortalanır.
     fsn = band.get("names_fs", 26)
@@ -189,9 +189,9 @@ def band_svg(sid, band):
         lh = fs * 1.35
         y0 = by + bh / 2 - lh * (len(ar) - 1) / 2 + fs * 0.3
         for k, a in enumerate(ar):
-            o.append(f'<text x="910" y="{n(y0 + k * lh)}" font-size="{fs:.1f}" text-anchor="end" fill="var(--l-esma)" '
+            o.append(f'<text x="910" y="{n(y0 + k * lh)}" font-size="{fs:.1f}" text-anchor="end" fill="var(--l-mana)" '
                      f'font-family="{AR_FONT}" lang="ar">{esc(a)}</text>')
-    o.append("</g></g>")          # .esma-reveal, .esma-band
+    o.append("</g></g>")          # .mana-reveal, .mana-band
     return o
 
 
@@ -206,21 +206,21 @@ def anim_slide(sid, short, title, aria, canvas_id, box=GEO_BOX, verse=None):
     """Numarasız, yalnız başlık ve hareketli görselden oluşan sayfa (isim, denklem, açıklama yok; görselde etkileşim
     yok). SVG yalnız çerçeveyi ve başlığı taşır; görsel, üstüne yerleşen canvas'tır (çizimi sayfanın sonundaki betik
     yapar). verse verilirse görselin altına tek satırlık bir şerit konur: diğer sayfalardaki İsimler şeridi gibi kapalı
-    başlar, tıklanınca açılır ya da kapanır (aynı .esma-band davranışı). Bu sayfalar dizinde yer almaz; h1…
+    başlar, tıklanınca açılır ya da kapanır (aynı .mana-band davranışı). Bu sayfalar dizinde yer almaz; h1…
     bağlantılarını değiştirmez."""
-    return (f'<div class="esma-slide" id="{sid}" data-title="{html.escape(short)}">\n'
+    return (f'<div class="mana-slide" id="{sid}" data-title="{html.escape(short)}">\n'
             + anim_inner(sid, title, aria, canvas_id, box, verse=verse) + "\n</div>")
 
 
 def hint_star(cx, cy, r=9.5):
-    """Kapalı şeridin yerini gösteren beş köşeli yıldız (.esma-hint). Şerit kapalıyken hafifçe parlar; açılınca ya da
+    """Kapalı şeridin yerini gösteren beş köşeli yıldız (.mana-hint). Şerit kapalıyken hafifçe parlar; açılınca ya da
     betik yokken gizlenir (mrkit.css)."""
     pts = []
     for k in range(10):
         a = -math.pi / 2 + k * math.pi / 5
         rr = r if k % 2 == 0 else r * 0.45
         pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
-    return f'<g class="esma-hint">{PG(pts, "var(--l-esma)", stroke="var(--l-esma)", w=1)}</g>'
+    return f'<g class="mana-hint">{PG(pts, "var(--l-mana)", stroke="var(--l-mana)", w=1)}</g>'
 
 
 def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_italic=True,
@@ -233,7 +233,7 @@ def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_it
     vh = H - top
     pos = (f"left:{100 * x / W:.4f}%;top:{100 * (y - top) / vh:.4f}%;"
            f"width:{100 * w / W:.4f}%;height:{100 * h / vh:.4f}%")
-    o = ['<div class="esma-anim">',
+    o = ['<div class="mana-anim">',
          f'<svg viewBox="0 {top} {W} {vh}" width="100%" role="img" aria-label="{html.escape(aria)}">',
          R(1, top + 1, W - 2, vh - 2, 14, "var(--card)", "var(--line)", 1.5),
          T(28, 59, title, 23, weight=700),
@@ -245,11 +245,11 @@ def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_it
         # âyet şeridi başlık satırının sağında: başlığın bittiği yerle sağ kenar arasında, tek satır, sağa yaslı
         fsv = 14 if verse_italic else 15
         bw, by, bh = min(verse_max, width(verse, fsv, 0.5) + 30), 34, 30   # şerit metne göre; en çok verse_max
-        o += ['<g class="esma-band" role="button" tabindex="0" aria-expanded="false" '
+        o += ['<g class="mana-band" role="button" tabindex="0" aria-expanded="false" '
               f'aria-label="{html.escape(verse_label)}">',
-              R(932 - bw, by, bw, bh, 8, "var(--l-esma)", "var(--l-esma)", 1.4, fop=0.09),
+              R(932 - bw, by, bw, bh, 8, "var(--l-mana)", "var(--l-mana)", 1.4, fop=0.09),
               hint_star(932 - 18, by + bh / 2),   # kapalıyken görünen yıldız: "tıkla, gör"
-              '<g class="esma-reveal">',
+              '<g class="mana-reveal">',
               T(932 - 10, by + bh / 2 + 5, verse, fsv, "end", "var(--ink)", italic=verse_italic),
               "</g></g>"]
     o += ["</svg>",
@@ -266,7 +266,7 @@ def intro_slide():
         "giris", "Manyetik alan nasıl oluşur?", "Dünyada manyetik alan nasıl oluşur?",
         "Dünyada manyetik alan nasıl oluşur? Hareketli görsel: Dünya kendi ekseni etrafında döner; sıvı dış "
         "çekirdekte iç çekirdeğin yanında ısınan demir yükselir, dışta soğuyup çöker; bu döngüler Dünya ile "
-        "birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya'yı sarar.", "esma-geo")
+        "birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya'yı sarar.", "mana-geo")
 
 
 def wind_slide():
@@ -277,13 +277,13 @@ def wind_slide():
         "ruzgar", "Güneş rüzgârını saptırır", "Manyetik alan Güneş rüzgârını nasıl saptırır?",
         "Manyetik alan Güneş rüzgârını nasıl saptırır? Hareketli görsel: Güneş'ten gelen yüklü parçacıklar Dünya'nın "
         "manyetik alanının önünde yavaşlar ve yanlardan dolaşır; alan gündüz tarafında sıkışır, gece tarafında uzun "
-        "bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar.", "esma-wind",
+        "bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar.", "mana-wind",
         verse="“Gökyüzünü de korunmuş bir tavan yaptık.” (Enbiyâ 32)")
 
 
-# ------------------------------------------------------------------ hareketli görseller (tools/esma/js)
+# ------------------------------------------------------------------ hareketli görseller (tools/mana/js)
 def js(name):
-    """tools/esma/js/<name>.js betiğini sayfaya gömülecek <script> öğesi olarak döndürür."""
+    """tools/mana/js/<name>.js betiğini sayfaya gömülecek <script> öğesi olarak döndürür."""
     return "<script>\n" + (JS_DIR / f"{name}.js").read_text(encoding="utf-8") + "</script>"
 
 
@@ -321,7 +321,7 @@ def build():
         "manyetik alanı etrafında aynı hızla yalpalar; yanda tek bir protonun yakın planı, ω = γB_Dünya denklemi ve "
         "saniyede yaklaşık 2100 tur. Denizde 1 milimetre küplük bir su küpü işaretli: içinde 6.7 × 10 üzeri 19 proton "
         "vardır. Âyet: Göklerdeki ve yerdeki her şey Allah'ı tespih eder (Saf 1).",
-        "esma-proton", GEO_BOX,
+        "mana-proton", GEO_BOX,
         verse="“Göklerdeki ve yerdeki her şey Allah’ı tespih eder.” (Saf, 1)", verse_max=362))
     # 2. hakikat: tek hareketli görsel (MR_JS). MR tünelinde yatan hasta; güçlü B₀ etrafında hızla dönen protonlar;
     # sağda ω₀ = γB₀ ve Dünya (≈ 2100 tur/s) ile MR (≈ 128 milyon tur/s) karşılaştırması.
@@ -331,14 +331,14 @@ def build():
         "Güçlü mıknatıs (MR) protonları daha hızlı döndürür. Hareketli görsel: MR mıknatısının tünelinde yatan "
         "hastanın bedenindeki protonlar 3 teslalık B₀ alanı etrafında çok hızlı döner; yanda ω₀ = γB₀ denklemi, "
         "Dünya'nın alanında saniyede yaklaşık 2100 tur, MR'da saniyede yaklaşık 128 milyon tur: 60 000 kat hızlı.",
-        "esma-mr", GEO_BOX))
+        "mana-mr", GEO_BOX))
     # Faraday: tek hareketli görsel (FARADAY_JS), denklem ve esmâ yok. Kullanıcı isteğiyle MR sayfasının (4.) hemen
     # ardında. Bedenin içinde dönen M; dışarıdaki bobin, M ona dönükken parlar; ekranda dönüşle eş zamanlı gerilim (sinüs).
     add("Bobinde gerilim", "", lambda sid, kk: anim_inner(
         sid, "Dönen protonlar bobinde gerilim üretir (Faraday)",
         "Dönen protonlar bobinde gerilim üretir (Faraday). Hareketli görsel: bedenin içinde protonların toplamı olan M oku "
         "döner; dışarıdaki bobin, M ona dönükken parlar; bobine bağlı ekranda dönüşle eş zamanlı bir sinüs "
-        "gerilimi akar: içerideki dönüş dışarıda gerilim olarak okunur.", "esma-faraday", GEO_BOX))
+        "gerilimi akar: içerideki dönüş dışarıda gerilim olarak okunur.", "mana-faraday", GEO_BOX))
     # 3. hakikat: tek hareketli görsel (M0_JS), denklem yok. Solda doku, üstünde alıcı bobin ve kabloyla bağlı ölçü
     # aleti (ibre); sağda dokudaki küçük bölgenin büyütülmüş kesiti: ısıyla çırpınan ↑/↓ oklar, birbirini götüren
     # çiftler, "milyonda yalnız 10 fazla" ↑ ve onların toplandığı M₀ oku. Çiftler birbirini götürürken ibre sıfırda
@@ -350,7 +350,7 @@ def build():
         "alıcı bobini ve ona bağlı bir ölçü aleti. Sağda dokudaki küçük bir bölgenin büyütülmüş kesiti: ısı protonları "
         "yukarı ve aşağı çırpındırır, yukarı ve aşağı bakanlar çift çift birbirini götürür; bu sırada ölçü aletinin "
         "ibresi sıfırda kalır. Milyonda yalnız 10 fazla yukarı bakan kalır, bunlar toplanınca tek bir M0 oku olur; "
-        "bobin parlar ve ibre kalkar.", "esma-m0", GEO_BOX))
+        "bobin parlar ve ibre kalkar.", "mana-m0", GEO_BOX))
     # Rezonans: tek hareketli görsel (REZ_JS), esmâ yok. İki panel: RF protonun frekansında → M sarmal çizerek 90°
     # yatırılır ve yatay düzlemde döner; RF farklı frekansta → M yalnız titrer, yatmaz.
     # (Eski hâli: v_rez() şekli + iki denklem + dört madde + el-Mücîb · el-Vehhâb.)
@@ -358,7 +358,7 @@ def build():
         sid, "RF dalgası yalnız kendi frekansında protonları yatırır",
         "RF dalgası yalnız kendi frekansında protonları yatırır. Hareketli görsel: iki panelde aynı anda RF gönderilir; "
         "solda RF protonun frekansındadır ve M sarmal çizerek 90 derece yatırılır, sonra yatay düzlemde döner; "
-        "sağda RF farklı frekanstadır ve M yalnız hafifçe titrer, yatmaz.", "esma-rez", GEO_BOX))
+        "sağda RF farklı frekanstadır ve M yalnız hafifçe titrer, yatmaz.", "mana-rez", GEO_BOX))
     # Bloch denklemi: tek hareketli görsel (BLOCH_JS), esmâ yok. Üstte renkli terimleriyle denklem (döndürür, söndürür,
     # toparlar); solda 90° sonrası M'nin sarmalı, M_xy (yeşil) ve M_z (turuncu) payları; sağda M_xy salınımı ve M_z eğrisi.
     # (Eski hâli: v_bloch() şekli + denklem kutusu + üç madde + el-Kayyûm · el-Müdebbir.)
@@ -367,7 +367,7 @@ def build():
         "Bloch denklemi M'nin her anını belirler. Hareketli görsel: üstte Bloch denklemi; birinci terim döndürür, ikinci "
         "terim M_xy'yi söndürür, üçüncü terim M_z'yi toparlar. Solda 90 derece darbeden sonra M dönerek sarmal çizer ve "
         "yukarı döner; yatay payı M_xy kısalır, dikey payı M_z uzar. Sağda M_xy'nin sönen salınımı ve M_z'nin toparlanma "
-        "eğrisi aynı anda çizilir.", "esma-bloch", GEO_BOX))
+        "eğrisi aynı anda çizilir.", "mana-bloch", GEO_BOX))
     # (T₁ gevşemesi sayfası kullanıcı isteğiyle kaldırıldı; v_t1() kullanılmıyor.)
     # Spin echo: tek hareketli görsel (ECHO_JS), denklem ve esmâ yok. Solda yatay düzlemde renkli protonlar dağılır,
     # 180° hepsini aynalar, TE'de yeniden hizalanırlar; altın toplam ok söner ve geri büyür. Sağda 90°/180° darbeleri,
@@ -377,7 +377,7 @@ def build():
         "180° darbe dağılan fazları yeniden toplar. Hareketli görsel: 90 derece darbeden sonra protonlar farklı "
         "hızlarda döndükleri için yatay düzlemde yelpaze gibi dağılır ve toplam sinyal (FID) söner; 180 derece darbe "
         "hepsini aynalar, hızlılar geride kalır ve TE anında hepsi yeniden aynı yöne gelir: echo. Sağda darbeler ve "
-        "sinyal eş zamanlı çizilir.", "esma-echo", GEO_BOX))
+        "sinyal eş zamanlı çizilir.", "mana-echo", GEO_BOX))
     # T₁ kontrastı: tek hareketli görsel (T1_JS), denklem ve esmâ yok. Spin echo'nun ardında, Gradient'in önünde.
     # (Eski hâli v_contrast() sayfası, SNR ve Gaye sayfaları kullanıcı isteğiyle kaldırıldı; v_contrast, v_snr, v_end
     # kullanılmıyor.)
@@ -388,7 +388,7 @@ def build():
         "Kısa TR, T₁ farkını parlaklık farkına çevirir. Hareketli görsel: RF'ten sonra yağ, beyaz cevher, gri cevher ve "
         "BOS'un boyuna mıknatıslanması farklı hızlarda toparlanır. Kısa TR'de (500 ms) okununca değerler çok farklıdır ve "
         "üstteki kesitte dokular belirgin ayrılır; uzun TR'de (2000 ms) hepsi büyük ölçüde toparlanmıştır, alttaki "
-        "kesitte farklar azalır.", "esma-t1", GEO_BOX))
+        "kesitte farklar azalır.", "mana-t1", GEO_BOX))
     # Gradient: tek hareketli görsel (GRAD_JS), denklem ve esmâ yok. Önce gradient kapalı: alan her yerde aynı,
     # protonlar aynı hızda döner, sinyaller aynı, frekans ekseninde hepsi tek noktada. Sonra açılır: alan soldan sağa
     # artar, protonlar hızlanır, sinyal frekansı artar, her biri eksende kendi yerine yayılır (frekans = konum).
@@ -399,7 +399,7 @@ def build():
         "kesitteki protonlar aynı hızda döner, sinyalleri aynıdır ve frekans ekseninde hepsi tek noktada toplanır, "
         "yerleri ayırt edilemez. Sonra gradient açılır; alan soldan sağa artar, protonlar soldan sağa giderek hızlanır, "
         "sinyallerinin frekansı artar ve her biri frekans ekseninde kendi yerine yayılır: her konumun kendi frekansı var.",
-        "esma-grad", GEO_BOX))
+        "mana-grad", GEO_BOX))
     # k-uzayı: tek hareketli görsel (KSPACE_JS), denklem ve esmâ yok. Solda bir TR'nin zamanlaması (RF, Gy merdiveni,
     # Gx(−)/Gx(+), sinyal, ADC örnekleri) ve imleç; sağda k-uzayında gezen nokta ve ADC örneği alındığı anda yazılan
     # hücre. 9 TR = 9 satır, satırda 11 örnek. (Eski hâli: v_kspace() + denklem + dört madde + el-Ehad · el-Vâhid.)
@@ -410,7 +410,7 @@ def build():
         "seçer, aynı anda ters Gx noktayı satırın soluna götürür; ADC kapalıdır, hiçbir hücreye yazılmaz. 3) Okuma "
         "Gx'i açıkken nokta satır boyunca kayar; ADC her örnekte sinyali ölçer ve o anki hücreye yazar. 4) Gradientler "
         "kapanır; sonraki TR'de Gy bir basamak değişir ve bir üst satır yazılır. 9 TR sonunda k-uzayı dolar.",
-        "esma-kspace", GEO_BOX))
+        "mana-kspace", GEO_BOX))
     # Fourier: tek hareketli görsel (FOURIER_JS), denklem ve esmâ yok. Bir fantomun 64 × 64 k-uzayı tarayıcıda hesaplanır;
     # hücreler merkezden dışa sırayla seçilir (k ve −k birlikte), ortada seçilen hücrenin çizgi deseni, sağda o ana kadarki
     # desenlerin toplamı: bulanık lekeden keskin görüntüye. (Eski hâli: v_fourier() kare dalga + denklem + üç madde +
@@ -420,7 +420,7 @@ def build():
         "Her k-hücresi bir desen; desenlerin toplamı görüntüdür. Hareketli görsel: solda k-uzayı; hücreler merkezden "
         "dışa doğru sırayla seçilir. Ortada seçilen hücrenin çizgi deseni; yönü ve sıklığı hücrenin yerinden gelir. Sağda "
         "o ana kadar eklenen desenlerin toplamı: önce bulanık bir leke, ince desenler eklendikçe keskin bir kesit "
-        "görüntüsü belirir.", "esma-fourier", GEO_BOX))
+        "görüntüsü belirir.", "mana-fourier", GEO_BOX))
     # Son sayfa: tek hareketli görsel (UNITY_JS), denklem ve esmâ yok. Zincirin altı aşaması küçük hareketli kutularda
     # (proton, milyonda 10, RF, bobin, gradient, k-uzayı), hepsi aynı anda etkin; sonda tek görüntü hep görünür;
     # altta her aşamanın ilmi (Kuantum, Termodinamik, Dinamik, Elektromanyetizma, Sinyal işleme).
@@ -431,7 +431,7 @@ def build():
         "döner (Kuantum), milyonda 10 fazlalık (Termodinamik), RF yatırır (Dinamik), bobinde sinyal ve gradient adresi "
         "(Elektromanyetizma), k-uzayı dolar (Sinyal işleme). Bütün aşamalar aynı anda çalışır; zincirin sonunda tek bir "
         "kesit görüntüsü durur. Âyet: Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz (Fussilet 53).",
-        "esma-unity", GEO_BOX,
+        "mana-unity", GEO_BOX,
         verse="“Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz.” (Fussilet, 53)", verse_max=490))
     # numaralar: h1…hN hakikatler (Gaye ve dizin sayfası kaldırıldı). Hareketli iki giriş sayfası (#giris,
     # #ruzgar) numarasızdır ve dizinde yer almaz; deste onlarla açılır, h1… bağlantıları değişmez.
@@ -441,7 +441,7 @@ def build():
     for k, (short, _, fn) in enumerate(D, start=1):
         sid = f"h{k}"
         MID[0] = f"e{sid}"
-        out.append(f'<div class="esma-slide" id="{sid}" data-title="{html.escape(short)}">\n'
+        out.append(f'<div class="mana-slide" id="{sid}" data-title="{html.escape(short)}">\n'
                    f'{fn(sid, f"HAKİKAT {k} / {nh}")}\n</div>')
     return out
 
@@ -453,18 +453,20 @@ def main():
     slides = build()
     page = [
         "---",
-        'pagetitle: "Esmâ"',    # yalnız sekme adı ve arama; sayfada başlık bloğu yok
+        'pagetitle: "Mana"',    # yalnız sekme adı ve arama; sayfada başlık bloğu yok
+        "aliases:",             # eski adres (esma.html) bu sayfaya yönlenir
+        "  - esma.html",
         "---",
         "",
-        "<!-- Bu sayfa tools/gen_esma.py ile üretilir; elle düzenleme. Metni ya da şekli betikte değiştir, yeniden çalıştır. -->",
+        "<!-- Bu sayfa tools/gen_mana.py ile üretilir; elle düzenleme. Metni ya da şekli betikte değiştir, yeniden çalıştır. -->",
         "",
         "```{=html}",
-        '<div class="esma-deck" id="esma-deck">',
+        '<div class="mana-deck" id="mana-deck">',
         "\n".join(slides),
-        '<div class="esma-bar">',
-        '<button type="button" class="esma-btn esma-prev" aria-label="Önceki sayfa">← Önceki</button>',
-        '<div class="esma-mid"><span class="esma-count">1 / 15</span></div>',
-        '<button type="button" class="esma-btn esma-next" aria-label="Sonraki sayfa">Sonraki →</button>',
+        '<div class="mana-bar">',
+        '<button type="button" class="mana-btn mana-prev" aria-label="Önceki sayfa">← Önceki</button>',
+        '<div class="mana-mid"><span class="mana-count">1 / 15</span></div>',
+        '<button type="button" class="mana-btn mana-next" aria-label="Sonraki sayfa">Sonraki →</button>',
         "</div>",
         "</div>",
         JS,

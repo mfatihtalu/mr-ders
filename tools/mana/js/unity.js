@@ -1,5 +1,5 @@
 (function () {
-  var cv = document.getElementById('esma-unity'); if (!cv) return;
+  var cv = document.getElementById('mana-unity'); if (!cv) return;
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   var BW = 88, BH = 110, GAP = 22, BX0 = 24, CY = 218, IX = 700, IS = 180;
