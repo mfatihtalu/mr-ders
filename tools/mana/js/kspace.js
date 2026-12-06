@@ -13,7 +13,8 @@
   var TK = [];
   for (var k0 = 0; k0 < NC; k0++) TK.push(A0 + (k0 + 0.5) / NC * (A1 - A0));   // örnek anları = hücre merkezleri
   var STEP = [[0, 0.12], [0.12, 0.32], [0.32, 0.88], [0.88, 1]];
-  var PILL = ['RF: protonları yatır', 'Gy + Gx(−): satıra git', 'Gx(+) + ADC: hücreye yaz', 'bekle, sonraki TR'];
+  var PILL = [['RF: protonları yatır', 'RF: tip the protons'], ['Gy + Gx(−): satıra git', 'Gy + Gx(−): go to the row'],   // [Türkçe, English]
+              ['Gx(+) + ADC: hücreye yaz', 'Gx(+) + ADC: write the cells'], ['bekle, sonraki TR', 'wait, next TR']];
 
   function trapV(u, t0, t1) {                              // birim genlikli yamuk gradient
     if (u <= t0 || u >= t1) return 0;
@@ -72,9 +73,9 @@
     // satır adları ve taban çizgileri
     var lab = 'rgba(255,255,255,0.8)', dim = 'rgba(255,255,255,0.45)';
     txt('RF', 20, RFY + 5, F15, lab);
-    txt('Gy', 20, GYY - 2, F15, lab); txt('faz · y', 20, GYY + 16, F12, dim);
-    txt('Gx', 20, GXY - 2, F15, lab); txt('frekans · x', 20, GXY + 16, F12, dim);
-    txt('sinyal', 20, SY - 14, F15, lab); txt('ADC', 20, ADY + 11, F15, lab);
+    txt('Gy', 20, GYY - 2, F15, lab); txt(manaL('faz · y', 'phase · y'), 20, GYY + 16, F12, dim);
+    txt('Gx', 20, GXY - 2, F15, lab); txt(manaL('frekans · x', 'frequency · x'), 20, GXY + 16, F12, dim);
+    txt(manaL('sinyal', 'signal'), 20, SY - 14, F15, lab); txt('ADC', 20, ADY + 11, F15, lab);
     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.beginPath();
     [RFY, GYY, GXY, SY].forEach(function (y) { ctx.moveTo(TX0, y); ctx.lineTo(TX1, y); });
     ctx.stroke();
@@ -143,7 +144,7 @@
     }
 
     // k-uzayı
-    txt('k-uzayı', GX0 + NC * CS / 2, 80, F15, lab, 'center');
+    txt(manaL('k-uzayı', 'k-space'), GX0 + NC * CS / 2, 80, F15, lab, 'center');
     txt('ky ↑', GX0, 92, F12, dim); txt('kx →', GX0 + NC * CS, GY0 + NR * CS + 18, F12, dim, 'right');
     for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
       var x = GX0 + c * CS, y = GY0 + (NR - 1 - r) * CS;
@@ -178,7 +179,8 @@
       ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.95)'; ctx.shadowBlur = 12;
       ctx.fillStyle = 'rgba(255,211,138,1)'; ctx.beginPath(); ctx.arc(dx, dy, 6, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt(hold ? 'k-uzayı doldu: 9 / 9 satır' : 'TR ' + (n + 1) + ' / 9 · satır ' + (n + 1) + ' yazılıyor',
+    txt(hold ? manaL('k-uzayı doldu: 9 / 9 satır', 'k-space full: 9 / 9 rows')
+             : 'TR ' + (n + 1) + ' / 9 · ' + manaL('satır ' + (n + 1) + ' yazılıyor', 'writing row ' + (n + 1)),
         GX0 + NC * CS / 2, GY0 + NR * CS + 44, F13, hold ? 'rgba(255,211,138,1)' : lab, 'center');
 
     // adımlar (alttaki değişen açıklama satırı kullanıcı isteğiyle kaldırıldı)
@@ -188,7 +190,7 @@
       rr(px0, 424, PW, 28, 14);
       ctx.fillStyle = pon ? 'rgba(255,211,138,0.16)' : 'rgba(255,255,255,0.04)'; ctx.fill();
       ctx.strokeStyle = pon ? 'rgba(255,211,138,0.9)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.2; ctx.stroke();
-      txt((p + 1) + '  ' + PILL[p], px0 + 14, 443, F13, pon ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.6)');
+      txt((p + 1) + '  ' + manaL(PILL[p]), px0 + 14, 443, F13, pon ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.6)');
     }
 
     // döngü başı ve sonu yumuşak geçiş

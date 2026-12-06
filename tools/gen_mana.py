@@ -202,14 +202,14 @@ SLIDES = []   # (id, kısa başlık, ilk isim) — dizin için
 GEO_BOX = (28, 84, 904, 496)          # canvas'ın slayttaki yeri (viewBox birimi); GEO_JS aynı 904 × 496 alanda çizer
 
 
-def anim_slide(sid, short, title, aria, canvas_id, box=GEO_BOX, verse=None):
+def anim_slide(sid, short, title, aria, canvas_id, box=GEO_BOX, verse=None, en=None):
     """Numarasız, yalnız başlık ve hareketli görselden oluşan sayfa (isim, denklem, açıklama yok; görselde etkileşim
     yok). SVG yalnız çerçeveyi ve başlığı taşır; görsel, üstüne yerleşen canvas'tır (çizimi sayfanın sonundaki betik
     yapar). verse verilirse görselin altına tek satırlık bir şerit konur: diğer sayfalardaki İsimler şeridi gibi kapalı
     başlar, tıklanınca açılır ya da kapanır (aynı .mana-band davranışı). Bu sayfalar dizinde yer almaz; h1…
     bağlantılarını değiştirmez."""
     return (f'<div class="mana-slide" id="{sid}" data-title="{html.escape(short)}">\n'
-            + anim_inner(sid, title, aria, canvas_id, box, verse=verse) + "\n</div>")
+            + anim_inner(sid, title, aria, canvas_id, box, verse=verse, en=en) + "\n</div>")
 
 
 def hint_star(cx, cy, r=9.5):
@@ -223,18 +223,15 @@ def hint_star(cx, cy, r=9.5):
     return f'<g class="mana-hint">{PG(pts, "var(--l-mana)", stroke="var(--l-mana)", w=1)}</g>'
 
 
-def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_italic=True,
-               verse_label="Âyeti göster ya da gizle", verse_max=350):
-    """Hareketli sayfanın içi (slayt kabı hariç): SVG çerçeve + başlık + canvas; isteğe bağlı olarak başlığın sağında
-    tıklanınca açılan tek satır (verse: âyet ya da İsim ve öz manası) ya da altta hakikat sayfalarındaki İsimler şeridi
-    (band, band_svg ile aynı)."""
+def frame_svg(sid, lang, title, aria, box, verse=None, band=None, verse_italic=True, verse_label="", verse_max=350):
+    """Bir dilde slayt çerçevesi (svg.mana-tr ya da svg.mana-en): kart, başlık, ayraç, canvas zemini; isteğe bağlı olarak
+    başlığın sağında tıklanınca açılan âyet şeridi (verse) ya da altta İsimler şeridi (band). verse tek satırsa bir
+    dizedir; birkaç satırsa (İngilizce âyet + kaynak) satırların listesidir, şerit o kadar yükselir."""
     top = 22
     x, y, w, h = box
     vh = H - top
-    pos = (f"left:{100 * x / W:.4f}%;top:{100 * (y - top) / vh:.4f}%;"
-           f"width:{100 * w / W:.4f}%;height:{100 * h / vh:.4f}%")
-    o = ['<div class="mana-anim">',
-         f'<svg viewBox="0 {top} {W} {vh}" width="100%" role="img" aria-label="{html.escape(aria)}">',
+    o = [f'<svg class="mana-{lang}" lang="{lang}" viewBox="0 {top} {W} {vh}" width="100%" role="img" '
+         f'aria-label="{html.escape(aria)}">',
          R(1, top + 1, W - 2, vh - 2, 14, "var(--card)", "var(--line)", 1.5),
          T(28, 59, title, 23, weight=700),
          L(28, 72, 932, 72, "var(--line)", 1),
@@ -242,18 +239,47 @@ def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_it
     if band:
         o += band_svg(sid, band)
     if verse:
-        # âyet şeridi başlık satırının sağında: başlığın bittiği yerle sağ kenar arasında, tek satır, sağa yaslı
-        fsv = 14 if verse_italic else 15
-        bw, by, bh = min(verse_max, width(verse, fsv, 0.5) + 30), 34, 30   # şerit metne göre; en çok verse_max
+        lines = [verse] if isinstance(verse, str) else list(verse)
+        if len(lines) == 1:
+            # tek satır: başlık satırının sağında, sağa yaslı
+            fsv = 14 if verse_italic else 15
+            bw, by, bh = min(verse_max, width(verse if isinstance(verse, str) else lines[0], fsv, 0.5) + 30), 34, 30
+            texts = [T(932 - 10, by + bh / 2 + 5, lines[0], fsv, "end", "var(--ink)", italic=verse_italic)]
+        else:
+            # birkaç satır: son satırın tabanı başlığın tabanıyla (59) hizalı, şerit ayraç çizgisine (72) değmez
+            fsv, lh = 13, 15
+            bw = min(verse_max, max(width(s, fsv, 0.5) for s in lines) + 30)
+            bh = 12 + lh * len(lines)
+            by = 70 - bh
+            texts = [T(932 - 10, by + 6 + fsv * 0.8 + lh * k, s, fsv, "end", "var(--ink)", italic=verse_italic)
+                     for k, s in enumerate(lines)]
         o += ['<g class="mana-band" role="button" tabindex="0" aria-expanded="false" '
               f'aria-label="{html.escape(verse_label)}">',
               R(932 - bw, by, bw, bh, 8, "var(--l-mana)", "var(--l-mana)", 1.4, fop=0.09),
               hint_star(932 - 18, by + bh / 2),   # kapalıyken görünen yıldız: "tıkla, gör"
-              '<g class="mana-reveal">',
-              T(932 - 10, by + bh / 2 + 5, verse, fsv, "end", "var(--ink)", italic=verse_italic),
-              "</g></g>"]
-    o += ["</svg>",
-          f'<canvas id="{canvas_id}" aria-hidden="true" style="{pos}"></canvas>',
+              '<g class="mana-reveal">', *texts, "</g></g>"]
+    o.append("</svg>")
+    return o
+
+
+def anim_inner(sid, title, aria, canvas_id, box, verse=None, band=None, verse_italic=True,
+               verse_label="Âyeti göster ya da gizle", verse_max=350, en=None):
+    """Hareketli sayfanın içi (slayt kabı hariç): iki dilde SVG çerçeve (Türkçe ve İngilizce; görünür olanı CSS seçer,
+    bkz. mana.css) + üstlerine yerleşen tek canvas. İngilizce metinler (en) verilmezse EN[canvas_id]'den alınır."""
+    top = 22
+    x, y, w, h = box
+    vh = H - top
+    pos = (f"left:{100 * x / W:.4f}%;top:{100 * (y - top) / vh:.4f}%;"
+           f"width:{100 * w / W:.4f}%;height:{100 * h / vh:.4f}%")
+    en = en or EN.get(canvas_id)
+    if not en:
+        print(f"UYARI {sid}: İngilizce metin yok ({canvas_id})")
+    o = ['<div class="mana-anim">']
+    o += frame_svg(sid, "tr", title, aria, box, verse, band, verse_italic, verse_label, verse_max)
+    if en:
+        o += frame_svg(sid, "en", en["title"], en["aria"], box, en.get("verse"), None, verse_italic,
+                       "Show or hide the verse", en.get("verse_max", 440))
+    o += [f'<canvas id="{canvas_id}" aria-hidden="true" style="{pos}"></canvas>',
           "</div>"]
     return "\n".join(o)
 
@@ -301,6 +327,103 @@ KSPACE_JS = js("kspace")
 FOURIER_JS = js("fourier")
 T1_JS = js("t1")
 UNITY_JS = js("unity")
+
+
+# ------------------------------------------------------------------ İngilizce (dil seçimi: English)
+# Canvas kimliğine göre çerçeve metinleri: başlık, erişilebilirlik metni (aria) ve varsa âyet. Âyetler Sahih International
+# çevirisinden (quran.com) birebir alıntıdır; iki satır: âyet ve kaynak. Görsellerin içindeki yazılar betiklerde (manaL).
+EN = {
+    "mana-geo": dict(
+        title="How does Earth’s magnetic field form?",
+        aria="How does Earth’s magnetic field form? Animation: Earth turns on its axis; in the liquid outer core, iron heated "
+             "next to the inner core rises and, cooling farther out, sinks; these loops turn with Earth and twist slightly; "
+             "magnetic field lines wrap around Earth."),
+    "mana-wind": dict(
+        title="How does the field deflect the solar wind?",
+        aria="How does the magnetic field deflect the solar wind? Animation: charged particles from the Sun slow down in front "
+             "of Earth’s magnetic field and flow around its sides; the field is compressed on the day side and stretched into "
+             "a long tail on the night side; the few particles that leak in near the poles light up the auroras.",
+        verse=["“And We made the sky a protected ceiling.”", "(Al-Anbiya 21:32, Sahih International)"]),
+    "mana-proton": dict(
+        title="The magnetic field makes protons precess",
+        aria="The magnetic field makes protons precess. Animation: all the protons in the sea and in the human body wobble "
+             "at the same rate around Earth’s magnetic field; beside them, a close-up of a single proton, the equation "
+             "ω = γB_Earth and about 2100 turns per second. A one-cubic-millimetre cube of seawater is marked: it holds "
+             "6.7 × 10 to the 19 protons. Verse: Whatever is in the heavens and whatever is on the earth exalts Allāh "
+             "(As-Saff 61:1, Sahih International).",
+        verse=["“Whatever is in the heavens and whatever is on the earth",
+               "exalts Allāh.” (As-Saff 61:1, Sahih International)"]),
+    "mana-mr": dict(
+        title="A strong magnet (MRI) spins protons faster",
+        aria="A strong magnet (MRI) spins protons faster. Animation: in the bore of the MRI magnet, the protons in the "
+             "patient’s body spin very fast around the 3-tesla field B₀; beside it, the equation ω₀ = γB₀: about 2100 turns "
+             "per second in Earth’s field, about 128 million turns per second in the MRI: 60 000 times faster."),
+    "mana-faraday": dict(
+        title="Spinning protons induce a voltage in a coil (Faraday)",
+        aria="Spinning protons induce a voltage in a coil (Faraday). Animation: inside the body the arrow M, the sum of the "
+             "protons, rotates; the coil outside glows whenever M points toward it; a screen connected to the coil shows a "
+             "sine-wave voltage in step with the rotation: the rotation inside is read outside as a voltage."),
+    "mana-m0": dict(
+        title="An excess of 10 per million gives a measurable signal",
+        aria="An excess of 10 per million gives a measurable signal. Animation: on the left a piece of tissue, above it the "
+             "MRI receive coil and a meter connected to it. On the right an enlarged section of a small region of the "
+             "tissue: heat makes the protons flip up and down, and those pointing up and down cancel in pairs; meanwhile "
+             "the meter’s needle stays at zero. Only 10 per million more point up; added together they form a single M0 "
+             "arrow; the coil glows and the needle rises."),
+    "mana-rez": dict(
+        title="An RF wave tips protons only at their own frequency",
+        aria="An RF wave tips protons only at their own frequency. Animation: RF is sent in two panels at once; on the left "
+             "the RF is at the protons’ frequency and M spirals down to 90 degrees, then turns in the horizontal plane; on "
+             "the right the RF is at a different frequency and M only trembles slightly; it does not tip."),
+    "mana-bloch": dict(
+        title="The Bloch equation determines M at every instant",
+        aria="The Bloch equation determines M at every instant. Animation: the Bloch equation at the top; the first term "
+             "rotates, the second makes M_xy decay, the third makes M_z recover. On the left, after a 90-degree pulse, M "
+             "spirals as it turns and returns upward; its horizontal part M_xy shrinks and its vertical part M_z grows. On "
+             "the right the decaying oscillation of M_xy and the recovery curve of M_z are drawn at the same time."),
+    "mana-echo": dict(
+        title="A 180° pulse refocuses the scattered phases",
+        aria="A 180° pulse refocuses the scattered phases. Animation: after the 90-degree pulse the protons spin at "
+             "slightly different rates, so they fan out in the horizontal plane and the total signal (FID) fades; the "
+             "180-degree pulse mirrors them all, the fast ones fall behind, and at time TE they all point the same way "
+             "again: the echo. On the right the pulses and the signal are drawn in step."),
+    "mana-t1": dict(
+        title="Short TR turns T₁ differences into brightness differences",
+        aria="Short TR turns T₁ differences into brightness differences. Animation: after RF, the longitudinal "
+             "magnetization of fat, white matter, gray matter and CSF recovers at different rates. Read at a short TR "
+             "(500 ms) the values differ a lot and the tissues stand out clearly in the upper slice; at a long TR (2000 ms) "
+             "all have largely recovered and the differences shrink in the lower slice."),
+    "mana-grad": dict(
+        title="The gradient gives every particle an address",
+        aria="The gradient gives every particle an address. Animation: at first the gradient is off; the field is the same "
+             "everywhere, the protons in the slice spin at the same rate, their signals are identical and on the frequency "
+             "axis they all fall on a single point, so their positions cannot be told apart. Then the gradient turns on; "
+             "the field grows from left to right, the protons spin faster from left to right, their signal frequencies rise "
+             "and each spreads to its own place on the frequency axis: every position has its own frequency."),
+    "mana-kspace": dict(
+        title="One row per TR: Gy selects, Gx sweeps, ADC writes",
+        aria="One row per TR: Gy selects, Gx sweeps, ADC writes. Animation: on the left the timing of one TR, on the right "
+             "k-space. 1) RF tips the protons; the point in k-space is at the center. 2) Gy switches on with this TR’s step "
+             "and selects the row, while a reversed Gx moves the point to the left end of the row; the ADC is off and no "
+             "cell is written. 3) While the readout Gx is on, the point slides along the row; at each sample the ADC "
+             "measures the signal and writes it into the current cell. 4) The gradients switch off; in the next TR, Gy "
+             "changes by one step and the row above is written. After 9 TRs k-space is full."),
+    "mana-fourier": dict(
+        title="Each k-cell is a pattern; together they make the image",
+        aria="Each k-cell is a pattern; the sum of the patterns is the image. Animation: on the left k-space; cells are "
+             "selected one by one from the center outward. In the middle the stripe pattern of the selected cell; its "
+             "direction and spacing come from the cell’s position. On the right the sum of the patterns added so far: "
+             "first a blurry blob, then, as finer patterns are added, a sharp cross-sectional image appears."),
+    "mana-unity": dict(
+        title="Five sciences meet in a single image",
+        aria="Five separate sciences meet in a single image. Animation: the six stages of the chain are lined up from left "
+             "to right: the proton spins (Quantum), the excess of 10 per million (Thermodynamics), RF tips (Dynamics), the "
+             "signal in the coil and the gradient address (Electromagnetism), k-space fills (Signal processing). All stages "
+             "run at once; at the end of the chain stands a single cross-sectional image. Verse: We will show them Our "
+             "signs in the horizons and within themselves (Fussilat 41:53, Sahih International).",
+        verse=["“We will show them Our signs in the horizons and within",
+               "themselves.” (Fussilat 41:53, Sahih International)"]),
+}
 
 
 # ------------------------------------------------------------------ içerik

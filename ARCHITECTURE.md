@@ -103,7 +103,8 @@ DersKiti-MR-Proton-T1w/
 │  └─ assets/
 │     ├─ js/mrsim/mrsim.js        ← çekirdek: bağlama, UI, FFT, RK4, Plotly sarmalayıcı
 │     ├─ js/mrsim/sims-*.js       ← 24 bileşen (core, signal, contrast, recon)
-│     ├─ js/sidebar-toggle.js     ← sol haritayı göster/gizle
+│     ├─ js/lang.js               ← üst çubukta dil seçimi (Türkçe/English); yalnız Manâ sayfası iki dilli (gen_mana.py EN, betiklerde manaL)
+│     ├─ js/sidebar-toggle.js     ← sol İçindekiler'i göster/gizle; site açılırken gizli, oturum boyunca hatırlanır
 │     ├─ js/nav-active.js         ← üst menüde açık sayfanın bağlantısını aktif yapar (Quarto her sayfada haritayı işaretliyordu)
 │     ├─ css/mrkit.css
 │     └─ vendor/                  ← plotly.min.js, mathjax/

@@ -97,8 +97,8 @@
     ctx.fillStyle = '#d8ffe8'; ctx.beginPath(); ctx.arc(SX0 + SW - 12, mid - A * s, 4.5, 0, TAU); ctx.fill();
     // etiketler
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '600 14px system-ui, sans-serif';
-    ctx.fillText('bobin', CX + 14, CY + CRY + 28);
-    ctx.fillText('gerilim', SX0 + SW / 2, SY0 - 14);
+    ctx.fillText(manaL('bobin', 'coil'), CX + 14, CY + CRY + 28);
+    ctx.fillText(manaL('gerilim', 'voltage'), SX0 + SW / 2, SY0 - 14);
     ctx.textAlign = 'left';
   }
 

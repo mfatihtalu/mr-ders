@@ -3,7 +3,8 @@
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   // dokular: ad, T₁ (ms, 3 T), renk
-  var TIS = [['yağ', 380, '#FFC46B'], ['beyaz cevher', 830, '#8EC5FF'], ['gri cevher', 1330, '#C9A7FF'], ['BOS', 4000, '#5FD4B8']];
+  var TIS = [[['yağ', 'fat'], 380, '#FFC46B'], [['beyaz cevher', 'white matter'], 830, '#8EC5FF'],   // ad: [Türkçe, English]
+             [['gri cevher', 'gray matter'], 1330, '#C9A7FF'], [['BOS', 'CSF'], 4000, '#5FD4B8']];
   var X0 = 70, X1 = 520, YT = 92, YB = 380, TMAX = 2000, MARK = [500, 2000];
   var LEAD = 0.6, RUN = 6, FADE = 0.4;                      // bir kez: 0.6 s bekle, 6 s çiz, uzun TR kesiti 0.5 s belirsin, dur
   function X(ms) { return X0 + (X1 - X0) * ms / TMAX; }
@@ -53,7 +54,7 @@
     ctx.beginPath(); ctx.moveTo(X0, YT); ctx.lineTo(X1, YT); ctx.stroke(); ctx.setLineDash([]);
     txt('Mz', X0 - 10, YT + 5, F13, DIM, 'right'); txt('0', X0 - 10, YB + 4, F12, DIM, 'right');
     for (var k = 0; k <= TMAX; k += 500) txt(String(k), X(k), YB + 20, F12, DIM, 'center');
-    txt('RF\'ten sonra geçen süre (ms)', (X0 + X1) / 2, YB + 40, F12, DIM, 'center');
+    txt(manaL('RF\'ten sonra geçen süre (ms)', 'time after RF (ms)'), (X0 + X1) / 2, YB + 40, F12, DIM, 'center');
 
     // RF (t = 0): hepsi sıfırdan başlar
     var rf = t < LEAD ? Math.sin(Math.PI * t / LEAD) : 0;
@@ -61,13 +62,13 @@
     ctx.beginPath(); ctx.moveTo(X0, YT - 8); ctx.lineTo(X0, YB); ctx.stroke();
     txt('RF', X0, YT - 16, F15, GOLD, 'center');
     // okuma anları: kısa TR ve uzun TR
-    var LAB = ['kısa TR', 'uzun TR'];
+    var LAB = [['kısa TR', 'short TR'], ['uzun TR', 'long TR']];
     for (var q = 0; q < 2; q++) {
       var tc = LEAD + RUN * MARK[q] / TMAX, age = t - tc, glow = age >= 0 && age < 0.6 ? 1 - age / 0.6 : 0;
       ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,211,138,' + (0.45 + 0.5 * glow).toFixed(3) + ')';
       ctx.lineWidth = 1.4 + 2.5 * glow;
       ctx.beginPath(); ctx.moveTo(X(MARK[q]), YT - 8); ctx.lineTo(X(MARK[q]), YB); ctx.stroke(); ctx.setLineDash([]);
-      txt(LAB[q], X(MARK[q]), YT - 16, F15, GOLD, 'center');
+      txt(manaL(LAB[q]), X(MARK[q]), YT - 16, F15, GOLD, 'center');
     }
     // toparlanma eğrileri: gelecek kısmı soluk, geçilen kısmı parlak
     for (var d = 0; d < TIS.length; d++) {
@@ -96,23 +97,23 @@
     txt('T₁:', lx, 470, F13, DIM); lx += 30;
     for (var d2 = 0; d2 < TIS.length; d2++) {
       ctx.strokeStyle = TIS[d2][2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx, 465); ctx.lineTo(lx + 16, 465); ctx.stroke();
-      var lab = TIS[d2][0] + ' ' + TIS[d2][1] + ' ms';
+      var lab = manaL(TIS[d2][0]) + ' ' + TIS[d2][1] + ' ms';
       txt(lab, lx + 22, 470, F13, 'rgba(255,255,255,0.8)'); ctx.font = F13; lx += 22 + ctx.measureText(lab).width + 20;
     }
 
     // görüntüler: kısa TR'de okununca biri, uzun TR'de okununca öbürü belirir
-    var CX = 690, CY = [165, 365], TIT = ['kısa TR · 500 ms', 'uzun TR · 2000 ms'];
+    var CX = 690, CY = [165, 365], TIT = [['kısa TR · 500 ms', 'short TR · 500 ms'], ['uzun TR · 2000 ms', 'long TR · 2000 ms']];
     for (var g = 0; g < 2; g++) {
       var a = clamp((t - (LEAD + RUN * MARK[g] / TMAX)) / 0.5);
       head(CX, CY[g], VAL[g], a);
-      txt(TIT[g], CX, CY[g] - 90, F15, 'rgba(255,255,255,0.88)', 'center');
+      txt(manaL(TIT[g]), CX, CY[g] - 90, F15, 'rgba(255,255,255,0.88)', 'center');
     }
     // üst görüntüde doku adları
-    var LB = [['yağ', 104, 733, 107], ['gri cevher', 132, 735, 140], ['beyaz cevher', 168, 718, 172], ['BOS', 200, 701, 175]];
+    var LB = [[TIS[0][0], 104, 733, 107], [TIS[2][0], 132, 735, 140], [TIS[1][0], 168, 718, 172], [TIS[3][0], 200, 701, 175]];
     for (var l = 0; l < LB.length; l++) {
       ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(772, LB[l][1] - 4); ctx.lineTo(LB[l][2], LB[l][3]); ctx.stroke();
-      txt(LB[l][0], 776, LB[l][1], F12, TIS[[0, 2, 1, 3][l]][2]);
+      txt(manaL(LB[l][0]), 776, LB[l][1], F12, TIS[[0, 2, 1, 3][l]][2]);
     }
 
     var fa = t < FADE ? 1 - t / FADE : 0;                    // bir kez çalışır, sonda durur (döngü yok)

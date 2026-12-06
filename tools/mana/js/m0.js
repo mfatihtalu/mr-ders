@@ -60,7 +60,7 @@
       ctx.fillRect(px, py, 1.6, 1.6);
     }
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('doku', 120, 440);
+    ctx.fillText(manaL('doku', 'tissue'), 120, 440);
     // büyüteç: dokudaki küçük bir bölge sağdaki panelde büyütülmüş
     ctx.strokeStyle = 'rgba(170,215,255,0.85)'; ctx.lineWidth = 1.2; ctx.strokeRect(232, 380, 18, 18);
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1;
@@ -74,7 +74,7 @@
     for (var q = 0; q < 3; q++) { ctx.beginPath(); ctx.ellipse(150, 314 + q * 8, 92, 18, 0, 0, TAU); ctx.stroke(); }
     ctx.restore();
     ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('alıcı bobin', 165, 280);
+    ctx.fillText(manaL('alıcı bobin', 'receive coil'), 165, 280);
     // kablo: bobinden ölçü aletine; sinyal varken üstünde akan ışık noktaları
     var C0 = [58, 322], C1 = [24, 280], C2 = [72, 232], C3 = [98, 200];
     function bez(s, i) { var r = 1 - s; return r * r * r * C0[i] + 3 * r * r * s * C1[i] + 3 * r * s * s * C2[i] + s * s * s * C3[i]; }
@@ -105,12 +105,12 @@
     ctx.lineTo(DX + (RD - 10) * Math.cos(an), DY + (RD - 10) * Math.sin(an)); ctx.stroke();
     ctx.fillStyle = 'rgba(235,240,255,0.95)'; ctx.beginPath(); ctx.arc(DX, DY, 5, 0, TAU); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('sinyal', DX, DY + 26);
+    ctx.fillText(manaL('sinyal', 'signal'), DX, DY + 26);
     // büyütülmüş kesit paneli
     var pp = new Path2D(); rr(pp, 312, 22, 580, 452, 14);
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1; ctx.fill(pp); ctx.stroke(pp);
     ctx.fillStyle = '#ffd38a'; ctx.font = '800 26px system-ui, sans-serif';
-    ctx.fillText('milyonda yalnız 10 fazla', 602, 72);
+    ctx.fillText(manaL('milyonda yalnız 10 fazla', 'only 10 extra per million'), 602, 72);
     // protonlar
     for (var n = 0; n < A.length; n++) {
       var a = A[n];

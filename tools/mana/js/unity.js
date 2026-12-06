@@ -5,10 +5,12 @@
   var BW = 88, BH = 110, GAP = 22, BX0 = 24, CY = 218, IX = 700, IS = 180;
   // bütün aşamalar hep birlikte etkin; kutudan kutuya ilerleyen nabız ve döngü yok (kullanıcı isteği)
   // ilimler: ad, renk, kapsadığı kutular (son grup görüntüyü de kapsar)
-  var ILM = [['Kuantum', '#C9A7FF', 0, 0], ['Termodinamik', '#FF9E7A', 1, 1], ['Dinamik', '#FFC46B', 2, 2],
-             ['Elektromanyetizma', '#8EC5FF', 3, 4], ['Sinyal işleme', '#5FD4B8', 5, 6]];
+  var ILM = [[['Kuantum', 'Quantum'], '#C9A7FF', 0, 0], [['Termodinamik', 'Thermodynamics'], '#FF9E7A', 1, 1],   // ad: [Türkçe, English]
+             [['Dinamik', 'Dynamics'], '#FFC46B', 2, 2], [['Elektromanyetizma', 'Electromagnetism'], '#8EC5FF', 3, 4],
+             [['Sinyal işleme', 'Signal processing'], '#5FD4B8', 5, 6]];
   var COL = ['#C9A7FF', '#FF9E7A', '#FFC46B', '#8EC5FF', '#8EC5FF', '#5FD4B8'];
-  var LAB = ['proton döner', 'milyonda 10 fazla', 'RF yatırır', 'bobinde sinyal', 'gradient adres', 'k-uzayı dolar'];
+  var LAB = [['proton döner', 'proton spins'], ['milyonda 10 fazla', '+10 per million'], ['RF yatırır', 'RF tips'],
+             ['bobinde sinyal', 'signal in coil'], ['gradient adres', 'gradient address'], ['k-uzayı dolar', 'k-space fills']];
   function bx(i) { return BX0 + i * (BW + GAP); }
   function cxOf(i) { return bx(i) + BW / 2; }
   function clamp(u) { return Math.max(0, Math.min(1, u)); }
@@ -130,20 +132,20 @@
       ctx.strokeStyle = COL[i]; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6;
       rr(x, CY - BH / 2, BW, BH, 10); ctx.stroke(); ctx.globalAlpha = 1;
       ctx.save(); rr(x, CY - BH / 2, BW, BH, 10); ctx.clip(); G[i](cx, CY, tt); ctx.restore();
-      txt(LAB[i], cx, CY + BH / 2 + 24, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+      txt(manaL(LAB[i]), cx, CY + BH / 2 + 24, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
     }
     // tek görüntü
     rr(IX, CY - IS / 2, IS, IS, 12); ctx.fillStyle = '#05070d'; ctx.fill();
     ctx.save(); rr(IX, CY - IS / 2, IS, IS, 12); ctx.clip(); head(IX + IS / 2, CY, 1); ctx.restore();
     ctx.strokeStyle = 'rgba(255,211,138,0.9)'; ctx.lineWidth = 1.6;
     rr(IX, CY - IS / 2, IS, IS, 12); ctx.stroke();
-    txt('tek görüntü', IX + IS / 2, CY + IS / 2 + 24, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+    txt(manaL('tek görüntü', 'single image'), IX + IS / 2, CY + IS / 2 + 24, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
     // ilimler
     for (var k = 0; k < ILM.length; k++) {
       var I = ILM[k], xa = bx(I[2]), xb = I[3] === 6 ? IX + IS : bx(I[3]) + BW, y = CY + IS / 2 + 44;
       ctx.strokeStyle = I[1]; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(xa + 2, y - 7); ctx.lineTo(xa + 2, y); ctx.lineTo(xb - 2, y); ctx.lineTo(xb - 2, y - 7); ctx.stroke();
-      txt(I[0], (xa + xb) / 2, y + 24, '700 14px system-ui, sans-serif', I[1]);
+      txt(manaL(I[0]), (xa + xb) / 2, y + 24, '700 14px system-ui, sans-serif', I[1]);
     }
     ctx.textAlign = 'left';
   }

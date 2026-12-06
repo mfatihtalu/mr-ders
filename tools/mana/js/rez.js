@@ -40,7 +40,7 @@
     var pp = new Path2D(); rr(pp, x0, 14, w, 468, 14);
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = col + '0.45)'; ctx.lineWidth = 1.4; ctx.fill(pp); ctx.stroke(pp);
     ctx.textAlign = 'center'; ctx.fillStyle = col + '1)'; ctx.font = '800 20px system-ui, sans-serif';
-    ctx.fillText(match ? 'RF = protonun frekansı' : 'RF ≠ protonun frekansı', x0 + w / 2, 50);
+    ctx.fillText(match ? manaL('RF = protonun frekansı', 'RF = proton frequency') : manaL('RF ≠ protonun frekansı', 'RF ≠ proton frequency'), x0 + w / 2, 50);
     // B₀ ekseni
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(125,200,255,0.5)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(cx, cy + 60); ctx.lineTo(cx, cy - L - 40); ctx.stroke(); ctx.setLineDash([]);
@@ -92,7 +92,7 @@
     var res = match ? smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t)) : smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t));
     if (res > 0) {
       ctx.textAlign = 'center'; ctx.fillStyle = col + res.toFixed(3) + ')'; ctx.font = '700 18px system-ui, sans-serif';
-      ctx.fillText(match ? 'yatırıldı: 90°' : 'yatmadı', cx - 20, 452);
+      ctx.fillText(match ? manaL('yatırıldı: 90°', 'tipped: 90°') : manaL('yatmadı', 'not tipped'), cx - 20, 452);
     }
   }
 

@@ -14,6 +14,9 @@ aliases:
 :root { --l-mana:#a8740a; }
 .quarto-dark { --l-mana:#e9c46a; }
 .mana-deck { margin: .2rem 0 1.5rem; }
+/* dil: her sayfada iki çerçeve (svg.mana-tr, svg.mana-en); <html data-lang="en"> ise İngilizcesi görünür
+   (site/assets/js/lang.js). Canvas yazılarını betikler seçer (manaL). */
+html:not([data-lang="en"]) .mana-deck .mana-en, html[data-lang="en"] .mana-deck .mana-tr { display: none !important; }
 .mana-slide svg { display: block; width: 100%; height: auto; max-width: 1000px; margin: 0 auto; }
 .mana-anim { position: relative; max-width: 1000px; margin: 0 auto; }   /* giriş sayfası: SVG çerçeve + üstünde canvas */
 .mana-anim > canvas { position: absolute; display: block; border-radius: 1.33% / 2.42%; }
@@ -58,9 +61,15 @@ aliases:
 <div class="mana-deck" id="mana-deck">
 <div class="mana-slide" id="giris" data-title="Manyetik alan nasıl oluşur?">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Dünyada manyetik alan nasıl oluşur? Hareketli görsel: Dünya kendi ekseni etrafında döner; sıvı dış çekirdekte iç çekirdeğin yanında ısınan demir yükselir, dışta soğuyup çöker; bu döngüler Dünya ile birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya&#x27;yı sarar.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Dünyada manyetik alan nasıl oluşur? Hareketli görsel: Dünya kendi ekseni etrafında döner; sıvı dış çekirdekte iç çekirdeğin yanında ısınan demir yükselir, dışta soğuyup çöker; bu döngüler Dünya ile birlikte döner ve hafifçe burulur; manyetik alan çizgileri Dünya&#x27;yı sarar.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Dünyada manyetik alan nasıl oluşur?</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="How does Earth’s magnetic field form? Animation: Earth turns on its axis; in the liquid outer core, iron heated next to the inner core rises and, cooling farther out, sinks; these loops turn with Earth and twist slightly; magnetic field lines wrap around Earth.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">How does Earth’s magnetic field form?</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -69,7 +78,7 @@ aliases:
 </div>
 <div class="mana-slide" id="ruzgar" data-title="Güneş rüzgârını saptırır">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan Güneş rüzgârını nasıl saptırır? Hareketli görsel: Güneş&#x27;ten gelen yüklü parçacıklar Dünya&#x27;nın manyetik alanının önünde yavaşlar ve yanlardan dolaşır; alan gündüz tarafında sıkışır, gece tarafında uzun bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan Güneş rüzgârını nasıl saptırır? Hareketli görsel: Güneş&#x27;ten gelen yüklü parçacıklar Dünya&#x27;nın manyetik alanının önünde yavaşlar ve yanlardan dolaşır; alan gündüz tarafında sıkışır, gece tarafında uzun bir kuyruğa çekilir; kutuplardan sızan az sayıda parçacık kutup ışıklarını yakar.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Manyetik alan Güneş rüzgârını nasıl saptırır?</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
@@ -81,12 +90,25 @@ aliases:
 <text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Gökyüzünü de korunmuş bir tavan yaptık.” (Enbiyâ 32)</text>
 </g></g>
 </svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="How does the magnetic field deflect the solar wind? Animation: charged particles from the Sun slow down in front of Earth’s magnetic field and flow around its sides; the field is compressed on the day side and stretched into a long tail on the night side; the few particles that leak in near the poles light up the auroras.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">How does the field deflect the solar wind?</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Show or hide the verse">
+<rect x="629.0" y="28.0" width="303.0" height="42.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="44.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">“And We made the sky a protected ceiling.”</text>
+<text x="922.0" y="59.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">(Al-Anbiya 21:32, Sahih International)</text>
+</g></g>
+</svg>
 <canvas id="mana-wind" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
 </div>
 </div>
 <div class="mana-slide" id="h1" data-title="Protonları döndürür">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan protonları döndürür (presesyon). Hareketli görsel: denizdeki ve insan bedenindeki bütün protonlar Dünya&#x27;nın manyetik alanı etrafında aynı hızla yalpalar; yanda tek bir protonun yakın planı, ω = γB_Dünya denklemi ve saniyede yaklaşık 2100 tur. Denizde 1 milimetre küplük bir su küpü işaretli: içinde 6.7 × 10 üzeri 19 proton vardır. Âyet: Göklerdeki ve yerdeki her şey Allah&#x27;ı tespih eder (Saf 1).">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Manyetik alan protonları döndürür (presesyon). Hareketli görsel: denizdeki ve insan bedenindeki bütün protonlar Dünya&#x27;nın manyetik alanı etrafında aynı hızla yalpalar; yanda tek bir protonun yakın planı, ω = γB_Dünya denklemi ve saniyede yaklaşık 2100 tur. Denizde 1 milimetre küplük bir su küpü işaretli: içinde 6.7 × 10 üzeri 19 proton vardır. Âyet: Göklerdeki ve yerdeki her şey Allah&#x27;ı tespih eder (Saf 1).">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Manyetik alan protonları döndürür (presesyon)</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
@@ -98,14 +120,33 @@ aliases:
 <text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Göklerdeki ve yerdeki her şey Allah’ı tespih eder.” (Saf, 1)</text>
 </g></g>
 </svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="The magnetic field makes protons precess. Animation: all the protons in the sea and in the human body wobble at the same rate around Earth’s magnetic field; beside them, a close-up of a single proton, the equation ω = γB_Earth and about 2100 turns per second. A one-cubic-millimetre cube of seawater is marked: it holds 6.7 × 10 to the 19 protons. Verse: Whatever is in the heavens and whatever is on the earth exalts Allāh (As-Saff 61:1, Sahih International).">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">The magnetic field makes protons precess</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Show or hide the verse">
+<rect x="538.0" y="28.0" width="394.0" height="42.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="44.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">“Whatever is in the heavens and whatever is on the earth</text>
+<text x="922.0" y="59.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">exalts Allāh.” (As-Saff 61:1, Sahih International)</text>
+</g></g>
+</svg>
 <canvas id="mana-proton" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
 </div>
 </div>
 <div class="mana-slide" id="h2" data-title="MR daha hızlı döndürür">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Güçlü mıknatıs (MR) protonları daha hızlı döndürür. Hareketli görsel: MR mıknatısının tünelinde yatan hastanın bedenindeki protonlar 3 teslalık B₀ alanı etrafında çok hızlı döner; yanda ω₀ = γB₀ denklemi, Dünya&#x27;nın alanında saniyede yaklaşık 2100 tur, MR&#x27;da saniyede yaklaşık 128 milyon tur: 60 000 kat hızlı.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Güçlü mıknatıs (MR) protonları daha hızlı döndürür. Hareketli görsel: MR mıknatısının tünelinde yatan hastanın bedenindeki protonlar 3 teslalık B₀ alanı etrafında çok hızlı döner; yanda ω₀ = γB₀ denklemi, Dünya&#x27;nın alanında saniyede yaklaşık 2100 tur, MR&#x27;da saniyede yaklaşık 128 milyon tur: 60 000 kat hızlı.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Güçlü mıknatıs (MR) protonları daha hızlı döndürür</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="A strong magnet (MRI) spins protons faster. Animation: in the bore of the MRI magnet, the protons in the patient’s body spin very fast around the 3-tesla field B₀; beside it, the equation ω₀ = γB₀: about 2100 turns per second in Earth’s field, about 128 million turns per second in the MRI: 60 000 times faster.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">A strong magnet (MRI) spins protons faster</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -114,9 +155,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h3" data-title="Bobinde gerilim">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Dönen protonlar bobinde gerilim üretir (Faraday). Hareketli görsel: bedenin içinde protonların toplamı olan M oku döner; dışarıdaki bobin, M ona dönükken parlar; bobine bağlı ekranda dönüşle eş zamanlı bir sinüs gerilimi akar: içerideki dönüş dışarıda gerilim olarak okunur.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Dönen protonlar bobinde gerilim üretir (Faraday). Hareketli görsel: bedenin içinde protonların toplamı olan M oku döner; dışarıdaki bobin, M ona dönükken parlar; bobine bağlı ekranda dönüşle eş zamanlı bir sinüs gerilimi akar: içerideki dönüş dışarıda gerilim olarak okunur.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Dönen protonlar bobinde gerilim üretir (Faraday)</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="Spinning protons induce a voltage in a coil (Faraday). Animation: inside the body the arrow M, the sum of the protons, rotates; the coil outside glows whenever M points toward it; a screen connected to the coil shows a sine-wave voltage in step with the rotation: the rotation inside is read outside as a voltage.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Spinning protons induce a voltage in a coil (Faraday)</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -125,9 +172,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h4" data-title="Milyonda 10 fazlalık">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Milyonda 10 fazlalık ölçülebilir bir sinyal doğurur. Hareketli görsel: solda bir doku parçası, üstünde MR&#x27;ın alıcı bobini ve ona bağlı bir ölçü aleti. Sağda dokudaki küçük bir bölgenin büyütülmüş kesiti: ısı protonları yukarı ve aşağı çırpındırır, yukarı ve aşağı bakanlar çift çift birbirini götürür; bu sırada ölçü aletinin ibresi sıfırda kalır. Milyonda yalnız 10 fazla yukarı bakan kalır, bunlar toplanınca tek bir M0 oku olur; bobin parlar ve ibre kalkar.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Milyonda 10 fazlalık ölçülebilir bir sinyal doğurur. Hareketli görsel: solda bir doku parçası, üstünde MR&#x27;ın alıcı bobini ve ona bağlı bir ölçü aleti. Sağda dokudaki küçük bir bölgenin büyütülmüş kesiti: ısı protonları yukarı ve aşağı çırpındırır, yukarı ve aşağı bakanlar çift çift birbirini götürür; bu sırada ölçü aletinin ibresi sıfırda kalır. Milyonda yalnız 10 fazla yukarı bakan kalır, bunlar toplanınca tek bir M0 oku olur; bobin parlar ve ibre kalkar.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Milyonda 10 fazlalık ölçülebilir bir sinyal doğurur</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="An excess of 10 per million gives a measurable signal. Animation: on the left a piece of tissue, above it the MRI receive coil and a meter connected to it. On the right an enlarged section of a small region of the tissue: heat makes the protons flip up and down, and those pointing up and down cancel in pairs; meanwhile the meter’s needle stays at zero. Only 10 per million more point up; added together they form a single M0 arrow; the coil glows and the needle rises.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">An excess of 10 per million gives a measurable signal</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -136,9 +189,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h5" data-title="Rezonans">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="RF dalgası yalnız kendi frekansında protonları yatırır. Hareketli görsel: iki panelde aynı anda RF gönderilir; solda RF protonun frekansındadır ve M sarmal çizerek 90 derece yatırılır, sonra yatay düzlemde döner; sağda RF farklı frekanstadır ve M yalnız hafifçe titrer, yatmaz.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="RF dalgası yalnız kendi frekansında protonları yatırır. Hareketli görsel: iki panelde aynı anda RF gönderilir; solda RF protonun frekansındadır ve M sarmal çizerek 90 derece yatırılır, sonra yatay düzlemde döner; sağda RF farklı frekanstadır ve M yalnız hafifçe titrer, yatmaz.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">RF dalgası yalnız kendi frekansında protonları yatırır</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="An RF wave tips protons only at their own frequency. Animation: RF is sent in two panels at once; on the left the RF is at the protons’ frequency and M spirals down to 90 degrees, then turns in the horizontal plane; on the right the RF is at a different frequency and M only trembles slightly; it does not tip.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">An RF wave tips protons only at their own frequency</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -147,9 +206,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h6" data-title="Bloch denklemi">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Bloch denklemi M&#x27;nin her anını belirler. Hareketli görsel: üstte Bloch denklemi; birinci terim döndürür, ikinci terim M_xy&#x27;yi söndürür, üçüncü terim M_z&#x27;yi toparlar. Solda 90 derece darbeden sonra M dönerek sarmal çizer ve yukarı döner; yatay payı M_xy kısalır, dikey payı M_z uzar. Sağda M_xy&#x27;nin sönen salınımı ve M_z&#x27;nin toparlanma eğrisi aynı anda çizilir.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Bloch denklemi M&#x27;nin her anını belirler. Hareketli görsel: üstte Bloch denklemi; birinci terim döndürür, ikinci terim M_xy&#x27;yi söndürür, üçüncü terim M_z&#x27;yi toparlar. Solda 90 derece darbeden sonra M dönerek sarmal çizer ve yukarı döner; yatay payı M_xy kısalır, dikey payı M_z uzar. Sağda M_xy&#x27;nin sönen salınımı ve M_z&#x27;nin toparlanma eğrisi aynı anda çizilir.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Bloch denklemi M'nin her anını belirler</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="The Bloch equation determines M at every instant. Animation: the Bloch equation at the top; the first term rotates, the second makes M_xy decay, the third makes M_z recover. On the left, after a 90-degree pulse, M spirals as it turns and returns upward; its horizontal part M_xy shrinks and its vertical part M_z grows. On the right the decaying oscillation of M_xy and the recovery curve of M_z are drawn at the same time.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">The Bloch equation determines M at every instant</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -158,9 +223,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h7" data-title="Spin echo">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="180° darbe dağılan fazları yeniden toplar. Hareketli görsel: 90 derece darbeden sonra protonlar farklı hızlarda döndükleri için yatay düzlemde yelpaze gibi dağılır ve toplam sinyal (FID) söner; 180 derece darbe hepsini aynalar, hızlılar geride kalır ve TE anında hepsi yeniden aynı yöne gelir: echo. Sağda darbeler ve sinyal eş zamanlı çizilir.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="180° darbe dağılan fazları yeniden toplar. Hareketli görsel: 90 derece darbeden sonra protonlar farklı hızlarda döndükleri için yatay düzlemde yelpaze gibi dağılır ve toplam sinyal (FID) söner; 180 derece darbe hepsini aynalar, hızlılar geride kalır ve TE anında hepsi yeniden aynı yöne gelir: echo. Sağda darbeler ve sinyal eş zamanlı çizilir.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">180° darbe dağılan fazları yeniden toplar</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="A 180° pulse refocuses the scattered phases. Animation: after the 90-degree pulse the protons spin at slightly different rates, so they fan out in the horizontal plane and the total signal (FID) fades; the 180-degree pulse mirrors them all, the fast ones fall behind, and at time TE they all point the same way again: the echo. On the right the pulses and the signal are drawn in step.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">A 180° pulse refocuses the scattered phases</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -169,9 +240,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h8" data-title="Kısa TR, T₁ farkı">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Kısa TR, T₁ farkını parlaklık farkına çevirir. Hareketli görsel: RF&#x27;ten sonra yağ, beyaz cevher, gri cevher ve BOS&#x27;un boyuna mıknatıslanması farklı hızlarda toparlanır. Kısa TR&#x27;de (500 ms) okununca değerler çok farklıdır ve üstteki kesitte dokular belirgin ayrılır; uzun TR&#x27;de (2000 ms) hepsi büyük ölçüde toparlanmıştır, alttaki kesitte farklar azalır.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Kısa TR, T₁ farkını parlaklık farkına çevirir. Hareketli görsel: RF&#x27;ten sonra yağ, beyaz cevher, gri cevher ve BOS&#x27;un boyuna mıknatıslanması farklı hızlarda toparlanır. Kısa TR&#x27;de (500 ms) okununca değerler çok farklıdır ve üstteki kesitte dokular belirgin ayrılır; uzun TR&#x27;de (2000 ms) hepsi büyük ölçüde toparlanmıştır, alttaki kesitte farklar azalır.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Kısa TR, T₁ farkını parlaklık farkına çevirir</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="Short TR turns T₁ differences into brightness differences. Animation: after RF, the longitudinal magnetization of fat, white matter, gray matter and CSF recovers at different rates. Read at a short TR (500 ms) the values differ a lot and the tissues stand out clearly in the upper slice; at a long TR (2000 ms) all have largely recovered and the differences shrink in the lower slice.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Short TR turns T₁ differences into brightness differences</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -180,9 +257,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h9" data-title="Gradient kodlama">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Gradient her zerreye bir adres verir. Hareketli görsel: önce gradient kapalıdır; her yerde alan aynıdır, kesitteki protonlar aynı hızda döner, sinyalleri aynıdır ve frekans ekseninde hepsi tek noktada toplanır, yerleri ayırt edilemez. Sonra gradient açılır; alan soldan sağa artar, protonlar soldan sağa giderek hızlanır, sinyallerinin frekansı artar ve her biri frekans ekseninde kendi yerine yayılır: her konumun kendi frekansı var.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Gradient her zerreye bir adres verir. Hareketli görsel: önce gradient kapalıdır; her yerde alan aynıdır, kesitteki protonlar aynı hızda döner, sinyalleri aynıdır ve frekans ekseninde hepsi tek noktada toplanır, yerleri ayırt edilemez. Sonra gradient açılır; alan soldan sağa artar, protonlar soldan sağa giderek hızlanır, sinyallerinin frekansı artar ve her biri frekans ekseninde kendi yerine yayılır: her konumun kendi frekansı var.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Gradient her zerreye bir adres verir</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="The gradient gives every particle an address. Animation: at first the gradient is off; the field is the same everywhere, the protons in the slice spin at the same rate, their signals are identical and on the frequency axis they all fall on a single point, so their positions cannot be told apart. Then the gradient turns on; the field grows from left to right, the protons spin faster from left to right, their signal frequencies rise and each spreads to its own place on the frequency axis: every position has its own frequency.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">The gradient gives every particle an address</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -191,9 +274,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h10" data-title="k-uzayı">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Her TR&#x27;de bir satır: Gy seçer, Gx tarar, ADC yazar. Hareketli görsel: solda bir TR&#x27;nin zamanlaması, sağda k-uzayı. 1) RF protonları yatırır, k-uzayındaki nokta merkezdedir. 2) Gy bu TR&#x27;nin basamağıyla açılıp satırı seçer, aynı anda ters Gx noktayı satırın soluna götürür; ADC kapalıdır, hiçbir hücreye yazılmaz. 3) Okuma Gx&#x27;i açıkken nokta satır boyunca kayar; ADC her örnekte sinyali ölçer ve o anki hücreye yazar. 4) Gradientler kapanır; sonraki TR&#x27;de Gy bir basamak değişir ve bir üst satır yazılır. 9 TR sonunda k-uzayı dolar.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Her TR&#x27;de bir satır: Gy seçer, Gx tarar, ADC yazar. Hareketli görsel: solda bir TR&#x27;nin zamanlaması, sağda k-uzayı. 1) RF protonları yatırır, k-uzayındaki nokta merkezdedir. 2) Gy bu TR&#x27;nin basamağıyla açılıp satırı seçer, aynı anda ters Gx noktayı satırın soluna götürür; ADC kapalıdır, hiçbir hücreye yazılmaz. 3) Okuma Gx&#x27;i açıkken nokta satır boyunca kayar; ADC her örnekte sinyali ölçer ve o anki hücreye yazar. 4) Gradientler kapanır; sonraki TR&#x27;de Gy bir basamak değişir ve bir üst satır yazılır. 9 TR sonunda k-uzayı dolar.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Her TR'de bir satır: Gy seçer, Gx tarar, ADC yazar</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="One row per TR: Gy selects, Gx sweeps, ADC writes. Animation: on the left the timing of one TR, on the right k-space. 1) RF tips the protons; the point in k-space is at the center. 2) Gy switches on with this TR’s step and selects the row, while a reversed Gx moves the point to the left end of the row; the ADC is off and no cell is written. 3) While the readout Gx is on, the point slides along the row; at each sample the ADC measures the signal and writes it into the current cell. 4) The gradients switch off; in the next TR, Gy changes by one step and the row above is written. After 9 TRs k-space is full.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">One row per TR: Gy selects, Gx sweeps, ADC writes</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -202,9 +291,15 @@ aliases:
 </div>
 <div class="mana-slide" id="h11" data-title="Fourier">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Her k-hücresi bir desen; desenlerin toplamı görüntüdür. Hareketli görsel: solda k-uzayı; hücreler merkezden dışa doğru sırayla seçilir. Ortada seçilen hücrenin çizgi deseni; yönü ve sıklığı hücrenin yerinden gelir. Sağda o ana kadar eklenen desenlerin toplamı: önce bulanık bir leke, ince desenler eklendikçe keskin bir kesit görüntüsü belirir.">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Her k-hücresi bir desen; desenlerin toplamı görüntüdür. Hareketli görsel: solda k-uzayı; hücreler merkezden dışa doğru sırayla seçilir. Ortada seçilen hücrenin çizgi deseni; yönü ve sıklığı hücrenin yerinden gelir. Sağda o ana kadar eklenen desenlerin toplamı: önce bulanık bir leke, ince desenler eklendikçe keskin bir kesit görüntüsü belirir.">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Her k-hücresi bir desen; desenlerin toplamı görüntüdür</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="Each k-cell is a pattern; the sum of the patterns is the image. Animation: on the left k-space; cells are selected one by one from the center outward. In the middle the stripe pattern of the selected cell; its direction and spacing come from the cell’s position. On the right the sum of the patterns added so far: first a blurry blob, then, as finer patterns are added, a sharp cross-sectional image appears.">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Each k-cell is a pattern; together they make the image</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
 <rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
 </svg>
@@ -213,7 +308,7 @@ aliases:
 </div>
 <div class="mana-slide" id="h12" data-title="Beş ilim, tek görüntü">
 <div class="mana-anim">
-<svg viewBox="0 22 960 578" width="100%" role="img" aria-label="Beş ayrı ilim tek bir görüntüde buluşur. Hareketli görsel: zincirin altı aşaması soldan sağa dizilidir: proton döner (Kuantum), milyonda 10 fazlalık (Termodinamik), RF yatırır (Dinamik), bobinde sinyal ve gradient adresi (Elektromanyetizma), k-uzayı dolar (Sinyal işleme). Bütün aşamalar aynı anda çalışır; zincirin sonunda tek bir kesit görüntüsü durur. Âyet: Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz (Fussilet 53).">
+<svg class="mana-tr" lang="tr" viewBox="0 22 960 578" width="100%" role="img" aria-label="Beş ayrı ilim tek bir görüntüde buluşur. Hareketli görsel: zincirin altı aşaması soldan sağa dizilidir: proton döner (Kuantum), milyonda 10 fazlalık (Termodinamik), RF yatırır (Dinamik), bobinde sinyal ve gradient adresi (Elektromanyetizma), k-uzayı dolar (Sinyal işleme). Bütün aşamalar aynı anda çalışır; zincirin sonunda tek bir kesit görüntüsü durur. Âyet: Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz (Fussilet 53).">
 <rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Beş ayrı ilim tek bir görüntüde buluşur</text>
 <line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
@@ -223,6 +318,19 @@ aliases:
 <g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
 <g class="mana-reveal">
 <text x="922.0" y="54.0" font-size="14" fill="var(--ink)" text-anchor="end" font-style="italic">“Onlara ufuklarda ve kendi nefislerinde âyetlerimizi göstereceğiz.” (Fussilet, 53)</text>
+</g></g>
+</svg>
+<svg class="mana-en" lang="en" viewBox="0 22 960 578" width="100%" role="img" aria-label="Five separate sciences meet in a single image. Animation: the six stages of the chain are lined up from left to right: the proton spins (Quantum), the excess of 10 per million (Thermodynamics), RF tips (Dynamics), the signal in the coil and the gradient address (Electromagnetism), k-space fills (Signal processing). All stages run at once; at the end of the chain stands a single cross-sectional image. Verse: We will show them Our signs in the horizons and within themselves (Fussilat 41:53, Sahih International).">
+<rect x="1.0" y="23.0" width="958.0" height="576.0" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="28.0" y="59.0" font-size="23" fill="var(--ink)" font-weight="700">Five sciences meet in a single image</text>
+<line x1="28.0" y1="72.0" x2="932.0" y2="72.0" stroke="var(--line)" stroke-width="1" stroke-linecap="round"/>
+<rect x="28.0" y="84.0" width="904.0" height="496.0" rx="12" fill="#070d22" stroke="none" stroke-width="1.2"/>
+<g class="mana-band" role="button" tabindex="0" aria-expanded="false" aria-label="Show or hide the verse">
+<rect x="544.5" y="28.0" width="387.5" height="42.0" rx="8" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1.4" fill-opacity="0.09"/>
+<g class="mana-hint"><polygon points="914.0,39.5 916.5,45.5 923.0,46.1 918.1,50.3 919.6,56.7 914.0,53.3 908.4,56.7 909.9,50.3 905.0,46.1 911.5,45.5" fill="var(--l-mana)" stroke="var(--l-mana)" stroke-width="1"/></g>
+<g class="mana-reveal">
+<text x="922.0" y="44.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">“We will show them Our signs in the horizons and within</text>
+<text x="922.0" y="59.4" font-size="13" fill="var(--ink)" text-anchor="end" font-style="italic">themselves.” (Fussilat 41:53, Sahih International)</text>
 </g></g>
 </svg>
 <canvas id="mana-unity" aria-hidden="true" style="left:2.9167%;top:10.7266%;width:94.1667%;height:85.8131%"></canvas>
@@ -235,6 +343,13 @@ aliases:
 </div>
 </div>
 <script>
+// Dil: <html data-lang="en"> ise İngilizce, yoksa Türkçe (site geneli dil seçimi: site/assets/js/lang.js).
+// Görsel betikleri yazıları her karede manaL('Türkçe', 'English') ya da manaL([Türkçe, English]) ile seçer.
+window.manaLang = function () { return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'tr'; };
+window.manaL = function (tr, en) {
+  if (Array.isArray(tr)) { en = tr[1]; tr = tr[0]; }
+  return window.manaLang() === 'en' ? en : tr;
+};
 (function () {
   var deck = document.getElementById('mana-deck'); if (!deck) return;
   deck.classList.add('mana-js');
@@ -284,6 +399,15 @@ aliases:
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
+  // dil: düğme yazıları ve destenin lang özniteliği (çerçeveler .mana-tr / .mana-en ile CSS'te seçilir)
+  function lang() {
+    var en = window.manaLang() === 'en';
+    deck.setAttribute('lang', en ? 'en' : 'tr');
+    prev.textContent = en ? '← Previous' : '← Önceki'; prev.setAttribute('aria-label', en ? 'Previous page' : 'Önceki sayfa');
+    next.textContent = en ? 'Next →' : 'Sonraki →'; next.setAttribute('aria-label', en ? 'Next page' : 'Sonraki sayfa');
+  }
+  window.addEventListener('mr-lang', lang);
+  lang();
   var k0 = idx(location.hash); go(k0 < 0 ? 0 : k0, k0 < 0);
 })();
 </script>
@@ -808,7 +932,7 @@ aliases:
   }
   function eqText(cx, y) {
     ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic';
-    var s1 = 'ω = γB', s2 = 'Dünya';
+    var s1 = 'ω = γB', s2 = manaL('Dünya', 'Earth');
     ctx.font = 'italic 30px ' + EQF; var w1 = ctx.measureText(s1).width;
     ctx.font = 'italic 16px ' + EQF; var w2 = ctx.measureText(s2).width;
     var x0 = cx - (w1 + w2) / 2;
@@ -845,7 +969,7 @@ aliases:
       arrowHead(lx, 60, lx, 22, 8, 'rgba(125,200,255,0.55)');
     }
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 18px ' + EQF; ctx.textAlign = 'left';
-    ctx.fillText('B', 50, 40); ctx.font = 'italic 12px ' + EQF; ctx.fillText('Dünya', 62, 46);
+    ctx.fillText('B', 50, 40); ctx.font = 'italic 12px ' + EQF; ctx.fillText(manaL('Dünya', 'Earth'), 62, 46);
     // protonlar
     var ph = OM * t;
     for (var i = 0; i < PR.length; i++) proton(PR[i].x, PR[i].y, PR[i].p + ph, 13, 6.5, 2, false);
@@ -874,8 +998,8 @@ aliases:
     ctx.strokeStyle = 'rgba(255,211,138,0.45)'; ctx.lineWidth = 1.2; ctx.stroke(lb);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '600 17px system-ui, sans-serif';
-    ctx.fillText('1 mm³ suda', BXc, BY0 + 28);
-    var n1 = '6.7 × 10¹⁹', n2 = ' proton';
+    ctx.fillText(manaL('1 mm³ suda', 'in 1 mm³ of water'), BXc, BY0 + 28);
+    var n1 = '6.7 × 10¹⁹', n2 = manaL(' proton', ' protons');
     ctx.font = '800 28px system-ui, sans-serif'; var w1 = ctx.measureText(n1).width;
     ctx.font = '600 18px system-ui, sans-serif'; var w2 = ctx.measureText(n2).width;
     ctx.textAlign = 'left';
@@ -891,7 +1015,7 @@ aliases:
     ctx.beginPath(); ctx.moveTo(X, 392); ctx.lineTo(X, 122); ctx.stroke();
     arrowHead(X, 146, X, 116, 10, 'rgba(125,200,255,0.95)');
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 16px ' + EQF; ctx.fillText('B', X + 9, 128);
-    ctx.font = 'italic 11px ' + EQF; ctx.fillText('Dünya', X + 20, 133);
+    ctx.font = 'italic 11px ' + EQF; ctx.fillText(manaL('Dünya', 'Earth'), X + 20, 133);
     ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(X, EYc, RX, RY, 0, 0, TAU); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(X, PY); ctx.lineTo(X - RX, EYc); ctx.moveTo(X, PY); ctx.lineTo(X + RX, EYc); ctx.stroke();
@@ -906,7 +1030,7 @@ aliases:
     proton(X, PY, ph, PY - EYc, RX, RY, true);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('proton', X, 382);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', X, 446);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 2100 tur', '≈ 2100 turns/s'), X, 446);
     ctx.textAlign = 'left';
   }
 
@@ -1007,7 +1131,7 @@ aliases:
       ctx.beginPath(); ctx.moveTo(lx, 440); ctx.lineTo(lx, 30); ctx.stroke();
       arrowHead(lx, 60, lx, 26, 7, 'rgba(125,200,255,0.45)');
     });
-    sub('B', 'Dünya', 50, 44, 16, 11, 'rgba(160,215,255,0.9)');
+    sub('B', manaL('Dünya', 'Earth'), 50, 44, 16, 11, 'rgba(160,215,255,0.9)');
     // zemin
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(20, 432); ctx.lineTo(672, 432); ctx.stroke();
@@ -1026,7 +1150,7 @@ aliases:
     ctx.fillStyle = mg; ctx.fill(top); ctx.fill(bot);
     ctx.strokeStyle = 'rgba(160,200,240,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(top); ctx.stroke(bot);
     ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '700 15px system-ui, sans-serif';
-    ctx.fillText('MR mıknatısı', (BX0 + BX1) / 2, 104);
+    ctx.fillText(manaL('MR mıknatısı', 'MRI magnet'), (BX0 + BX1) / 2, 104);
     var bw = 0; ctx.font = 'italic 26px ' + EQF; bw = ctx.measureText('B').width;
     sub('B', '0', (BX0 + BX1) / 2 - 44, 142, 26, 15, 'rgba(160,215,255,0.95)');
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = '700 22px system-ui, sans-serif'; ctx.textAlign = 'left';
@@ -1054,14 +1178,14 @@ aliases:
     ctx.font = 'italic 16px ' + EQF; ctx.fillText('0', x0 + w1 + w0 + w2 + 2, 70);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText('Dünya · 50 µT', 794, 104);
+    ctx.fillText(manaL('Dünya · 50 µT', 'Earth · 50 µT'), 794, 104);
     cone(794, 212, 152, 28, 8, OM_E * t, false);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', 794, 246);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 2100 tur', '≈ 2100 turns/s'), 794, 246);
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(714, 266); ctx.lineTo(874, 266); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText('MR · 3 T', 794, 292);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText(manaL('MR · 3 T', 'MRI · 3 T'), 794, 292);
     cone(794, 400, 340, 28, 8, OM_M * t, true);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 128 milyon tur', 794, 434);
-    ctx.fillStyle = 'rgba(255,214,140,0.95)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText('60 000 kat hızlı', 794, 462);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 128 milyon tur', '≈ 128 million turns/s'), 794, 434);
+    ctx.fillStyle = 'rgba(255,214,140,0.95)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText(manaL('60 000 kat hızlı', '60 000 times faster'), 794, 462);
     ctx.textAlign = 'left';
   }
 
@@ -1141,7 +1265,7 @@ aliases:
       ctx.fillRect(px, py, 1.6, 1.6);
     }
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('doku', 120, 440);
+    ctx.fillText(manaL('doku', 'tissue'), 120, 440);
     // büyüteç: dokudaki küçük bir bölge sağdaki panelde büyütülmüş
     ctx.strokeStyle = 'rgba(170,215,255,0.85)'; ctx.lineWidth = 1.2; ctx.strokeRect(232, 380, 18, 18);
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1;
@@ -1155,7 +1279,7 @@ aliases:
     for (var q = 0; q < 3; q++) { ctx.beginPath(); ctx.ellipse(150, 314 + q * 8, 92, 18, 0, 0, TAU); ctx.stroke(); }
     ctx.restore();
     ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('alıcı bobin', 165, 280);
+    ctx.fillText(manaL('alıcı bobin', 'receive coil'), 165, 280);
     // kablo: bobinden ölçü aletine; sinyal varken üstünde akan ışık noktaları
     var C0 = [58, 322], C1 = [24, 280], C2 = [72, 232], C3 = [98, 200];
     function bez(s, i) { var r = 1 - s; return r * r * r * C0[i] + 3 * r * r * s * C1[i] + 3 * r * s * s * C2[i] + s * s * s * C3[i]; }
@@ -1186,12 +1310,12 @@ aliases:
     ctx.lineTo(DX + (RD - 10) * Math.cos(an), DY + (RD - 10) * Math.sin(an)); ctx.stroke();
     ctx.fillStyle = 'rgba(235,240,255,0.95)'; ctx.beginPath(); ctx.arc(DX, DY, 5, 0, TAU); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '600 16px system-ui, sans-serif';
-    ctx.fillText('sinyal', DX, DY + 26);
+    ctx.fillText(manaL('sinyal', 'signal'), DX, DY + 26);
     // büyütülmüş kesit paneli
     var pp = new Path2D(); rr(pp, 312, 22, 580, 452, 14);
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = 'rgba(170,215,255,0.35)'; ctx.lineWidth = 1; ctx.fill(pp); ctx.stroke(pp);
     ctx.fillStyle = '#ffd38a'; ctx.font = '800 26px system-ui, sans-serif';
-    ctx.fillText('milyonda yalnız 10 fazla', 602, 72);
+    ctx.fillText(manaL('milyonda yalnız 10 fazla', 'only 10 extra per million'), 602, 72);
     // protonlar
     for (var n = 0; n < A.length; n++) {
       var a = A[n];
@@ -1349,8 +1473,8 @@ aliases:
     ctx.fillStyle = '#d8ffe8'; ctx.beginPath(); ctx.arc(SX0 + SW - 12, mid - A * s, 4.5, 0, TAU); ctx.fill();
     // etiketler
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '600 14px system-ui, sans-serif';
-    ctx.fillText('bobin', CX + 14, CY + CRY + 28);
-    ctx.fillText('gerilim', SX0 + SW / 2, SY0 - 14);
+    ctx.fillText(manaL('bobin', 'coil'), CX + 14, CY + CRY + 28);
+    ctx.fillText(manaL('gerilim', 'voltage'), SX0 + SW / 2, SY0 - 14);
     ctx.textAlign = 'left';
   }
 
@@ -1410,7 +1534,7 @@ aliases:
     var pp = new Path2D(); rr(pp, x0, 14, w, 468, 14);
     ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.strokeStyle = col + '0.45)'; ctx.lineWidth = 1.4; ctx.fill(pp); ctx.stroke(pp);
     ctx.textAlign = 'center'; ctx.fillStyle = col + '1)'; ctx.font = '800 20px system-ui, sans-serif';
-    ctx.fillText(match ? 'RF = protonun frekansı' : 'RF ≠ protonun frekansı', x0 + w / 2, 50);
+    ctx.fillText(match ? manaL('RF = protonun frekansı', 'RF = proton frequency') : manaL('RF ≠ protonun frekansı', 'RF ≠ proton frequency'), x0 + w / 2, 50);
     // B₀ ekseni
     ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(125,200,255,0.5)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(cx, cy + 60); ctx.lineTo(cx, cy - L - 40); ctx.stroke(); ctx.setLineDash([]);
@@ -1462,7 +1586,7 @@ aliases:
     var res = match ? smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t)) : smooth(RF1 - 0.4, RF1 + 0.4, t) * (1 - smooth(7.6, 8.2, t));
     if (res > 0) {
       ctx.textAlign = 'center'; ctx.fillStyle = col + res.toFixed(3) + ')'; ctx.font = '700 18px system-ui, sans-serif';
-      ctx.fillText(match ? 'yatırıldı: 90°' : 'yatmadı', cx - 20, 452);
+      ctx.fillText(match ? manaL('yatırıldı: 90°', 'tipped: 90°') : manaL('yatmadı', 'not tipped'), cx - 20, 452);
     }
   }
 
@@ -1532,7 +1656,7 @@ aliases:
       x += ws[i];
     });
     ctx.textAlign = 'center'; ctx.font = '700 13px system-ui, sans-serif';
-    [[1, 'döndürür', CW], [2, 'söndürür', CG], [3, 'toparlar', CO]].forEach(function (q) {
+    [[1, manaL('döndürür', 'rotates'), CW], [2, manaL('söndürür', 'decays'), CG], [3, manaL('toparlar', 'recovers'), CO]].forEach(function (q) {
       var s = span[q[0]], mx = (s[0] + s[1]) / 2;
       ctx.strokeStyle = q[2]; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(s[0], y + 14); ctx.lineTo(s[1], y + 14); ctx.stroke(); ctx.globalAlpha = 1;
@@ -1724,7 +1848,7 @@ aliases:
     ctx.fillText('90°', tx(0) + 10, RFY + 26); ctx.fillText('180°', tx(h + FLIP / 2), RFY + 26);
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('RF', TX0 - 6, RFY - 74);
-    ctx.fillText('sinyal', TX0 - 6, SY - SA - 22);
+    ctx.fillText(manaL('sinyal', 'signal'), TX0 - 6, SY - SA - 22);
     // sinyal: FID söner, TE'de echo
     ctx.fillStyle = 'rgba(120,235,160,0.16)'; ctx.strokeStyle = 'rgba(120,235,160,0.95)'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(tx(0), SY);
@@ -1814,8 +1938,8 @@ aliases:
 
     // satır adları
     var dim = 'rgba(255,255,255,0.45)';
-    txt('alan', 18, 118, 1, F13, dim, 'left'); txt('protonlar', 18, 252, 1, F13, dim, 'left');
-    txt('sinyal', 18, 380, 1, F13, dim, 'left'); txt('frekans', 18, 453, 1, F13, dim, 'left');
+    txt(manaL('alan', 'field'), 18, 118, 1, F13, dim, 'left'); txt(manaL('protonlar', 'protons'), 18, 252, 1, F13, dim, 'left');
+    txt(manaL('sinyal', 'signal'), 18, 380, 1, F13, dim, 'left'); txt(manaL('frekans', 'frequency'), 18, 453, 1, F13, dim, 'left');
 
     // anahtar: gradient kapalı / açık
     var PX = XC - 100, PY = 12;
@@ -1825,8 +1949,8 @@ aliases:
     rr(PX + 14, PY + 9, 34, 16, 8); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
     ctx.globalAlpha = g; ctx.fillStyle = 'rgba(255,211,138,0.9)'; ctx.fill(); ctx.globalAlpha = 1;
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(PX + 22 + 18 * g, PY + 17, 6, 0, TAU); ctx.fill();
-    txt('gradient kapalı', PX + 60, PY + 22, 1 - g, '700 15px system-ui, sans-serif', 'rgba(255,255,255,0.85)', 'left');
-    txt('gradient açık', PX + 60, PY + 22, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)', 'left');
+    txt(manaL('gradient kapalı', 'gradient off'), PX + 60, PY + 22, 1 - g, '700 15px system-ui, sans-serif', 'rgba(255,255,255,0.85)', 'left');
+    txt(manaL('gradient açık', 'gradient on'), PX + 60, PY + 22, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)', 'left');
 
     // sütun kılavuzları: açıkken her proton, sinyali ve frekansı aynı dikeyde
     ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
@@ -1848,9 +1972,9 @@ aliases:
       ctx.beginPath(); ctx.moveTo(X[a1], BY); ctx.lineTo(X[a1], BY - L + 9); ctx.stroke();
       arrowHead(X[a1], BY, X[a1], BY - L, 12, fc);
     }
-    txt('her yerde aynı alan', XC, 86, 1 - g, F14, 'rgba(170,205,255,0.9)');
-    txt('zayıf alan', X[0], BY - Lx(X[0]) - 12, g, F14, 'rgba(170,205,255,0.9)');
-    txt('güçlü alan', X[N - 1], BY - Lx(X[N - 1]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('her yerde aynı alan', 'same field everywhere'), XC, 86, 1 - g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('zayıf alan', 'weak field'), X[0], BY - Lx(X[0]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('güçlü alan', 'strong field'), X[N - 1], BY - Lx(X[N - 1]) - 12, g, F14, 'rgba(170,205,255,0.9)');
 
     // kesit ve protonlar
     rr(100, 172, 740, 140, 18); ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
@@ -1872,9 +1996,9 @@ aliases:
       ctx.save(); ctx.shadowColor = cc; ctx.shadowBlur = 10;
       ctx.fillStyle = cc; ctx.beginPath(); ctx.arc(cx, PY0, 5.5, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt('hepsi aynı hızda döner', XC, 334, 1 - g, F13, 'rgba(255,255,255,0.7)');
-    txt('yavaş', X[0], 334, g, F13, 'rgba(255,255,255,0.7)');
-    txt('hızlı', X[N - 1], 334, g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('hepsi aynı hızda döner', 'all spin at the same rate'), XC, 334, 1 - g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('yavaş', 'slow'), X[0], 334, g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('hızlı', 'fast'), X[N - 1], 334, g, F13, 'rgba(255,255,255,0.7)');
 
     // sinyal: her proton kendi hızında salınır
     var WY = 376, WW = 64;
@@ -1898,10 +2022,10 @@ aliases:
       ctx.save(); ctx.shadowColor = dc; ctx.shadowBlur = 12;
       ctx.fillStyle = dc; ctx.beginPath(); ctx.arc(px, AY, 7, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt('tek frekans: yerler ayırt edilemez', XC, 428, 1 - g, F14, 'rgba(255,211,138,0.95)');
-    txt('düşük', X[0], 476, 1, F13, 'rgba(255,255,255,0.55)');
-    txt('yüksek', X[N - 1], 476, 1, F13, 'rgba(255,255,255,0.55)');
-    txt('her konumun kendi frekansı var', XC, 476, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+    txt(manaL('tek frekans: yerler ayırt edilemez', 'one frequency: positions cannot be told apart'), XC, 428, 1 - g, F14, 'rgba(255,211,138,0.95)');
+    txt(manaL('düşük', 'low'), X[0], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt(manaL('yüksek', 'high'), X[N - 1], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt(manaL('her konumun kendi frekansı var', 'each position has its own frequency'), XC, 476, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
 
     // döngü başı ve sonu yumuşak geçiş
     var fa = t < FADE ? 1 - t / FADE : (t > PER - FADE ? (t - PER + FADE) / FADE : 0);
@@ -1938,7 +2062,8 @@ aliases:
   var TK = [];
   for (var k0 = 0; k0 < NC; k0++) TK.push(A0 + (k0 + 0.5) / NC * (A1 - A0));   // örnek anları = hücre merkezleri
   var STEP = [[0, 0.12], [0.12, 0.32], [0.32, 0.88], [0.88, 1]];
-  var PILL = ['RF: protonları yatır', 'Gy + Gx(−): satıra git', 'Gx(+) + ADC: hücreye yaz', 'bekle, sonraki TR'];
+  var PILL = [['RF: protonları yatır', 'RF: tip the protons'], ['Gy + Gx(−): satıra git', 'Gy + Gx(−): go to the row'],   // [Türkçe, English]
+              ['Gx(+) + ADC: hücreye yaz', 'Gx(+) + ADC: write the cells'], ['bekle, sonraki TR', 'wait, next TR']];
 
   function trapV(u, t0, t1) {                              // birim genlikli yamuk gradient
     if (u <= t0 || u >= t1) return 0;
@@ -1997,9 +2122,9 @@ aliases:
     // satır adları ve taban çizgileri
     var lab = 'rgba(255,255,255,0.8)', dim = 'rgba(255,255,255,0.45)';
     txt('RF', 20, RFY + 5, F15, lab);
-    txt('Gy', 20, GYY - 2, F15, lab); txt('faz · y', 20, GYY + 16, F12, dim);
-    txt('Gx', 20, GXY - 2, F15, lab); txt('frekans · x', 20, GXY + 16, F12, dim);
-    txt('sinyal', 20, SY - 14, F15, lab); txt('ADC', 20, ADY + 11, F15, lab);
+    txt('Gy', 20, GYY - 2, F15, lab); txt(manaL('faz · y', 'phase · y'), 20, GYY + 16, F12, dim);
+    txt('Gx', 20, GXY - 2, F15, lab); txt(manaL('frekans · x', 'frequency · x'), 20, GXY + 16, F12, dim);
+    txt(manaL('sinyal', 'signal'), 20, SY - 14, F15, lab); txt('ADC', 20, ADY + 11, F15, lab);
     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.beginPath();
     [RFY, GYY, GXY, SY].forEach(function (y) { ctx.moveTo(TX0, y); ctx.lineTo(TX1, y); });
     ctx.stroke();
@@ -2068,7 +2193,7 @@ aliases:
     }
 
     // k-uzayı
-    txt('k-uzayı', GX0 + NC * CS / 2, 80, F15, lab, 'center');
+    txt(manaL('k-uzayı', 'k-space'), GX0 + NC * CS / 2, 80, F15, lab, 'center');
     txt('ky ↑', GX0, 92, F12, dim); txt('kx →', GX0 + NC * CS, GY0 + NR * CS + 18, F12, dim, 'right');
     for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
       var x = GX0 + c * CS, y = GY0 + (NR - 1 - r) * CS;
@@ -2103,7 +2228,8 @@ aliases:
       ctx.save(); ctx.shadowColor = 'rgba(255,210,120,0.95)'; ctx.shadowBlur = 12;
       ctx.fillStyle = 'rgba(255,211,138,1)'; ctx.beginPath(); ctx.arc(dx, dy, 6, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt(hold ? 'k-uzayı doldu: 9 / 9 satır' : 'TR ' + (n + 1) + ' / 9 · satır ' + (n + 1) + ' yazılıyor',
+    txt(hold ? manaL('k-uzayı doldu: 9 / 9 satır', 'k-space full: 9 / 9 rows')
+             : 'TR ' + (n + 1) + ' / 9 · ' + manaL('satır ' + (n + 1) + ' yazılıyor', 'writing row ' + (n + 1)),
         GX0 + NC * CS / 2, GY0 + NR * CS + 44, F13, hold ? 'rgba(255,211,138,1)' : lab, 'center');
 
     // adımlar (alttaki değişen açıklama satırı kullanıcı isteğiyle kaldırıldı)
@@ -2113,7 +2239,7 @@ aliases:
       rr(px0, 424, PW, 28, 14);
       ctx.fillStyle = pon ? 'rgba(255,211,138,0.16)' : 'rgba(255,255,255,0.04)'; ctx.fill();
       ctx.strokeStyle = pon ? 'rgba(255,211,138,0.9)' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1.2; ctx.stroke();
-      txt((p + 1) + '  ' + PILL[p], px0 + 14, 443, F13, pon ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.6)');
+      txt((p + 1) + '  ' + manaL(PILL[p]), px0 + 14, 443, F13, pon ? 'rgba(255,211,138,1)' : 'rgba(255,255,255,0.6)');
     }
 
     // döngü başı ve sonu yumuşak geçiş
@@ -2241,8 +2367,9 @@ aliases:
   }
   function txt(s, x, y, font, col) { ctx.fillStyle = col; ctx.font = font; ctx.textAlign = 'center'; ctx.fillText(s, x, y); }
   var PS = 270, PX = [20, 317, 614], PY = 108, lastM = -1, lastPat = -1, patT = -1e9;
-  var TIT = ['k-uzayı', 'bu hücrenin deseni', 'desenlerin toplamı'];
-  var CAP = ['merkez kaba, kenar ince desen', 'yönü ve sıklığı hücrenin yerinden', 'eklendikçe görüntü keskinleşir'];
+  var TIT = [['k-uzayı', 'k-space'], ['bu hücrenin deseni', 'this cell’s pattern'], ['desenlerin toplamı', 'sum of the patterns']];   // [Türkçe, English]
+  var CAP = [['merkez kaba, kenar ince desen', 'center: coarse, edges: fine patterns'], ['yönü ve sıklığı hücrenin yerinden', 'direction and spacing from its position'],
+             ['eklendikçe görüntü keskinleşir', 'the image sharpens as they add up']];
   var GOLD = 'rgba(255,211,138,1)';
 
   function draw(tt) {
@@ -2264,8 +2391,8 @@ aliases:
       ctx.drawImage(SRC[p], PX[p], PY, PS, PS);
       ctx.restore(); ctx.globalAlpha = 1;
       rr(PX[p], PY, PS, PS, 10); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2; ctx.stroke();
-      txt(TIT[p], PX[p] + PS / 2, PY - 14, '700 16px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
-      txt(CAP[p], PX[p] + PS / 2, PY + PS + 28, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.55)');
+      txt(manaL(TIT[p]), PX[p] + PS / 2, PY - 14, '700 16px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+      txt(manaL(CAP[p]), PX[p] + PS / 2, PY + PS + 28, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.55)');
     }
     if (!hold) {                                             // k-uzayında seçilen hücre(ler)
       var G = GRP[ps];
@@ -2302,7 +2429,8 @@ aliases:
   var ctx = cv.getContext('2d');
   var W0 = 904, H0 = 496, TAU = 2 * Math.PI;
   // dokular: ad, T₁ (ms, 3 T), renk
-  var TIS = [['yağ', 380, '#FFC46B'], ['beyaz cevher', 830, '#8EC5FF'], ['gri cevher', 1330, '#C9A7FF'], ['BOS', 4000, '#5FD4B8']];
+  var TIS = [[['yağ', 'fat'], 380, '#FFC46B'], [['beyaz cevher', 'white matter'], 830, '#8EC5FF'],   // ad: [Türkçe, English]
+             [['gri cevher', 'gray matter'], 1330, '#C9A7FF'], [['BOS', 'CSF'], 4000, '#5FD4B8']];
   var X0 = 70, X1 = 520, YT = 92, YB = 380, TMAX = 2000, MARK = [500, 2000];
   var LEAD = 0.6, RUN = 6, FADE = 0.4;                      // bir kez: 0.6 s bekle, 6 s çiz, uzun TR kesiti 0.5 s belirsin, dur
   function X(ms) { return X0 + (X1 - X0) * ms / TMAX; }
@@ -2352,7 +2480,7 @@ aliases:
     ctx.beginPath(); ctx.moveTo(X0, YT); ctx.lineTo(X1, YT); ctx.stroke(); ctx.setLineDash([]);
     txt('Mz', X0 - 10, YT + 5, F13, DIM, 'right'); txt('0', X0 - 10, YB + 4, F12, DIM, 'right');
     for (var k = 0; k <= TMAX; k += 500) txt(String(k), X(k), YB + 20, F12, DIM, 'center');
-    txt('RF\'ten sonra geçen süre (ms)', (X0 + X1) / 2, YB + 40, F12, DIM, 'center');
+    txt(manaL('RF\'ten sonra geçen süre (ms)', 'time after RF (ms)'), (X0 + X1) / 2, YB + 40, F12, DIM, 'center');
 
     // RF (t = 0): hepsi sıfırdan başlar
     var rf = t < LEAD ? Math.sin(Math.PI * t / LEAD) : 0;
@@ -2360,13 +2488,13 @@ aliases:
     ctx.beginPath(); ctx.moveTo(X0, YT - 8); ctx.lineTo(X0, YB); ctx.stroke();
     txt('RF', X0, YT - 16, F15, GOLD, 'center');
     // okuma anları: kısa TR ve uzun TR
-    var LAB = ['kısa TR', 'uzun TR'];
+    var LAB = [['kısa TR', 'short TR'], ['uzun TR', 'long TR']];
     for (var q = 0; q < 2; q++) {
       var tc = LEAD + RUN * MARK[q] / TMAX, age = t - tc, glow = age >= 0 && age < 0.6 ? 1 - age / 0.6 : 0;
       ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(255,211,138,' + (0.45 + 0.5 * glow).toFixed(3) + ')';
       ctx.lineWidth = 1.4 + 2.5 * glow;
       ctx.beginPath(); ctx.moveTo(X(MARK[q]), YT - 8); ctx.lineTo(X(MARK[q]), YB); ctx.stroke(); ctx.setLineDash([]);
-      txt(LAB[q], X(MARK[q]), YT - 16, F15, GOLD, 'center');
+      txt(manaL(LAB[q]), X(MARK[q]), YT - 16, F15, GOLD, 'center');
     }
     // toparlanma eğrileri: gelecek kısmı soluk, geçilen kısmı parlak
     for (var d = 0; d < TIS.length; d++) {
@@ -2395,23 +2523,23 @@ aliases:
     txt('T₁:', lx, 470, F13, DIM); lx += 30;
     for (var d2 = 0; d2 < TIS.length; d2++) {
       ctx.strokeStyle = TIS[d2][2]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx, 465); ctx.lineTo(lx + 16, 465); ctx.stroke();
-      var lab = TIS[d2][0] + ' ' + TIS[d2][1] + ' ms';
+      var lab = manaL(TIS[d2][0]) + ' ' + TIS[d2][1] + ' ms';
       txt(lab, lx + 22, 470, F13, 'rgba(255,255,255,0.8)'); ctx.font = F13; lx += 22 + ctx.measureText(lab).width + 20;
     }
 
     // görüntüler: kısa TR'de okununca biri, uzun TR'de okununca öbürü belirir
-    var CX = 690, CY = [165, 365], TIT = ['kısa TR · 500 ms', 'uzun TR · 2000 ms'];
+    var CX = 690, CY = [165, 365], TIT = [['kısa TR · 500 ms', 'short TR · 500 ms'], ['uzun TR · 2000 ms', 'long TR · 2000 ms']];
     for (var g = 0; g < 2; g++) {
       var a = clamp((t - (LEAD + RUN * MARK[g] / TMAX)) / 0.5);
       head(CX, CY[g], VAL[g], a);
-      txt(TIT[g], CX, CY[g] - 90, F15, 'rgba(255,255,255,0.88)', 'center');
+      txt(manaL(TIT[g]), CX, CY[g] - 90, F15, 'rgba(255,255,255,0.88)', 'center');
     }
     // üst görüntüde doku adları
-    var LB = [['yağ', 104, 733, 107], ['gri cevher', 132, 735, 140], ['beyaz cevher', 168, 718, 172], ['BOS', 200, 701, 175]];
+    var LB = [[TIS[0][0], 104, 733, 107], [TIS[2][0], 132, 735, 140], [TIS[1][0], 168, 718, 172], [TIS[3][0], 200, 701, 175]];
     for (var l = 0; l < LB.length; l++) {
       ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 0.8;
       ctx.beginPath(); ctx.moveTo(772, LB[l][1] - 4); ctx.lineTo(LB[l][2], LB[l][3]); ctx.stroke();
-      txt(LB[l][0], 776, LB[l][1], F12, TIS[[0, 2, 1, 3][l]][2]);
+      txt(manaL(LB[l][0]), 776, LB[l][1], F12, TIS[[0, 2, 1, 3][l]][2]);
     }
 
     var fa = t < FADE ? 1 - t / FADE : 0;                    // bir kez çalışır, sonda durur (döngü yok)
@@ -2440,10 +2568,12 @@ aliases:
   var BW = 88, BH = 110, GAP = 22, BX0 = 24, CY = 218, IX = 700, IS = 180;
   // bütün aşamalar hep birlikte etkin; kutudan kutuya ilerleyen nabız ve döngü yok (kullanıcı isteği)
   // ilimler: ad, renk, kapsadığı kutular (son grup görüntüyü de kapsar)
-  var ILM = [['Kuantum', '#C9A7FF', 0, 0], ['Termodinamik', '#FF9E7A', 1, 1], ['Dinamik', '#FFC46B', 2, 2],
-             ['Elektromanyetizma', '#8EC5FF', 3, 4], ['Sinyal işleme', '#5FD4B8', 5, 6]];
+  var ILM = [[['Kuantum', 'Quantum'], '#C9A7FF', 0, 0], [['Termodinamik', 'Thermodynamics'], '#FF9E7A', 1, 1],   // ad: [Türkçe, English]
+             [['Dinamik', 'Dynamics'], '#FFC46B', 2, 2], [['Elektromanyetizma', 'Electromagnetism'], '#8EC5FF', 3, 4],
+             [['Sinyal işleme', 'Signal processing'], '#5FD4B8', 5, 6]];
   var COL = ['#C9A7FF', '#FF9E7A', '#FFC46B', '#8EC5FF', '#8EC5FF', '#5FD4B8'];
-  var LAB = ['proton döner', 'milyonda 10 fazla', 'RF yatırır', 'bobinde sinyal', 'gradient adres', 'k-uzayı dolar'];
+  var LAB = [['proton döner', 'proton spins'], ['milyonda 10 fazla', '+10 per million'], ['RF yatırır', 'RF tips'],
+             ['bobinde sinyal', 'signal in coil'], ['gradient adres', 'gradient address'], ['k-uzayı dolar', 'k-space fills']];
   function bx(i) { return BX0 + i * (BW + GAP); }
   function cxOf(i) { return bx(i) + BW / 2; }
   function clamp(u) { return Math.max(0, Math.min(1, u)); }
@@ -2565,20 +2695,20 @@ aliases:
       ctx.strokeStyle = COL[i]; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.6;
       rr(x, CY - BH / 2, BW, BH, 10); ctx.stroke(); ctx.globalAlpha = 1;
       ctx.save(); rr(x, CY - BH / 2, BW, BH, 10); ctx.clip(); G[i](cx, CY, tt); ctx.restore();
-      txt(LAB[i], cx, CY + BH / 2 + 24, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+      txt(manaL(LAB[i]), cx, CY + BH / 2 + 24, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
     }
     // tek görüntü
     rr(IX, CY - IS / 2, IS, IS, 12); ctx.fillStyle = '#05070d'; ctx.fill();
     ctx.save(); rr(IX, CY - IS / 2, IS, IS, 12); ctx.clip(); head(IX + IS / 2, CY, 1); ctx.restore();
     ctx.strokeStyle = 'rgba(255,211,138,0.9)'; ctx.lineWidth = 1.6;
     rr(IX, CY - IS / 2, IS, IS, 12); ctx.stroke();
-    txt('tek görüntü', IX + IS / 2, CY + IS / 2 + 24, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+    txt(manaL('tek görüntü', 'single image'), IX + IS / 2, CY + IS / 2 + 24, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
     // ilimler
     for (var k = 0; k < ILM.length; k++) {
       var I = ILM[k], xa = bx(I[2]), xb = I[3] === 6 ? IX + IS : bx(I[3]) + BW, y = CY + IS / 2 + 44;
       ctx.strokeStyle = I[1]; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(xa + 2, y - 7); ctx.lineTo(xa + 2, y); ctx.lineTo(xb - 2, y); ctx.lineTo(xb - 2, y - 7); ctx.stroke();
-      txt(I[0], (xa + xb) / 2, y + 24, '700 14px system-ui, sans-serif', I[1]);
+      txt(manaL(I[0]), (xa + xb) / 2, y + 24, '700 14px system-ui, sans-serif', I[1]);
     }
     ctx.textAlign = 'left';
   }

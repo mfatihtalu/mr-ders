@@ -4,6 +4,9 @@
 :root { --l-mana:#a8740a; }
 .quarto-dark { --l-mana:#e9c46a; }
 .mana-deck { margin: .2rem 0 1.5rem; }
+/* dil: her sayfada iki çerçeve (svg.mana-tr, svg.mana-en); <html data-lang="en"> ise İngilizcesi görünür
+   (site/assets/js/lang.js). Canvas yazılarını betikler seçer (manaL). */
+html:not([data-lang="en"]) .mana-deck .mana-en, html[data-lang="en"] .mana-deck .mana-tr { display: none !important; }
 .mana-slide svg { display: block; width: 100%; height: auto; max-width: 1000px; margin: 0 auto; }
 .mana-anim { position: relative; max-width: 1000px; margin: 0 auto; }   /* giriş sayfası: SVG çerçeve + üstünde canvas */
 .mana-anim > canvas { position: absolute; display: block; border-radius: 1.33% / 2.42%; }

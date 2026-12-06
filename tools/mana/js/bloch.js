@@ -40,7 +40,7 @@
       x += ws[i];
     });
     ctx.textAlign = 'center'; ctx.font = '700 13px system-ui, sans-serif';
-    [[1, 'döndürür', CW], [2, 'söndürür', CG], [3, 'toparlar', CO]].forEach(function (q) {
+    [[1, manaL('döndürür', 'rotates'), CW], [2, manaL('söndürür', 'decays'), CG], [3, manaL('toparlar', 'recovers'), CO]].forEach(function (q) {
       var s = span[q[0]], mx = (s[0] + s[1]) / 2;
       ctx.strokeStyle = q[2]; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(s[0], y + 14); ctx.lineTo(s[1], y + 14); ctx.stroke(); ctx.globalAlpha = 1;

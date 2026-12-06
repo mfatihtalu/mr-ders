@@ -86,7 +86,7 @@
     ctx.fillText('90°', tx(0) + 10, RFY + 26); ctx.fillText('180°', tx(h + FLIP / 2), RFY + 26);
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('RF', TX0 - 6, RFY - 74);
-    ctx.fillText('sinyal', TX0 - 6, SY - SA - 22);
+    ctx.fillText(manaL('sinyal', 'signal'), TX0 - 6, SY - SA - 22);
     // sinyal: FID söner, TE'de echo
     ctx.fillStyle = 'rgba(120,235,160,0.16)'; ctx.strokeStyle = 'rgba(120,235,160,0.95)'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(tx(0), SY);

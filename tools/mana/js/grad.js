@@ -52,8 +52,8 @@
 
     // satır adları
     var dim = 'rgba(255,255,255,0.45)';
-    txt('alan', 18, 118, 1, F13, dim, 'left'); txt('protonlar', 18, 252, 1, F13, dim, 'left');
-    txt('sinyal', 18, 380, 1, F13, dim, 'left'); txt('frekans', 18, 453, 1, F13, dim, 'left');
+    txt(manaL('alan', 'field'), 18, 118, 1, F13, dim, 'left'); txt(manaL('protonlar', 'protons'), 18, 252, 1, F13, dim, 'left');
+    txt(manaL('sinyal', 'signal'), 18, 380, 1, F13, dim, 'left'); txt(manaL('frekans', 'frequency'), 18, 453, 1, F13, dim, 'left');
 
     // anahtar: gradient kapalı / açık
     var PX = XC - 100, PY = 12;
@@ -63,8 +63,8 @@
     rr(PX + 14, PY + 9, 34, 16, 8); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
     ctx.globalAlpha = g; ctx.fillStyle = 'rgba(255,211,138,0.9)'; ctx.fill(); ctx.globalAlpha = 1;
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(PX + 22 + 18 * g, PY + 17, 6, 0, TAU); ctx.fill();
-    txt('gradient kapalı', PX + 60, PY + 22, 1 - g, '700 15px system-ui, sans-serif', 'rgba(255,255,255,0.85)', 'left');
-    txt('gradient açık', PX + 60, PY + 22, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)', 'left');
+    txt(manaL('gradient kapalı', 'gradient off'), PX + 60, PY + 22, 1 - g, '700 15px system-ui, sans-serif', 'rgba(255,255,255,0.85)', 'left');
+    txt(manaL('gradient açık', 'gradient on'), PX + 60, PY + 22, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)', 'left');
 
     // sütun kılavuzları: açıkken her proton, sinyali ve frekansı aynı dikeyde
     ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
@@ -86,9 +86,9 @@
       ctx.beginPath(); ctx.moveTo(X[a1], BY); ctx.lineTo(X[a1], BY - L + 9); ctx.stroke();
       arrowHead(X[a1], BY, X[a1], BY - L, 12, fc);
     }
-    txt('her yerde aynı alan', XC, 86, 1 - g, F14, 'rgba(170,205,255,0.9)');
-    txt('zayıf alan', X[0], BY - Lx(X[0]) - 12, g, F14, 'rgba(170,205,255,0.9)');
-    txt('güçlü alan', X[N - 1], BY - Lx(X[N - 1]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('her yerde aynı alan', 'same field everywhere'), XC, 86, 1 - g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('zayıf alan', 'weak field'), X[0], BY - Lx(X[0]) - 12, g, F14, 'rgba(170,205,255,0.9)');
+    txt(manaL('güçlü alan', 'strong field'), X[N - 1], BY - Lx(X[N - 1]) - 12, g, F14, 'rgba(170,205,255,0.9)');
 
     // kesit ve protonlar
     rr(100, 172, 740, 140, 18); ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
@@ -110,9 +110,9 @@
       ctx.save(); ctx.shadowColor = cc; ctx.shadowBlur = 10;
       ctx.fillStyle = cc; ctx.beginPath(); ctx.arc(cx, PY0, 5.5, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt('hepsi aynı hızda döner', XC, 334, 1 - g, F13, 'rgba(255,255,255,0.7)');
-    txt('yavaş', X[0], 334, g, F13, 'rgba(255,255,255,0.7)');
-    txt('hızlı', X[N - 1], 334, g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('hepsi aynı hızda döner', 'all spin at the same rate'), XC, 334, 1 - g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('yavaş', 'slow'), X[0], 334, g, F13, 'rgba(255,255,255,0.7)');
+    txt(manaL('hızlı', 'fast'), X[N - 1], 334, g, F13, 'rgba(255,255,255,0.7)');
 
     // sinyal: her proton kendi hızında salınır
     var WY = 376, WW = 64;
@@ -136,10 +136,10 @@
       ctx.save(); ctx.shadowColor = dc; ctx.shadowBlur = 12;
       ctx.fillStyle = dc; ctx.beginPath(); ctx.arc(px, AY, 7, 0, TAU); ctx.fill(); ctx.restore();
     }
-    txt('tek frekans: yerler ayırt edilemez', XC, 428, 1 - g, F14, 'rgba(255,211,138,0.95)');
-    txt('düşük', X[0], 476, 1, F13, 'rgba(255,255,255,0.55)');
-    txt('yüksek', X[N - 1], 476, 1, F13, 'rgba(255,255,255,0.55)');
-    txt('her konumun kendi frekansı var', XC, 476, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
+    txt(manaL('tek frekans: yerler ayırt edilemez', 'one frequency: positions cannot be told apart'), XC, 428, 1 - g, F14, 'rgba(255,211,138,0.95)');
+    txt(manaL('düşük', 'low'), X[0], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt(manaL('yüksek', 'high'), X[N - 1], 476, 1, F13, 'rgba(255,255,255,0.55)');
+    txt(manaL('her konumun kendi frekansı var', 'each position has its own frequency'), XC, 476, g, '700 15px system-ui, sans-serif', 'rgba(255,211,138,1)');
 
     // döngü başı ve sonu yumuşak geçiş
     var fa = t < FADE ? 1 - t / FADE : (t > PER - FADE ? (t - PER + FADE) / FADE : 0);

@@ -9,7 +9,7 @@ website:
   title: "MR Ders Kiti"
   favicon: favicon.svg
   page-navigation: true
-  search: true
+  search: false          # arama düğmesinin yerinde dil seçimi var (assets/js/lang.js)
   navbar:
     title: false          # üst çubukta site adı yazmaz; site adı yalnız sekme başlığında görünür
     left:
@@ -89,5 +89,6 @@ format:
           <script src="/assets/js/mrsim/sims-signal.js"></script>
           <script src="/assets/js/mrsim/sims-recon.js"></script>
           <script src="/assets/js/mrsim/sims-contrast.js"></script>
+          <script src="/assets/js/lang.js"></script>
           <script src="/assets/js/sidebar-toggle.js"></script>
           <script src="/assets/js/nav-active.js"></script>

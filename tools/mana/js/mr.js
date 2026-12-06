@@ -81,7 +81,7 @@
       ctx.beginPath(); ctx.moveTo(lx, 440); ctx.lineTo(lx, 30); ctx.stroke();
       arrowHead(lx, 60, lx, 26, 7, 'rgba(125,200,255,0.45)');
     });
-    sub('B', 'Dünya', 50, 44, 16, 11, 'rgba(160,215,255,0.9)');
+    sub('B', manaL('Dünya', 'Earth'), 50, 44, 16, 11, 'rgba(160,215,255,0.9)');
     // zemin
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(20, 432); ctx.lineTo(672, 432); ctx.stroke();
@@ -100,7 +100,7 @@
     ctx.fillStyle = mg; ctx.fill(top); ctx.fill(bot);
     ctx.strokeStyle = 'rgba(160,200,240,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(top); ctx.stroke(bot);
     ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '700 15px system-ui, sans-serif';
-    ctx.fillText('MR mıknatısı', (BX0 + BX1) / 2, 104);
+    ctx.fillText(manaL('MR mıknatısı', 'MRI magnet'), (BX0 + BX1) / 2, 104);
     var bw = 0; ctx.font = 'italic 26px ' + EQF; bw = ctx.measureText('B').width;
     sub('B', '0', (BX0 + BX1) / 2 - 44, 142, 26, 15, 'rgba(160,215,255,0.95)');
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = '700 22px system-ui, sans-serif'; ctx.textAlign = 'left';
@@ -128,14 +128,14 @@
     ctx.font = 'italic 16px ' + EQF; ctx.fillText('0', x0 + w1 + w0 + w2 + 2, 70);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif';
-    ctx.fillText('Dünya · 50 µT', 794, 104);
+    ctx.fillText(manaL('Dünya · 50 µT', 'Earth · 50 µT'), 794, 104);
     cone(794, 212, 152, 28, 8, OM_E * t, false);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', 794, 246);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 2100 tur', '≈ 2100 turns/s'), 794, 246);
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.moveTo(714, 266); ctx.lineTo(874, 266); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText('MR · 3 T', 794, 292);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText(manaL('MR · 3 T', 'MRI · 3 T'), 794, 292);
     cone(794, 400, 340, 28, 8, OM_M * t, true);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 128 milyon tur', 794, 434);
-    ctx.fillStyle = 'rgba(255,214,140,0.95)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText('60 000 kat hızlı', 794, 462);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 15px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 128 milyon tur', '≈ 128 million turns/s'), 794, 434);
+    ctx.fillStyle = 'rgba(255,214,140,0.95)'; ctx.font = '700 14px system-ui, sans-serif'; ctx.fillText(manaL('60 000 kat hızlı', '60 000 times faster'), 794, 462);
     ctx.textAlign = 'left';
   }
 

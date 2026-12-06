@@ -55,7 +55,7 @@
   }
   function eqText(cx, y) {
     ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic';
-    var s1 = 'ω = γB', s2 = 'Dünya';
+    var s1 = 'ω = γB', s2 = manaL('Dünya', 'Earth');
     ctx.font = 'italic 30px ' + EQF; var w1 = ctx.measureText(s1).width;
     ctx.font = 'italic 16px ' + EQF; var w2 = ctx.measureText(s2).width;
     var x0 = cx - (w1 + w2) / 2;
@@ -92,7 +92,7 @@
       arrowHead(lx, 60, lx, 22, 8, 'rgba(125,200,255,0.55)');
     }
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 18px ' + EQF; ctx.textAlign = 'left';
-    ctx.fillText('B', 50, 40); ctx.font = 'italic 12px ' + EQF; ctx.fillText('Dünya', 62, 46);
+    ctx.fillText('B', 50, 40); ctx.font = 'italic 12px ' + EQF; ctx.fillText(manaL('Dünya', 'Earth'), 62, 46);
     // protonlar
     var ph = OM * t;
     for (var i = 0; i < PR.length; i++) proton(PR[i].x, PR[i].y, PR[i].p + ph, 13, 6.5, 2, false);
@@ -121,8 +121,8 @@
     ctx.strokeStyle = 'rgba(255,211,138,0.45)'; ctx.lineWidth = 1.2; ctx.stroke(lb);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '600 17px system-ui, sans-serif';
-    ctx.fillText('1 mm³ suda', BXc, BY0 + 28);
-    var n1 = '6.7 × 10¹⁹', n2 = ' proton';
+    ctx.fillText(manaL('1 mm³ suda', 'in 1 mm³ of water'), BXc, BY0 + 28);
+    var n1 = '6.7 × 10¹⁹', n2 = manaL(' proton', ' protons');
     ctx.font = '800 28px system-ui, sans-serif'; var w1 = ctx.measureText(n1).width;
     ctx.font = '600 18px system-ui, sans-serif'; var w2 = ctx.measureText(n2).width;
     ctx.textAlign = 'left';
@@ -138,7 +138,7 @@
     ctx.beginPath(); ctx.moveTo(X, 392); ctx.lineTo(X, 122); ctx.stroke();
     arrowHead(X, 146, X, 116, 10, 'rgba(125,200,255,0.95)');
     ctx.fillStyle = 'rgba(160,215,255,0.95)'; ctx.font = 'italic 16px ' + EQF; ctx.fillText('B', X + 9, 128);
-    ctx.font = 'italic 11px ' + EQF; ctx.fillText('Dünya', X + 20, 133);
+    ctx.font = 'italic 11px ' + EQF; ctx.fillText(manaL('Dünya', 'Earth'), X + 20, 133);
     ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(X, EYc, RX, RY, 0, 0, TAU); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(X, PY); ctx.lineTo(X - RX, EYc); ctx.moveTo(X, PY); ctx.lineTo(X + RX, EYc); ctx.stroke();
@@ -153,7 +153,7 @@
     proton(X, PY, ph, PY - EYc, RX, RY, true);
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('proton', X, 382);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px system-ui, sans-serif'; ctx.fillText('saniyede ≈ 2100 tur', X, 446);
+    ctx.fillStyle = '#ffffff'; ctx.font = '700 18px system-ui, sans-serif'; ctx.fillText(manaL('saniyede ≈ 2100 tur', '≈ 2100 turns/s'), X, 446);
     ctx.textAlign = 'left';
   }
 

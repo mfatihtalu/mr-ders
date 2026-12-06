@@ -1,3 +1,10 @@
+// Dil: <html data-lang="en"> ise İngilizce, yoksa Türkçe (site geneli dil seçimi: site/assets/js/lang.js).
+// Görsel betikleri yazıları her karede manaL('Türkçe', 'English') ya da manaL([Türkçe, English]) ile seçer.
+window.manaLang = function () { return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'tr'; };
+window.manaL = function (tr, en) {
+  if (Array.isArray(tr)) { en = tr[1]; tr = tr[0]; }
+  return window.manaLang() === 'en' ? en : tr;
+};
 (function () {
   var deck = document.getElementById('mana-deck'); if (!deck) return;
   deck.classList.add('mana-js');
@@ -47,5 +54,14 @@
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
   });
+  // dil: düğme yazıları ve destenin lang özniteliği (çerçeveler .mana-tr / .mana-en ile CSS'te seçilir)
+  function lang() {
+    var en = window.manaLang() === 'en';
+    deck.setAttribute('lang', en ? 'en' : 'tr');
+    prev.textContent = en ? '← Previous' : '← Önceki'; prev.setAttribute('aria-label', en ? 'Previous page' : 'Önceki sayfa');
+    next.textContent = en ? 'Next →' : 'Sonraki →'; next.setAttribute('aria-label', en ? 'Next page' : 'Sonraki sayfa');
+  }
+  window.addEventListener('mr-lang', lang);
+  lang();
   var k0 = idx(location.hash); go(k0 < 0 ? 0 : k0, k0 < 0);
 })();

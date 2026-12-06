@@ -103,8 +103,9 @@
   }
   function txt(s, x, y, font, col) { ctx.fillStyle = col; ctx.font = font; ctx.textAlign = 'center'; ctx.fillText(s, x, y); }
   var PS = 270, PX = [20, 317, 614], PY = 108, lastM = -1, lastPat = -1, patT = -1e9;
-  var TIT = ['k-uzayı', 'bu hücrenin deseni', 'desenlerin toplamı'];
-  var CAP = ['merkez kaba, kenar ince desen', 'yönü ve sıklığı hücrenin yerinden', 'eklendikçe görüntü keskinleşir'];
+  var TIT = [['k-uzayı', 'k-space'], ['bu hücrenin deseni', 'this cell’s pattern'], ['desenlerin toplamı', 'sum of the patterns']];   // [Türkçe, English]
+  var CAP = [['merkez kaba, kenar ince desen', 'center: coarse, edges: fine patterns'], ['yönü ve sıklığı hücrenin yerinden', 'direction and spacing from its position'],
+             ['eklendikçe görüntü keskinleşir', 'the image sharpens as they add up']];
   var GOLD = 'rgba(255,211,138,1)';
 
   function draw(tt) {
@@ -126,8 +127,8 @@
       ctx.drawImage(SRC[p], PX[p], PY, PS, PS);
       ctx.restore(); ctx.globalAlpha = 1;
       rr(PX[p], PY, PS, PS, 10); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.2; ctx.stroke();
-      txt(TIT[p], PX[p] + PS / 2, PY - 14, '700 16px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
-      txt(CAP[p], PX[p] + PS / 2, PY + PS + 28, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.55)');
+      txt(manaL(TIT[p]), PX[p] + PS / 2, PY - 14, '700 16px system-ui, sans-serif', 'rgba(255,255,255,0.88)');
+      txt(manaL(CAP[p]), PX[p] + PS / 2, PY + PS + 28, '600 13px system-ui, sans-serif', 'rgba(255,255,255,0.55)');
     }
     if (!hold) {                                             // k-uzayında seçilen hücre(ler)
       var G = GRP[ps];
