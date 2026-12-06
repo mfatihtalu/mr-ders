@@ -1,0 +1,1694 @@
+{
+ "title": "MR Fiziği ve Görüntüleme — Atomdan T1-Weighted Görüntüye",
+ "total_steps": 112,
+ "aciklama": "Güncel adım yapısı (site/modules/*.qmd ile birebir). Her adımın 'kaynak' alanı, özgün 480 adımlık listedeki numaraları verir (o liste artık projede yok).",
+ "parts": [
+  {
+   "id": "P1",
+   "title": "Temeller: Matematik Dili",
+   "modules": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "Spin, Manyetik Moment ve Denge Manyetizasyonu",
+   "modules": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Uyarma ve Dinamik: RF, Bloch, Relaxation",
+   "modules": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Sinyal, Örnekleme ve Echo",
+   "modules": [
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "id": "P5",
+   "title": "Uzamsal Kodlama ve k-Uzayı",
+   "modules": [
+    16,
+    17,
+    18
+   ]
+  },
+  {
+   "id": "P6",
+   "title": "Fourier, Rekonstrüksiyon ve Radon/CT",
+   "modules": [
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "P7",
+   "title": "Sekanslar ve T1-Weighted Kontrast",
+   "modules": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "P8",
+   "title": "Gerçek Görüntü: Kalite, Hız ve Cihaz",
+   "modules": [
+    24,
+    25,
+    26
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": 0,
+   "title": "Matematiksel Temeller: Vektörler ve Kompleks Sayılar",
+   "slug": "m00-matematiksel-temeller",
+   "file": "modules/m00-matematiksel-temeller.qmd",
+   "notebook": "notebooks/m00-matematiksel-temeller.ipynb",
+   "step_range": [
+    1,
+    7
+   ],
+   "part": "P1",
+   "asama": "1 · vektör ve kompleks sayı",
+   "girdi": "lise matematiği: koordinat, trigonometri, üs.",
+   "cikti": "dersin iki dili: dönmeyi yazan vektör işlemleri (nokta ve çapraz çarpım) ve dönen bir oku tek sayıda tutan kompleks sayılar.",
+   "steps": [
+    {
+     "id": 1,
+     "text": "Vektör: üç sayı, bir ok",
+     "kaynak": [
+      11,
+      12,
+      13,
+      15
+     ]
+    },
+    {
+     "id": 2,
+     "text": "Nokta çarpım: izdüşüm ve uzunluk",
+     "kaynak": [
+      14,
+      16
+     ]
+    },
+    {
+     "id": 3,
+     "text": "Çapraz çarpım ve tork: dönmeyi doğuran dik itiş",
+     "kaynak": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "id": 4,
+     "text": "Kompleks sayı ve Euler bağıntısı: çarpmak döndürmektir",
+     "kaynak": [
+      20,
+      21,
+      27
+     ]
+    },
+    {
+     "id": 5,
+     "text": "Genlik, faz, eşlenik ve atan2",
+     "kaynak": [
+      23,
+      24,
+      25,
+      26
+     ]
+    },
+    {
+     "id": 6,
+     "text": "f ile ω ve sinüsü dönen bir okla yazmak",
+     "kaynak": [
+      10,
+      29
+     ]
+    },
+    {
+     "id": 7,
+     "text": "Gerçek sinyal iki oktur; Fourier bu yüzden kompleks",
+     "kaynak": [
+      22,
+      28,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "title": "Kalkülüs ve Diferansiyel Denklemlere Hazırlık",
+   "slug": "m01-kalkulus-ve-diferansiyel-denklemlere-haz",
+   "file": "modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd",
+   "notebook": "notebooks/m01-kalkulus-ve-diferansiyel-denklemlere-haz.ipynb",
+   "step_range": [
+    8,
+    14
+   ],
+   "part": "P1",
+   "asama": "2 · türev ve diferansiyel denklem",
+   "girdi": "M00'ın vektörleri ve kompleks sayıları.",
+   "cikti": "değişimin dili: türev, diferansiyel denklem, sayısal çözüm (Euler, RK4), üstel sönme ve $dz/dt = a\\,z$'nin dört davranışı (sönme, büyüme, dönme, spiral).",
+   "steps": [
+    {
+     "id": 8,
+     "text": "Fonksiyon, türev ve diferansiyel denklem",
+     "kaynak": [
+      31,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "id": 9,
+     "text": "Euler yöntemi: eğim yönünde adım at",
+     "kaynak": [
+      44
+     ]
+    },
+    {
+     "id": 10,
+     "text": "RK4 ve sayısal integral",
+     "kaynak": [
+      43,
+      45,
+      46
+     ]
+    },
+    {
+     "id": 11,
+     "text": "Üstel sönme ve zaman sabiti τ",
+     "kaynak": [
+      35,
+      36
+     ]
+    },
+    {
+     "id": 12,
+     "text": "Başlangıç koşulu ve lineerlik",
+     "kaynak": [
+      40,
+      41
+     ]
+    },
+    {
+     "id": 13,
+     "text": "Sinüsün türevi ve ikinci türev: salınım",
+     "kaynak": [
+      37,
+      38
+     ]
+    },
+    {
+     "id": 14,
+     "text": "dz/dt = a·z: sönme, dönme, spiral",
+     "kaynak": [
+      39,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Atomdan görüntüye MR problemi",
+   "slug": "m02-on-hazirlik-ve-ogrenme-haritasi",
+   "file": "modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd",
+   "notebook": "notebooks/m02-on-hazirlik-ve-ogrenme-haritasi.ipynb",
+   "step_range": [
+    15,
+    16
+   ],
+   "part": "P1",
+   "asama": "3 · MR zinciri",
+   "girdi": "M00–M01'in matematik dili.",
+   "cikti": "MR'ın protondan görüntüye neden-sonuç zinciri, her halkanın açıldığı modül ve birbirine karıştırılan dört kavram: spin, moment, manyetizasyon, sinyal.",
+   "steps": [
+    {
+     "id": 15,
+     "text": "Protondan görüntüye tek zincir",
+     "kaynak": [
+      1,
+      2,
+      3,
+      5,
+      9
+     ]
+    },
+    {
+     "id": 16,
+     "text": "Spin, moment, manyetizasyon, sinyal: dört ayrı basamak",
+     "kaynak": [
+      4,
+      6,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Atomdan Hidrojen Çekirdeğine",
+   "slug": "m03-atomdan-hidrojen-cekirdegine",
+   "file": "modules/m03-atomdan-hidrojen-cekirdegine.qmd",
+   "notebook": "notebooks/m03-atomdan-hidrojen-cekirdegine.ipynb",
+   "step_range": [
+    17,
+    19
+   ],
+   "part": "P2",
+   "asama": "1 · ne ölçüyoruz?",
+   "girdi": "hastanın vücudu.",
+   "cikti": "ölçeceğimiz şey, yani hidrojen çekirdeğinin (protonun) küçük mıknatıslığı.",
+   "steps": [
+    {
+     "id": 17,
+     "text": "Ne ölçüyoruz: hidrojen çekirdeği",
+     "kaynak": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+     ]
+    },
+    {
+     "id": 18,
+     "text": "Proton: dönen küçük bir mıknatıs",
+     "kaynak": [
+      55,
+      59,
+      60,
+      61,
+      63,
+      64
+     ]
+    },
+    {
+     "id": 19,
+     "text": "Ölçünce yalnız iki sonuç: ↑ ya da ↓",
+     "kaynak": [
+      56,
+      57,
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Manyetik Moment ve Spin: Fiziksel Sezgi",
+   "slug": "m04-manyetik-moment-ve-spin",
+   "file": "modules/m04-manyetik-moment-ve-spin.qmd",
+   "notebook": "notebooks/m04-manyetik-moment-ve-spin.ipynb",
+   "step_range": [
+    20,
+    24
+   ],
+   "part": "P2",
+   "asama": "2 · alan tek protona ne yapar?",
+   "girdi": "tek bir proton (μ) ve alan B₀.",
+   "cikti": "proton alan etrafında Larmor frekansında yalpalar; dönen dik payı bobinde sinyal üretir.",
+   "steps": [
+    {
+     "id": 20,
+     "text": "Eğik ok: ölçüm olasılığı",
+     "kaynak": [
+      72,
+      73,
+      74,
+      75,
+      76
+     ]
+    },
+    {
+     "id": 21,
+     "text": "Alan oku çevirir, ama ok düzelmez: yalpalama",
+     "kaynak": [
+      65,
+      66,
+      67,
+      68
+     ]
+    },
+    {
+     "id": 22,
+     "text": "Yalpalama hızı: Larmor frekansı",
+     "kaynak": [
+      62,
+      69,
+      70,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103
+     ]
+    },
+    {
+     "id": 23,
+     "text": "İki pay: alan yönündeki pay durur, dik pay döner",
+     "kaynak": [
+      77,
+      78,
+      79
+     ]
+    },
+    {
+     "id": 24,
+     "text": "Sinyal: dönen dik pay bobinde gerilim üretir",
+     "kaynak": [
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Manyetik Alan B₀ ve Zeeman Fiziği",
+   "slug": "m05-manyetik-alan-b0-ve-zeeman-fizigi",
+   "file": "modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd",
+   "notebook": "notebooks/m05-manyetik-alan-b0-ve-zeeman-fizigi.ipynb",
+   "step_range": [
+    25,
+    28
+   ],
+   "part": "P2",
+   "asama": "3 · milyarlarca proton: M₀",
+   "girdi": "milyarlarca proton ve B₀.",
+   "cikti": "B₀ yönünde duran, ölçülebilir büyüklükte tek bir ok: denge manyetizasyonu M₀.",
+   "steps": [
+    {
+     "id": 25,
+     "text": "B₀ ve iki enerji seviyesi",
+     "kaynak": [
+      71,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+     ]
+    },
+    {
+     "id": 26,
+     "text": "Isı karıştırır: fazlalık milyonda ~3.3 × B₀",
+     "kaynak": [
+      91,
+      92,
+      93,
+      94
+     ]
+    },
+    {
+     "id": 27,
+     "text": "Toplam: tek büyük ok M₀",
+     "kaynak": [
+      96,
+      116
+     ]
+    },
+    {
+     "id": 28,
+     "text": "M₀ neye bağlı: alan ve proton yoğunluğu",
+     "kaynak": [
+      95,
+      97
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Larmor Frekansı ve Presesyon",
+   "slug": "m06-larmor-frekansi-ve-presesyon",
+   "file": "modules/m06-larmor-frekansi-ve-presesyon.qmd",
+   "notebook": "notebooks/m06-larmor-frekansi-ve-presesyon.ipynb",
+   "step_range": [
+    29,
+    31
+   ],
+   "part": "P2",
+   "asama": "4 · hızlı dönmeyi ayıkla",
+   "girdi": "B₀ etrafında 128 MHz'de dönen büyük ok M.",
+   "cikti": "hızlı dönmeyi ayıklayıp yalnız yavaş değişimleri (boy ve faz) izlemenin yolu: dönen çerçeve.",
+   "steps": [
+    {
+     "id": 29,
+     "text": "Bilgi yavaş değişimde: taşıyıcı ve zarf",
+     "kaynak": [
+      105,
+      106,
+      107
+     ]
+    },
+    {
+     "id": 30,
+     "text": "Dönen çerçeve: okla birlikte dönersen ok durur",
+     "kaynak": [
+      108,
+      109,
+      110
+     ]
+    },
+    {
+     "id": 31,
+     "text": "Frekans farkı: dönen çerçevede yavaş dönme ve faz",
+     "kaynak": [
+      104,
+      111
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Çok Sayıda Spin ve Faz Dağılımı",
+   "slug": "m07-cok-sayida-spin-ve-faz-dagilimi",
+   "file": "modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd",
+   "notebook": "notebooks/m07-cok-sayida-spin-ve-faz-dagilimi.ipynb",
+   "step_range": [
+    32,
+    34
+   ],
+   "part": "P2",
+   "asama": "5 · faz: uyum ve dağılma",
+   "girdi": "milyarlarca protonun dönen dik payları.",
+   "cikti": "sinyal için gereken koşul (fazların uyumu) ve sinyali yok eden süreç (faz dağılması).",
+   "steps": [
+    {
+     "id": 32,
+     "text": "Enine manyetizasyon: dik payları dört adımda toplamak",
+     "kaynak": [
+      112,
+      113,
+      114
+     ]
+    },
+    {
+     "id": 33,
+     "text": "Faz uyumu: ortalama okun boyu r",
+     "kaynak": [
+      115,
+      117,
+      118
+     ]
+    },
+    {
+     "id": 34,
+     "text": "Faz dağılması",
+     "kaynak": [
+      119,
+      120,
+      121
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "RF Alanı B₁ ve Rezonans",
+   "slug": "m08-rf-alani-b1-ve-rezonans",
+   "file": "modules/m08-rf-alani-b1-ve-rezonans.qmd",
+   "notebook": "notebooks/m08-rf-alani-b1-ve-rezonans.ipynb",
+   "step_range": [
+    35,
+    40
+   ],
+   "part": "P3",
+   "asama": "1 · M'yi yatır (RF darbesi)",
+   "girdi": "dengedeki voksel: $M_z = M_0$, $M_{xy} \\approx 0$ (P2'nin çıktısı).",
+   "cikti": "istenen açıyla (α) yatırılmış M; 90° darbeden sonra dik düzlemde, fazları uyumlu, tam boy bir ok.",
+   "steps": [
+    {
+     "id": 35,
+     "text": "B₁: B₀'a dik, Larmor frekansında dönen zayıf alan",
+     "kaynak": [
+      122,
+      123
+     ]
+    },
+    {
+     "id": 36,
+     "text": "Dönen çerçevede B₁ sabit durur",
+     "kaynak": [
+      124,
+      127,
+      137
+     ]
+    },
+    {
+     "id": 37,
+     "text": "Rezonans penceresi: frekans farkı ve etkin alan",
+     "kaynak": [
+      125,
+      126
+     ]
+    },
+    {
+     "id": 38,
+     "text": "Darbe ve devirme açısı: α = γB₁τ",
+     "kaynak": [
+      128,
+      129,
+      130,
+      131,
+      132
+     ]
+    },
+    {
+     "id": 39,
+     "text": "90° ve 180° darbe",
+     "kaynak": [
+      133,
+      134,
+      154
+     ]
+    },
+    {
+     "id": 40,
+     "text": "Bant genişliği ve seçici darbe",
+     "kaynak": [
+      135,
+      136
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Bloch Denklemlerine Giriş",
+   "slug": "m09-bloch-denklemlerine-giris",
+   "file": "modules/m09-bloch-denklemlerine-giris.qmd",
+   "notebook": "notebooks/m09-bloch-denklemlerine-giris.ipynb",
+   "step_range": [
+    41,
+    43
+   ],
+   "part": "P3",
+   "asama": "2 · hareket denklemi (Bloch)",
+   "girdi": "darbeyle yatırılmış M (M08) ve ayrı ayrı bilinen üç kural: döndürme, $M_{xy}$'nin sönmesi, $M_z$'nin toparlanması.",
+   "cikti": "M'nin her an nasıl değiştiğini söyleyen tek denklem (Bloch) ve onu çözmenin yolu.",
+   "steps": [
+    {
+     "id": 41,
+     "text": "Bloch denklemi: döndür ve dengeye çek",
+     "kaynak": [
+      138,
+      139,
+      140,
+      141
+     ]
+    },
+    {
+     "id": 42,
+     "text": "Üç satır ve iki iş",
+     "kaynak": [
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      150
+     ]
+    },
+    {
+     "id": 43,
+     "text": "Bloch denklemini sayısal çözmek",
+     "kaynak": [
+      151,
+      152
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "90° ve 180° Pulse Sonrası Dinamikler",
+   "slug": "m10-90-ve-180-pulse-sonrasi-dinamikler",
+   "file": "modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd",
+   "notebook": "notebooks/m10-90-ve-180-pulse-sonrasi-dinamikler.ipynb",
+   "step_range": [
+    44,
+    47
+   ],
+   "part": "P3",
+   "asama": "3 · darbeden sonra: FID ve toparlanma",
+   "girdi": "darbe sonrası M ve Bloch denklemi.",
+   "cikti": "dik payın sönen sinyali (FID) ve alan yönündeki payın toparlanma eğrisi.",
+   "steps": [
+    {
+     "id": 44,
+     "text": "Darbeden sonra: başlangıç ve genel çözüm",
+     "kaynak": [
+      148,
+      149,
+      153,
+      165,
+      166
+     ]
+    },
+    {
+     "id": 45,
+     "text": "FID: dik payın sönen sinyali",
+     "kaynak": [
+      155,
+      156
+     ]
+    },
+    {
+     "id": 46,
+     "text": "180° sonrası: inversion recovery",
+     "kaynak": [
+      157,
+      158,
+      159
+     ]
+    },
+    {
+     "id": 47,
+     "text": "T₁ ve T₂ yan yana",
+     "kaynak": [
+      160,
+      161,
+      162
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "T1 Relaxation",
+   "slug": "m11-t1-relaxation",
+   "file": "modules/m11-t1-relaxation.qmd",
+   "notebook": "notebooks/m11-t1-relaxation.ipynb",
+   "step_range": [
+    48,
+    51
+   ],
+   "part": "P3",
+   "asama": "4 · T₁: hız ve kontrast",
+   "girdi": "alan yönündeki payın toparlanma eğrisi.",
+   "cikti": "$T_1$'in ölçeği, nedeni ve dokular arasındaki $T_1$ farkını kontrasta çeviren düğme (TR).",
+   "steps": [
+    {
+     "id": 48,
+     "text": "T₁'in ölçeği: %63, %95, 5T₁",
+     "kaynak": [
+      163,
+      164,
+      167,
+      168,
+      169
+     ]
+    },
+    {
+     "id": 49,
+     "text": "Neden toparlanır: çevreyle enerji alışverişi",
+     "kaynak": [
+      170,
+      171,
+      172
+     ]
+    },
+    {
+     "id": 50,
+     "text": "T₁ farkı kontrast üretir: TR düğmesi",
+     "kaynak": [
+      173
+     ]
+    },
+    {
+     "id": 51,
+     "text": "T₁ haritası ile T1-ağırlıklı görüntü farklıdır",
+     "kaynak": [
+      174
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "T2 ve T2* Relaxation",
+   "slug": "m12-t2-ve-t2-relaxation",
+   "file": "modules/m12-t2-ve-t2-relaxation.qmd",
+   "notebook": "notebooks/m12-t2-ve-t2-relaxation.ipynb",
+   "step_range": [
+    52,
+    54
+   ],
+   "part": "P3",
+   "asama": "5 · T₂ ve T₂*: dik payın kaybı",
+   "girdi": "sönen dik pay.",
+   "cikti": "geri alınamaz ($T_2$) ve geri alınabilir ($T_2'$) kaybın ayrımı; ölçülen FID'in $T_2^*$ ile, echo tepesinin $T_2$ ile sönmesi.",
+   "steps": [
+    {
+     "id": 52,
+     "text": "T₂: dik payın geri alınamaz kaybı",
+     "kaynak": [
+      175,
+      176,
+      177,
+      178,
+      179
+     ]
+    },
+    {
+     "id": 53,
+     "text": "T₂′ ve T₂*: alan bozukluğundan gelen ek kayıp",
+     "kaynak": [
+      180,
+      181,
+      182
+     ]
+    },
+    {
+     "id": 54,
+     "text": "FID T₂* ile söner; echo T₂'yi kurtarır",
+     "kaynak": [
+      183,
+      184
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "MR Sinyalinin Fiziksel Oluşumu",
+   "slug": "m13-mr-sinyalinin-fiziksel-olusumu",
+   "file": "modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd",
+   "notebook": "notebooks/m13-mr-sinyalinin-fiziksel-olusumu.ipynb",
+   "step_range": [
+    55,
+    59
+   ],
+   "part": "P4",
+   "asama": "1 · sinyali al: bobin → I + iQ",
+   "girdi": "dönen ve sönen dik pay $M_{xy}(t)$ (P3'ün çıktısı).",
+   "cikti": "ADC'ye giren kompleks, gürültülü analog sinyal $s(t) = I(t) + iQ(t)$.",
+   "steps": [
+    {
+     "id": 55,
+     "text": "Bobin: dönen dik pay gerilim üretir",
+     "kaynak": [
+      185,
+      186,
+      187
+     ]
+    },
+    {
+     "id": 56,
+     "text": "Sinyal ne kadar büyük?",
+     "kaynak": [
+      188,
+      195
+     ]
+    },
+    {
+     "id": 57,
+     "text": "Taşıyıcıyı kaldır: demodülasyon",
+     "kaynak": [
+      189,
+      191
+     ]
+    },
+    {
+     "id": 58,
+     "text": "İki kanal: I ve Q",
+     "kaynak": [
+      190,
+      192
+     ]
+    },
+    {
+     "id": 59,
+     "text": "Ham veri: gürültülü FID ve SNR",
+     "kaynak": [
+      193,
+      194,
+      196,
+      197
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "ADC, Sampling ve Dijital Sinyal",
+   "slug": "m14-adc-sampling-ve-dijital-sinyal",
+   "file": "modules/m14-adc-sampling-ve-dijital-sinyal.qmd",
+   "notebook": "notebooks/m14-adc-sampling-ve-dijital-sinyal.ipynb",
+   "step_range": [
+    60,
+    63
+   ],
+   "part": "P4",
+   "asama": "2 · sayıya çevir: ADC",
+   "girdi": "sürekli kompleks sinyal $s(t)$.",
+   "cikti": "sayı dizisi $s[n]$; örnekleme hızı, okuma süresi ve bant genişliği arasındaki bağ.",
+   "steps": [
+    {
+     "id": 60,
+     "text": "ADC: her Δt'de bir sayı",
+     "kaynak": [
+      198,
+      199,
+      205
+     ]
+    },
+    {
+     "id": 61,
+     "text": "Nyquist sınırı ve aliasing",
+     "kaynak": [
+      200,
+      201,
+      202,
+      203
+     ]
+    },
+    {
+     "id": 62,
+     "text": "Kompleks örnekleme: iki yanlı bant",
+     "kaynak": [
+      204
+     ]
+    },
+    {
+     "id": 63,
+     "text": "Okuma süresi, çözünürlük, bant genişliği",
+     "kaynak": [
+      206,
+      207
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Spin Echo ve Echo Kavramı",
+   "slug": "m15-spin-echo-ve-echo-kavrami",
+   "file": "modules/m15-spin-echo-ve-echo-kavrami.qmd",
+   "notebook": "notebooks/m15-spin-echo-ve-echo-kavrami.ipynb",
+   "step_range": [
+    64,
+    67
+   ],
+   "part": "P4",
+   "asama": "3 · echo: kaybı geri topla",
+   "girdi": "$T_2^*$ ile hızla sönen FID.",
+   "cikti": "TE anında yeniden toplanan sinyal (echo), tepesi $e^{-TE/T_2}$; TE ile T₂ ağırlığı.",
+   "steps": [
+    {
+     "id": 64,
+     "text": "Spin echo sırası: 90° → 180° → echo",
+     "kaynak": [
+      208,
+      209,
+      211,
+      215
+     ]
+    },
+    {
+     "id": 65,
+     "text": "180° fazları aynalar, TE'de hepsi hizada",
+     "kaynak": [
+      210,
+      212
+     ]
+    },
+    {
+     "id": 66,
+     "text": "180° neyi geri getirir, neyi getiremez?",
+     "kaynak": [
+      216,
+      217
+     ]
+    },
+    {
+     "id": 67,
+     "text": "TE düğmesi: T₂ ağırlığı",
+     "kaynak": [
+      213,
+      214
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "Gradient Manyetik Alanları",
+   "slug": "m16-gradient-manyetik-alanlari",
+   "file": "modules/m16-gradient-manyetik-alanlari.qmd",
+   "notebook": "notebooks/m16-gradient-manyetik-alanlari.ipynb",
+   "step_range": [
+    68,
+    71
+   ],
+   "part": "P5",
+   "asama": "1 · gradient: alan konuma bağlı",
+   "girdi": "echo ile toplanan ama kesitin tamamının toplamı olan sinyal (P4'ün çıktısı).",
+   "cikti": "konuma bağlı frekans $f(\\mathbf r)$ ve gradient kapandıktan sonra kalan, konuma bağlı faz $\\phi(\\mathbf r)$.",
+   "steps": [
+    {
+     "id": 68,
+     "text": "Gradient: alanı konuma göre eğmek",
+     "kaynak": [
+      218,
+      219,
+      220,
+      224
+     ]
+    },
+    {
+     "id": 69,
+     "text": "Yerel Larmor frekansı: konum → frekans",
+     "kaynak": [
+      221
+     ]
+    },
+    {
+     "id": 70,
+     "text": "Gradient kapanınca faz kalır",
+     "kaynak": [
+      225,
+      226,
+      227,
+      228,
+      229
+     ]
+    },
+    {
+     "id": 71,
+     "text": "Donanım sınırları: slew rate ve dB/dt",
+     "kaynak": [
+      230
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "Spatial Encoding",
+   "slug": "m17-spatial-encoding",
+   "file": "modules/m17-spatial-encoding.qmd",
+   "notebook": "notebooks/m17-spatial-encoding.ipynb",
+   "step_range": [
+    72,
+    76
+   ],
+   "part": "P5",
+   "asama": "2 · kodla: dilim, frekans, faz",
+   "girdi": "gradientle konuma bağlanan frekans ve faz.",
+   "cikti": "seçilen dilimde her ölçümü $(k_x, k_y)$ etiketli bir sayıya çeviren kodlama: $S(k_x,k_y) = \\iint\\rho\\,e^{-i2\\pi(k_xx + k_yy)}\\,dx\\,dy$.",
+   "steps": [
+    {
+     "id": 72,
+     "text": "Dilim seçme: B_z açıkken seçici B₁ darbesi",
+     "kaynak": [
+      239,
+      240,
+      241
+     ]
+    },
+    {
+     "id": 73,
+     "text": "Frekans kodlama: okurken B_x açık",
+     "kaynak": [
+      222,
+      231,
+      232,
+      234
+     ]
+    },
+    {
+     "id": 74,
+     "text": "Faz kodlama: her tekrarda farklı G_y",
+     "kaynak": [
+      223,
+      233,
+      236
+     ]
+    },
+    {
+     "id": 75,
+     "text": "k-uzayı: her örneğe bir (k_x, k_y) etiketi",
+     "kaynak": [
+      235,
+      237,
+      243,
+      389,
+      390,
+      391
+     ]
+    },
+    {
+     "id": 76,
+     "text": "Gradient echo: satırın ortasında k = 0",
+     "kaynak": [
+      238,
+      337
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "k‑Space",
+   "slug": "m18-k-space",
+   "file": "modules/m18-k-space.qmd",
+   "notebook": "notebooks/m18-k-space.ipynb",
+   "step_range": [
+    77,
+    81
+   ],
+   "part": "P5",
+   "asama": "3 · k-uzayını oku",
+   "girdi": "$N_y \\times N_x$'lik kompleks tablo $S(k_x, k_y)$.",
+   "cikti": "tablonun hangi bölgesinin neyi taşıdığı (kontrast, kenar, konum) ve tabloyu dolduran yollar. Görüntüye dönüş P6'da.",
+   "steps": [
+    {
+     "id": 77,
+     "text": "k-uzayı görüntü değildir: her hücre bir desen",
+     "kaynak": [
+      242,
+      244,
+      245
+     ]
+    },
+    {
+     "id": 78,
+     "text": "Merkez kontrastı, çevre kenarı taşır",
+     "kaynak": [
+      246,
+      247,
+      248,
+      249
+     ]
+    },
+    {
+     "id": 79,
+     "text": "Konum fazdadır: nokta nesne ve tek satır",
+     "kaynak": [
+      250,
+      251
+     ]
+    },
+    {
+     "id": 80,
+     "text": "Yörüngeler: k-uzayını dolaşmanın yolları",
+     "kaynak": [
+      252,
+      253
+     ]
+    },
+    {
+     "id": 81,
+     "text": "Satır sırası: merkez ne zaman alınır?",
+     "kaynak": [
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "Fourier Dönüşümüne Giriş",
+   "slug": "m19-fourier-donusumune-giris",
+   "file": "modules/m19-fourier-donusumune-giris.qmd",
+   "notebook": "notebooks/m19-fourier-donusumune-giris.ipynb",
+   "step_range": [
+    82,
+    87
+   ],
+   "part": "P6",
+   "asama": "1 · Fourier: frekanslara ayır",
+   "girdi": "dolu k-uzayı (P5'in çıktısı): her hücre görüntüdeki bir desenin payı.",
+   "cikti": "payları toplayıp görüntüyü geri kuran araç (ters Fourier dönüşümü) ve ekseninin doğru okunması.",
+   "steps": [
+    {
+     "id": 82,
+     "text": "Fourier fikri: sinyal = dönen fazörlerin toplamı",
+     "kaynak": [
+      255,
+      256
+     ]
+    },
+    {
+     "id": 83,
+     "text": "Sürekli ve ayrık Fourier dönüşümü",
+     "kaynak": [
+      257,
+      258,
+      262,
+      263
+     ]
+    },
+    {
+     "id": 84,
+     "text": "Sonlu kayıt: çözünürlük ve sızıntı",
+     "kaynak": [
+      259
+     ]
+    },
+    {
+     "id": 85,
+     "text": "FFT bir algoritmadır, fizik yasası değil",
+     "kaynak": [
+      260,
+      261
+     ]
+    },
+    {
+     "id": 86,
+     "text": "DC ve fftshift: indekslerin anlamı",
+     "kaynak": [
+      264,
+      265,
+      272
+     ]
+    },
+    {
+     "id": 87,
+     "text": "İki boyut; büyüklük “ne kadar”, faz “nerede”",
+     "kaynak": [
+      266,
+      267,
+      268,
+      269
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "k‑Space → Image Reconstruction",
+   "slug": "m20-k-space-image-reconstruction",
+   "file": "modules/m20-k-space-image-reconstruction.qmd",
+   "notebook": "notebooks/m20-k-space-image-reconstruction.ipynb",
+   "step_range": [
+    88,
+    93
+   ],
+   "part": "P6",
+   "asama": "2 · k-uzayından görüntüye",
+   "girdi": "ölçülen kompleks k-uzayı matrisi ve ters Fourier dönüşümü.",
+   "cikti": "görüntü (büyüklük ve faz) ve k-uzayı eksik ya da tutarsızsa ortaya çıkan artefaktlar.",
+   "steps": [
+    {
+     "id": 88,
+     "text": "Rekonstrüksiyon: ρ̂ = ifft2c(S)",
+     "kaynak": [
+      270,
+      271,
+      276
+     ]
+    },
+    {
+     "id": 89,
+     "text": "Büyüklük, faz ve kompleks görüntü",
+     "kaynak": [
+      273,
+      274,
+      275
+     ]
+    },
+    {
+     "id": 90,
+     "text": "Sıfır doldurma çözünürlük değildir",
+     "kaynak": [
+      277,
+      394
+     ]
+    },
+    {
+     "id": 91,
+     "text": "Eksik k-uzayı: maske ve katlanma",
+     "kaynak": [
+      278,
+      279
+     ]
+    },
+    {
+     "id": 92,
+     "text": "Kesme ve Gibbs halkaları",
+     "kaynak": [
+      280,
+      281
+     ]
+    },
+    {
+     "id": 93,
+     "text": "Hareket ve faz tutarsızlığı: hayaletler",
+     "kaynak": [
+      282,
+      283
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "Radon Dönüşümü ve CT ile Karşılaştırma",
+   "slug": "m21-radon-donusumu-ve-ct-ile-karsilastirma",
+   "file": "modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd",
+   "notebook": "notebooks/m21-radon-donusumu-ve-ct-ile-karsilastirma.ipynb",
+   "step_range": [
+    94,
+    97
+   ],
+   "part": "P6",
+   "asama": "3 · başka yol: Radon ve CT",
+   "girdi": "Fourier dönüşümü ve k-uzayı.",
+   "cikti": "aynı Fourier uzayına CT'nin projeksiyonlarla nasıl ulaştığı (Radon, FBP, Fourier dilim teoremi) ve radyal MRI ile bağlantısı.",
+   "steps": [
+    {
+     "id": 94,
+     "text": "Radon dönüşümü: projeksiyon ve sinogram",
+     "kaynak": [
+      284,
+      285,
+      286,
+      287,
+      288
+     ]
+    },
+    {
+     "id": 95,
+     "text": "Geri izdüşüm ve filtreli geri izdüşüm (FBP)",
+     "kaynak": [
+      289,
+      290
+     ]
+    },
+    {
+     "id": 96,
+     "text": "Fourier dilim teoremi: CT ile MRI aynı uzayda buluşur",
+     "kaynak": [
+      291,
+      292,
+      293,
+      296,
+      297
+     ]
+    },
+    {
+     "id": 97,
+     "text": "Radyal MRI: MRI'nın kendi sinogramı",
+     "kaynak": [
+      294,
+      295
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "Sekans ve Kontrast Düğmeleri",
+   "slug": "m22-sekans-ve-kontrast-dugmeleri",
+   "file": "modules/m22-sekans-ve-kontrast-dugmeleri.qmd",
+   "notebook": "notebooks/m22-sekans-ve-kontrast-dugmeleri.ipynb",
+   "step_range": [
+    98,
+    101
+   ],
+   "part": "P7",
+   "asama": "1 · sekans ve kontrast düğmeleri",
+   "girdi": "P6'nın sonunda bir görüntü elde ettik, $\\hat\\rho = \\text{ifft2c}(S)$ (M20); ama hangi dokunun parlak, hangisinin koyu çıkacağını henüz seçmedik.",
+   "cikti": "parlaklığı seçen üç düğme (TR, TE, α), T1-ağırlıklı spin echo ve gradient echo sinyal denklemleri, dokuyu susturan inversion recovery.",
+   "steps": [
+    {
+     "id": 98,
+     "text": "Sekans: zaman programı ve üç düğme",
+     "kaynak": [
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310
+     ]
+    },
+    {
+     "id": 99,
+     "text": "T1w spin echo: sinyal denklemi ve üç rejim",
+     "kaynak": [
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      457,
+      458,
+      459,
+      460
+     ]
+    },
+    {
+     "id": 100,
+     "text": "Gradient echo: T₂*, küçük α ve Ernst açısı",
+     "kaynak": [
+      336,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      461,
+      466
+     ]
+    },
+    {
+     "id": 101,
+     "text": "Inversion recovery: dokuyu susturmak (STIR, FLAIR)",
+     "kaynak": [
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      462
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "title": "T1‑Weighted Görüntü Baştan Sona",
+   "slug": "m23-t1w-goruntu-bastan-sona",
+   "file": "modules/m23-t1w-goruntu-bastan-sona.qmd",
+   "notebook": "notebooks/m23-t1w-goruntu-bastan-sona.ipynb",
+   "step_range": [
+    102,
+    103
+   ],
+   "part": "P7",
+   "asama": "2 · baştan sona T1w görüntü",
+   "girdi": "sinyal denklemleri (M22) ve k-uzayından görüntüye zincir (M17–M20).",
+   "cikti": "doku sabitlerinden T1-ağırlıklı görüntüye uçtan uca bir simülasyon, görüntünün aslında neyi gösterdiği ($\\rho_w$) ve kontrastın gürültüye karşı ölçüsü (CNR).",
+   "steps": [
+    {
+     "id": 102,
+     "text": "Dijital hastadan görüntüye: tek denklem, tek zincir",
+     "kaynak": [
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446
+     ]
+    },
+    {
+     "id": 103,
+     "text": "Düğmeleri çevir: T1w, T2w, PD ve CNR",
+     "kaynak": [
+      373,
+      374,
+      375,
+      376,
+      377,
+      455,
+      456,
+      463,
+      464,
+      465
+     ]
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "title": "Görüntü Kalitesi: Gürültü ve Artefaktlar",
+   "slug": "m24-goruntu-kalitesi",
+   "file": "modules/m24-goruntu-kalitesi.qmd",
+   "notebook": "notebooks/m24-goruntu-kalitesi.ipynb",
+   "step_range": [
+    104,
+    106
+   ],
+   "part": "P8",
+   "asama": "1 · görüntü kalitesi",
+   "girdi": "ideal zincir: $|\\text{ifft2c}(S)| \\approx \\rho_w$ (M23).",
+   "cikti": "gerçek görüntüyü idealden ayıran iki şey, gürültü (SNR bütçesi) ve frekans hataları (katlanma, kimyasal kayma, distorsiyon); bir artefaktın suçlusunu bulduran genel sinyal denklemi.",
+   "steps": [
+    {
+     "id": 104,
+     "text": "Gürültü ve SNR bütçesi",
+     "kaynak": [
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      388
+     ]
+    },
+    {
+     "id": 105,
+     "text": "Frekans hatası, konum hatasıdır: katlanma, kimyasal kayma, distorsiyon",
+     "kaynak": [
+      392,
+      395,
+      396,
+      397,
+      398,
+      399
+     ]
+    },
+    {
+     "id": 106,
+     "text": "Genel sinyal denklemi: suçlu terimi bul",
+     "kaynak": [
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      480
+     ]
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "title": "Hızlı Görüntüleme: Echo Treni, EPI ve 3B",
+   "slug": "m25-hizli-goruntuleme",
+   "file": "modules/m25-hizli-goruntuleme.qmd",
+   "notebook": "notebooks/m25-hizli-goruntuleme.ipynb",
+   "step_range": [
+    107,
+    109
+   ],
+   "part": "P8",
+   "asama": "2 · hızlı görüntüleme",
+   "girdi": "tarama süresi $T = N_y\\times TR\\times\\text{NEX}$ (M22), SNR bütçesi ve Hz → piksel kuralı (M24).",
+   "cikti": "k-uzayını daha az uyarmayla ya da daha az satırla doldurmanın yolları ve bedelleri; tek uyarmada bütün k-uzayı (EPI) ve bir hacmi tek seferde kodlamak (3B).",
+   "steps": [
+    {
+     "id": 107,
+     "text": "k-uzayını hızlı doldurmak: echo treni, partial Fourier, paralel",
+     "kaynak": [
+      387,
+      393,
+      400,
+      401,
+      402,
+      403,
+      404,
+      405,
+      406,
+      407,
+      408,
+      410,
+      475
+     ]
+    },
+    {
+     "id": 108,
+     "text": "EPI: tek uyarmada bütün k-uzayı",
+     "kaynak": [
+      409,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419
+     ]
+    },
+    {
+     "id": 109,
+     "text": "3B: ikinci faz kodlama ve izotropik voksel",
+     "kaynak": [
+      420,
+      421,
+      422,
+      423,
+      424,
+      425
+     ]
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "title": "Cihazdan DICOM'a",
+   "slug": "m26-cihazdan-dicoma",
+   "file": "modules/m26-cihazdan-dicoma.qmd",
+   "notebook": "notebooks/m26-cihazdan-dicoma.ipynb",
+   "step_range": [
+    110,
+    112
+   ],
+   "part": "P8",
+   "asama": "3 · cihazdan DICOM'a",
+   "girdi": "şimdiye kadar matematiksel nesneler olan $B_0$, $B_1$, $\\mathbf G$, bobin ve ADC (P2–P5) ile tek kanallı ideal rekonstrüksiyon (M20).",
+   "cikti": "her nesnenin donanım karşılığı ve sınırı; çok kanallı ham veriden DICOM'a giden düzeltme sırası; dersin ileri konulara bağlanması.",
+   "steps": [
+    {
+     "id": 110,
+     "text": "Donanım: mıknatıs, gradient, RF ve alıcı zinciri",
+     "kaynak": [
+      426,
+      427,
+      428,
+      429,
+      430,
+      431,
+      432,
+      433,
+      434
+     ]
+    },
+    {
+     "id": 111,
+     "text": "Rekonstrüksiyon zinciri: ham veriden DICOM'a",
+     "kaynak": [
+      435,
+      436,
+      467,
+      468,
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      476,
+      477,
+      478,
+      479
+     ]
+    },
+    {
+     "id": 112,
+     "text": "Nereye gidilir",
+     "kaynak": []
+    }
+   ]
+  }
+ ]
+}

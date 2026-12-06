@@ -1,0 +1,220 @@
+---
+title: "M26 · Cihazdan DICOM'a"
+subtitle: "Adımlar 110–112 · Bölüm P8"
+---
+
+::: {.chain}
+<span>1 · görüntü kalitesi</span><i>→</i><span>2 · hızlı görüntüleme</span><i>→</i><span class="on">3 · cihazdan DICOM'a</span>
+:::
+
+**Girdi:** şimdiye kadar matematiksel nesneler olan $B_0$, $B_1$, $\mathbf G$, bobin ve ADC (P2–P5) ile tek kanallı ideal rekonstrüksiyon (M20). **Çıktı:** her nesnenin donanım karşılığı ve sınırı; çok kanallı ham veriden DICOM'a giden düzeltme sırası; dersin ileri konulara bağlanması.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">110</span> Donanım: mıknatıs, gradient, RF ve alıcı zinciri {#s110}
+
+Derste kullandığın her sembolün tarayıcıda bir karşılığı ve bir sınırı vardır:
+
+<svg viewBox="0 0 620 250" width="100%" style="max-width:620px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Tarayici kesiti: miknatis, shim, gradient, RF bobini, alici dizi, hasta">
+  <g font-size="12" fill="var(--ink)">
+    <circle cx="150.0" cy="128.0" r="112.0" fill="var(--l-kod)" fill-opacity=".22" stroke="var(--l-kod)" stroke-width="1"/>
+    <circle cx="150.0" cy="128.0" r="98.0" fill="var(--card)" fill-opacity="1" stroke="var(--l-kod)" stroke-width="1"/>
+    <circle cx="150.0" cy="128.0" r="95.0" fill="none" stroke="var(--l-fizik)" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="150.0" cy="128.0" r="90.0" fill="var(--l-mat)" fill-opacity=".3" stroke="var(--l-mat)" stroke-width="1"/>
+    <circle cx="150.0" cy="128.0" r="80.0" fill="var(--card)" fill-opacity="1" stroke="var(--l-mat)" stroke-width="1"/>
+    <circle cx="150.0" cy="128.0" r="76.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <circle cx="150.0" cy="128.0" r="70.0" fill="var(--card)" fill-opacity="1" stroke="var(--l-sim)" stroke-width="1"/>
+    <ellipse cx="150.0" cy="136.0" rx="48.0" ry="34.0" fill="var(--ink)" fill-opacity=".1" stroke="var(--muted)" stroke-width="1"/>
+    <ellipse cx="142.8" cy="100.8" rx="7.0" ry="3.5" fill="var(--l-fizik)" fill-opacity=".5" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <ellipse cx="157.2" cy="100.8" rx="7.0" ry="3.5" fill="var(--l-fizik)" fill-opacity=".5" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <ellipse cx="170.7" cy="105.1" rx="7.0" ry="3.5" fill="var(--l-fizik)" fill-opacity=".5" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <line x1="174.9" y1="26.0" x2="300.0" y2="22.0" stroke="var(--l-kod)" stroke-width="1"/>
+    <circle cx="174.9" cy="26.0" r="2.5" fill="var(--l-kod)"/>
+    <text x="306.0" y="26.0" font-size="10.5" fill="var(--l-kod)">mıknatıs: NbTi, 4.2 K, B₀ homojen (&lt; 1 ppm)</text>
+    <line x1="218.3" y1="62.0" x2="300.0" y2="58.0" stroke="var(--l-fizik)" stroke-width="1"/>
+    <circle cx="218.3" cy="62.0" r="2.5" fill="var(--l-fizik)"/>
+    <text x="306.0" y="62.0" font-size="10.5" fill="var(--l-fizik)">shim: pasif demir + aktif bobinler</text>
+    <line x1="229.5" y1="98.0" x2="300.0" y2="94.0" stroke="var(--l-mat)" stroke-width="1"/>
+    <circle cx="229.5" cy="98.0" r="2.5" fill="var(--l-mat)"/>
+    <text x="306.0" y="98.0" font-size="10.5" fill="var(--l-mat)">gradient bobinleri: G_x, G_y, G_z</text>
+    <line x1="222.8" y1="134.0" x2="300.0" y2="130.0" stroke="var(--l-sim)" stroke-width="1"/>
+    <circle cx="222.8" cy="134.0" r="2.5" fill="var(--l-sim)"/>
+    <text x="306.0" y="134.0" font-size="10.5" fill="var(--l-sim)">RF gövde bobini (verici, birdcage)</text>
+    <line x1="176.7" y1="105.1" x2="300.0" y2="166.0" stroke="var(--l-fizik)" stroke-width="1"/>
+    <circle cx="176.7" cy="105.1" r="2.5" fill="var(--l-fizik)"/>
+    <text x="306.0" y="170.0" font-size="10.5" fill="var(--l-fizik)">alıcı dizi: hastaya yakın küçük bobinler</text>
+    <line x1="180.0" y1="148.0" x2="300.0" y2="202.0" stroke="var(--ink)" stroke-width="1"/>
+    <circle cx="180.0" cy="148.0" r="2.5" fill="var(--ink)"/>
+    <text x="306.0" y="206.0" font-size="10.5" fill="var(--ink)">hasta</text>
+  </g>
+</svg>
+
+| sembol | donanım | ondan istenen | sınır |
+|---|---|---|---|
+| $B_0$ (M05) | süperiletken mıknatıs, 4.2 K | **aynılık**: 40 cm'lik kürede < 1 ppm (3 T'de 1 ppm = 128 Hz) | hasta alanı bozar: shim bobinleri düzeltir |
+| $\mathbf G$ (M16) | üç gradient bobini; üçü de $B_z$ üretir | doğrusallık, hız | 30–80 mT/m, 100–200 T/m/s; girdap akımları, sinir uyarımı |
+| $B_1$ verici (M08) | gövde bobini (birdcage) | her yerde aynı $B_1$, çünkü $\alpha = \gamma B_1\tau$ | ısınma: SAR ∝ $B_1^2 f_0^2$; 3 T'de 1.5 T'nin ≈ 4 katı |
+| alıcı (M13) | yüzeye yakın dizi bobin (8–64 eleman) | **yakınlık**: az gürültü, çok sinyal | derinlikte SNR düşer (M24, adım 104) |
+
+**Alıcı zinciri.** Bobin uçlarındaki ≈ 1 µV'luk sinyal ADC'ye kadar dört elemandan geçer; her birinin yeri bir nedene dayanır:
+
+① **Ön yükselteç (LNA)** bobinin dibindedir: zincirin gürültüsünü ilk eleman belirler; sinyal kabloya girmeden büyütülür.
+
+② **Mikser ve yerel osilatör** sinyali $f_0$'dan taban banda indirir (demodülasyon, M13, adım 057). Yerel osilatör ve verici aynı frekans kaynağından beslenir; yoksa ardışık TR'lerin satırları rastgele fazla toplanırdı.
+
+③ **Analog alçak geçiren süzgeç** ADC'den önce gelir: $\pm f_s/2$ dışındaki her şey örnekleme anında içeri katlanır ve sonradan ayrılamaz (M14, adım 061).
+
+④ **ADC** her Δt'de bir sayı verir (M14, adım 060). k-uzayı merkezi ile kenarı arasında $10^4$–$10^5$ kat fark olduğu için en az 16 bit gerekir.
+
+<svg viewBox="0 0 690 166" width="100%" style="max-width:690px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Alici zinciri: bobin, LNA, mikser ve LO, suzgec, ADC">
+  <defs><marker id="m33r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <rect x="12.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-fizik)" fill-opacity=".12" stroke="var(--l-fizik)"/>
+    <text x="59.0" y="47.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">bobin</text>
+    <text x="59.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">~1 µV</text>
+    <line x1="107.0" y1="50.0" x2="123.0" y2="50.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <rect x="124.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-fizik)" fill-opacity=".12" stroke="var(--l-fizik)"/>
+    <text x="171.0" y="47.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">LNA</text>
+    <text x="171.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">+25 dB, bobinde</text>
+    <line x1="219.0" y1="50.0" x2="235.0" y2="50.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <rect x="236.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="283.0" y="47.0" font-size="11" fill="var(--l-mat)" text-anchor="middle" font-weight="700">mikser</text>
+    <text x="283.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">× LO</text>
+    <line x1="331.0" y1="50.0" x2="347.0" y2="50.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <rect x="348.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="395.0" y="47.0" font-size="11" fill="var(--l-mat)" text-anchor="middle" font-weight="700">süzgeç</text>
+    <text x="395.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">±f_s/2, analog</text>
+    <line x1="443.0" y1="50.0" x2="459.0" y2="50.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <rect x="460.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="507.0" y="47.0" font-size="11" fill="var(--l-sim)" text-anchor="middle" font-weight="700">ADC</text>
+    <text x="507.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">≥ 16 bit</text>
+    <line x1="555.0" y1="50.0" x2="571.0" y2="50.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <rect x="572.0" y="26.0" width="94.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="619.0" y="47.0" font-size="11" fill="var(--l-sim)" text-anchor="middle" font-weight="700">sayısal I/Q</text>
+    <text x="619.0" y="62.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">→ k-uzayı</text>
+    <rect x="236.0" y="104.0" width="94.0" height="40.0" rx="6" fill="var(--l-kod)" fill-opacity=".12" stroke="var(--l-kod)"/>
+    <text x="283.0" y="121.0" font-size="11" fill="var(--l-kod)" text-anchor="middle" font-weight="700">LO = f₀</text>
+    <text x="283.0" y="136.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">sentezleyici</text>
+    <line x1="283.0" y1="103.0" x2="283.0" y2="77.0" stroke="var(--l-kod)" stroke-width="1.4" marker-end="url(#m33r)"/>
+    <line x1="332.0" y1="124.0" x2="370.0" y2="124.0" stroke="var(--l-kod)" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="376.0" y="120.0" font-size="10" fill="var(--l-kod)">aynı sentezleyici verici RF'i de üretir:</text>
+    <text x="376.0" y="134.0" font-size="10" fill="var(--l-kod)">faz bütün tarama boyunca tutarlı</text>
+    <text x="12.0" y="160.0" font-size="10" fill="var(--l-fizik)">analog</text>
+    <text x="460.0" y="160.0" font-size="10" fill="var(--l-sim)">sayısal</text>
+  </g>
+</svg>
+
+Aynı frekansta önce kilovatlık bir darbe gönderilip sonra mikrovoltluk bir yankı dinlendiği için verici ile alıcı arasında ≈ 180 dB yalıtım gerekir. Anahtarlamanın ölü zamanı (10–100 µs) yüzünden $T_2$'si çok kısa dokular (kortikal kemik) klasik sekanslarda siyah görünür.
+:::
+
+::: {.step}
+### <span class="stepno">111</span> Rekonstrüksiyon zinciri: ham veriden DICOM'a {#s111}
+
+M20'deki tek satır, $\hat\rho = \text{ifft2c}(S)$, gerçek cihazda bir zincirdir. İki fark vardır: veri çok kanallıdır ve donanım kusurları taşır.
+
+**Ham veri** üç eksenli kompleks bir dizidir: $\texttt{raw}[c,\ n_{pe},\ n_{ro}]$. Kanal ekseni ($c$) diğerlerine benzemez: onun boyunca Fourier dönüşümü alınmaz; aynı nesne $N_{bobin}$ kez, farklı bobin ağırlıklarıyla ölçülmüştür.
+
+**Sıra üç kurala dayanır:**
+
+- **K1 · Doğrusallık:** IFFT doğrusaldır. Doğrusal düzeltmeler iki yanında da yapılabilir; büyüklük alma gibi doğrusal olmayanlar en sona kalır.
+- **K2 · Yerellik:** k-uzayına özgü kusurlar (DC ofseti, satır fazı, gecikme) k-uzayında tek bir yerdedir; FFT onları bütün görüntüye yayar. Bu yüzden FFT'den **önce** düzeltilir (M24, adım 105).
+- **K3 · Varsayım zinciri:** her adım bir sonrakinin varsayımını kurar.
+
+<svg viewBox="0 0 690 142" width="100%" style="max-width:690px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Rekonstruksiyon zinciri: FFT den once k-uzayi, sonra goruntu uzayi">
+  <defs><marker id="m37p" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <rect x="8.0" y="22.0" width="320.0" height="92.0" rx="8" fill="var(--l-mat)" fill-opacity=".08" stroke="var(--l-mat)" stroke-width="1"/>
+    <rect x="420.0" y="22.0" width="262.0" height="92.0" rx="8" fill="var(--l-sim)" fill-opacity=".08" stroke="var(--l-sim)" stroke-width="1"/>
+    <text x="168.0" y="16.0" font-size="10.5" fill="var(--l-mat)" text-anchor="middle" font-weight="700">k-uzayında: FFT'den önce</text>
+    <text x="551.0" y="16.0" font-size="10.5" fill="var(--l-sim)" text-anchor="middle" font-weight="700">görüntü uzayında</text>
+    <rect x="16.0" y="44.0" width="70.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="51.0" y="65.0" fill="var(--l-mat)" text-anchor="middle" font-weight="700">1</text>
+    <text x="51.0" y="80.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">gecikme</text>
+    <line x1="87.0" y1="68.0" x2="93.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="94.0" y="44.0" width="70.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="129.0" y="65.0" fill="var(--l-mat)" text-anchor="middle" font-weight="700">2</text>
+    <text x="129.0" y="80.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">DC</text>
+    <line x1="165.0" y1="68.0" x2="171.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="172.0" y="44.0" width="70.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="207.0" y="65.0" fill="var(--l-mat)" text-anchor="middle" font-weight="700">3</text>
+    <text x="207.0" y="80.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">faz</text>
+    <line x1="243.0" y1="68.0" x2="249.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="250.0" y="44.0" width="70.0" height="48.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="285.0" y="65.0" fill="var(--l-mat)" text-anchor="middle" font-weight="700">4</text>
+    <text x="285.0" y="80.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">prewhiten</text>
+    <line x1="321.0" y1="68.0" x2="327.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="338.0" y="40.0" width="74.0" height="56.0" rx="6" fill="var(--ink)" fill-opacity=".12" stroke="var(--ink)"/>
+    <text x="375.0" y="65.0" fill="var(--ink)" text-anchor="middle" font-weight="700">5</text>
+    <text x="375.0" y="80.0" font-size="9" fill="var(--muted)" text-anchor="middle">kanal-kanal IFFT</text>
+    <line x1="413.0" y1="68.0" x2="427.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="428.0" y="44.0" width="58.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="457.0" y="65.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">6</text>
+    <text x="457.0" y="80.0" font-size="9" fill="var(--muted)" text-anchor="middle">paralel çöz</text>
+    <line x1="487.0" y1="68.0" x2="491.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="492.0" y="44.0" width="58.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="521.0" y="65.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">7</text>
+    <text x="521.0" y="80.0" font-size="9" fill="var(--muted)" text-anchor="middle">birleştir</text>
+    <line x1="551.0" y1="68.0" x2="555.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="556.0" y="44.0" width="58.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="585.0" y="65.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">8</text>
+    <text x="585.0" y="80.0" font-size="9" fill="var(--muted)" text-anchor="middle">bias</text>
+    <line x1="615.0" y1="68.0" x2="619.0" y2="68.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m37p)"/>
+    <rect x="620.0" y="44.0" width="58.0" height="48.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="649.0" y="65.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">9</text>
+    <text x="649.0" y="80.0" font-size="9" fill="var(--muted)" text-anchor="middle">|I|, DICOM</text>
+    <text x="168.0" y="134.0" font-size="10" fill="var(--muted)" text-anchor="middle">doğrusal düzeltmeler + k'da yerel kusurlar</text>
+    <text x="551.0" y="134.0" font-size="10" fill="var(--muted)" text-anchor="middle">doğrusal olmayanlar (SoS, |·|) en sonda</text>
+  </g>
+</svg>
+
+| # | adım | atlanırsa |
+|---|---|---|
+| 1 | gecikme düzeltmesi | EPI'de hayalet |
+| 2 | DC ofsetini kaldırma | merkezde parlak nokta |
+| 3 | satır fazı düzeltmesi | N/2 hayaleti (M25, adım 108) |
+| 4 | kanal gürültülerini eşitleme (prewhitening) | SNR kaybı |
+| 5 | kanal kanal ters FFT | — |
+| 6 | paralel çözüm (varsa) | katlanma kalır (M25, adım 107) |
+| 7 | bobin birleştirme | — |
+| 8 | yoğunluk (gölge) düzeltmesi | bobine yakın taraf parlak |
+| 9 | büyüklük, ölçek, DICOM | geri dönülmez |
+
+- **Birleştirme:** en basiti kanal görüntülerinin kareler toplamının köküdür (SoS); faz hizalı olmadığı için k-uzaylarını önce toplamak yıkıcı girişimle delikler açar. Bobin hassasiyetleri biliniyorsa ağırlıklı toplam gölgeyi de düzeltir.
+- **Büyüklük ve DICOM:** son adım fazı bilerek atar; görüntü 12–16 bitlik tamsayılara çevrilip TR, TE, α ve piksel ölçeğiyle birlikte DICOM'a yazılır (Akış, [7. aşama](../akis.qmd#a7)). 32 kanallı ham veri DICOM'un 128 katıdır; arşivlenen DICOM'dur. Faz ise atılmadan kullanılırsa kendi başına bir ölçümdür: alan haritası, akış hızı, su–yağ ayrımı.
+
+<div class="mrsim" data-sim="pipeline" data-params='{"N":64,"sigma":0.05,"dc":3,"phi0":40,"phiE":25}'></div>
+
+*Dene:* Bütün adımları kapat, sonra soldan sağa tek tek aç; her açılışta hangi artefaktın kaybolduğunu ve SNR'ı not et. DC kapalı → merkezde nokta; faz düzeltme kapalı → N/2 hayaleti; prewhitening kapalı → SNR düşer; birleştirme kapalı → sağ taraf karanlık; yoğunluk düzeltmesi kapalı → kenarlar parlak.
+:::
+
+::: {.step}
+### <span class="stepno">112</span> Nereye gidilir {#s112}
+
+Bu ders protondan T1-ağırlıklı görüntüye tek bir nedensellik zinciri kurdu ([Akış](../akis.qmd)). İleri konuların hiçbiri yeni bir fizik getirmez; her biri şu iki denklemden birinin bir tarafını değiştirir:
+
+$$S(\mathbf k) = \int C\,\rho_w\,e^{-i2\pi\mathbf k\cdot\mathbf r}\,d\mathbf r,\qquad \rho_w = \rho\,f(T_1, T_2;\ TR, TE, \alpha)$$
+
+Üç soru: **nasıl örnekleriz**, **nasıl tersine çeviririz**, **$f$ neyi kodlar**?
+
+| ileri konu | bir cümlede | değiştirdiği taraf |
+|---|---|---|
+| paralel görüntüleme, sıkıştırılmış algılama | daha az örnek, bobin ya da seyreklik bilgisiyle çözmek | örnekleme + çözme |
+| difüzyon (DWI, DTI) | güçlü gradient çiftiyle su hareketini faza çevirmek: $S = S_0e^{-bD}$ | $f$ |
+| fMRI (BOLD) | sinir etkinliği → oksijenlenme → $T_2^*$ → GRE-EPI'de %1–3 değişim | $f$ |
+| nicel MR | ağırlıklı görüntü yerine $T_1$, $T_2$ haritası | $f$ + çözme |
+| MR spektroskopi | gradientsiz tek voksel FID'inin spektrumu: metabolitler | örnekleme |
+| derin öğrenmeyle rekonstrüksiyon | fizik modelini koruyup öğrenilmiş bir düzenlileştirici eklemek | çözme |
+
+Dersin bütün etkileşimli bileşenleri [Simülasyon Laboratuvarı](../simulations.qmd) sayfasında bir aradadır. Zinciri elinde tuttuğun sürece her yeni yöntemi bu üç sorudan biriyle yerine oturtabilirsin.
+:::
+
+**P8'in ve dersin çıktısı:** ideal T1w zincirine gerçek bir cihazın eklediği her şey (gürültü, frekans hataları, hızlandırma, donanım, çok kanallı rekonstrüksiyon) tek bir sinyal denkleminin terimleri olarak yerine oturur.
+
+## Modül kontrol listesi
+
+- [ ] $B_0$, $\mathbf G$, $B_1$ ve alıcı bobinin donanım karşılığını, ondan istenen özelliği ve sınırını söyleyebilirim.
+- [ ] Alıcı zincirini (LNA, mikser, analog süzgeç, ADC) sırasıyla çizip her elemanın neden orada olduğunu açıklayabilirim.
+- [ ] Rekonstrüksiyon sırasını doğrusallık, yerellik ve varsayım zinciri kurallarıyla gerekçelendirebilirim.
+- [ ] Büyüklük almanın neyi attığını ve ham veri ile DICOM farkını açıklayabilirim.
+- [ ] Bir ileri konuyu "örnekleme, çözme ya da $f$" sorusuyla bu derse bağlayabilirim.

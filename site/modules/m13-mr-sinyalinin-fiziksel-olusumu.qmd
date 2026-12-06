@@ -1,0 +1,265 @@
+---
+title: "M13 · MR Sinyalinin Fiziksel Oluşumu"
+subtitle: "Adımlar 055–059 · Bölüm P4"
+---
+
+::: {.chain}
+<span class="on">1 · sinyali al: bobin → I + iQ</span><i>→</i><span>2 · sayıya çevir: ADC</span><i>→</i><span>3 · echo: kaybı geri topla</span>
+:::
+
+**Girdi:** dönen ve sönen dik pay $M_{xy}(t)$ (P3'ün çıktısı). **Çıktı:** ADC'ye giren kompleks, gürültülü analog sinyal $s(t) = I(t) + iQ(t)$.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">055</span> Bobin: dönen dik pay gerilim üretir {#s055}
+
+**Nereden geliyoruz.** P3 bize dik payın zaman içinde nasıl döndüğünü ve söndüğünü verdi: $M_{xy}(t)$. Ama bu, vokselin içindeki bir okun hareketidir; bilgisayarın işleyebileceği bir sayı dizisi değildir.
+
+**Sorun.** $M_{xy}(t)$'yi doğrudan ölçemeyiz. Elimizde yalnız bir bobin ve bir bilgisayar var. Bobinden bilgisayara giden yolu kurmamız gerekiyor.
+
+**Fikir: sinyal zinciri.** Dik payı beş küçük adımda bilgisayara taşırız. Her adımın çıktısı bir sonrakinin girdisidir; zincirin tamamı 059'un sonunda şekille gösterilmiştir.
+
+**Birinci halka: bobin.** M08'deki RF bobinini bu kez **dinleyici** olarak kullanırız.
+
+- **Faraday yasası:** bobinden geçen manyetik akı $\Phi$ değişirse bobinin uçlarında gerilim oluşur: $\mathcal E = -\,d\Phi/dt$. Sabit alan gerilim üretmez; 3 T'lik B₀ bobinde hiçbir şey yapmaz.
+- **Bobin dik yöne bakmalıdır:** bobin, M'nin kendi ekseni üzerindeki payını görür. Ekseni x yönünde olan bobin $M_x = |M_{xy}|\cos(\omega_0 t)$'yi görür. Ekseni z olan bir bobin yalnız yavaş değişen $M_z$'yi görürdü: sinyal olmazdı.
+- **Gerilim ω₀ ile büyür:** türev, dönme hızını öne çıkarır:
+
+$$\Phi \propto |M_{xy}|\cos(\omega_0 t)\quad\Rightarrow\quad \mathcal E \propto \omega_0\,|M_{xy}|\,\sin(\omega_0 t)$$
+
+Zarfın sönmesinden gelen pay ($1/T_2^* \approx 10^2$ s⁻¹), dönmeden gelenin ($\omega_0 \approx 10^9$ rad/s) yanında ihmal edilir. M çok küçüktür (M05), ama saniyede 10⁸ tur döndüğü için ölçülebilir mikrovoltlar çıkar.
+
+- **Aynı bobin, iki iş:** darbe sırasında verici (B₁), sonra alıcı. Darbe sırasında alıcı bir anahtarla (T/R) korunur; bu yüzden FID'in ilk mikrosaniyeleri ölçülemez.
+
+<svg viewBox="0 0 640 216" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Donen dik pay bobinde akiyi degistirir, turev gerilimi uretir">
+  <defs><marker id="m13a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="120.0" y="20.0" text-anchor="middle" font-weight="700">dik düzlem, üstten bakış</text>
+    <circle cx="120" cy="112" r="66" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <line x1="44.0" y1="112.0" x2="192.0" y2="112.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <line x1="120.0" y1="188.0" x2="120.0" y2="36.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="190.0" y="106.0" font-size="11" fill="var(--muted)">x</text>
+    <text x="126.0" y="36.0" font-size="11" fill="var(--muted)">y</text>
+    <line x1="120.0" y1="112.0" x2="174.1" y2="74.1" stroke="var(--l-sim)" stroke-width="3.2" marker-end="url(#m13a)"/>
+    <text x="124.0" y="70.0" fill="var(--l-sim)" font-weight="700">M_xy</text>
+    <path d="M144.1,37.8 A78,78 0 0 1 178.0,59.8" fill="none" stroke="var(--l-sim)" stroke-width="1.6" marker-end="url(#m13a)"/>
+    <text x="120.0" y="206.0" font-size="11" fill="var(--muted)" text-anchor="middle">ω₀ ile döner</text>
+    <ellipse cx="216" cy="112" rx="9" ry="34" fill="none" stroke="var(--l-mat)" stroke-width="3"/>
+    <text x="216.0" y="164.0" font-size="11" fill="var(--l-mat)" text-anchor="middle" font-weight="700">bobin</text>
+    <text x="216.0" y="178.0" font-size="10.5" fill="var(--l-mat)" text-anchor="middle">(ekseni x)</text>
+    <text x="300.0" y="28.0" fill="var(--muted)">bobinden geçen akı Φ ∝ M_x</text>
+    <line x1="300.0" y1="70.0" x2="620.0" y2="70.0" stroke="var(--line)" stroke-width="1"/>
+    <polyline points="300.0,40.0 300.8,40.2 301.6,40.5 302.4,40.9 303.2,41.5 304.0,42.3 304.8,43.1 305.6,44.1 306.4,45.3 307.2,46.5 308.0,47.9 308.8,49.3 309.6,50.9 310.4,52.5 311.2,54.2 312.0,56.0 312.8,57.8 313.6,59.7 314.4,61.6 315.2,63.6 316.0,65.6 316.8,67.6 317.6,69.6 318.4,71.5 319.2,73.5 320.0,75.4 320.8,77.3 321.6,79.2 322.4,81.0 323.2,82.7 324.0,84.3 324.8,85.9 325.6,87.4 326.4,88.8 327.2,90.0 328.0,91.2 328.8,92.3 329.6,93.2 330.4,94.0 331.2,94.7 332.0,95.3 332.8,95.7 333.6,96.1 334.4,96.2 335.2,96.3 336.0,96.2 336.8,96.0 337.6,95.6 338.4,95.2 339.2,94.6 340.0,93.9 340.8,93.0 341.6,92.1 342.4,91.1 343.2,89.9 344.0,88.7 344.8,87.4 345.6,86.0 346.4,84.5 347.2,83.0 348.0,81.4 348.8,79.7 349.6,78.1 350.4,76.4 351.2,74.6 352.0,72.9 352.8,71.2 353.6,69.4 354.4,67.7 355.2,66.0 356.0,64.3 356.8,62.7 357.6,61.1 358.4,59.6 359.2,58.1 360.0,56.7 360.8,55.4 361.6,54.1 362.4,53.0 363.2,51.9 364.0,50.9 364.8,50.0 365.6,49.3 366.4,48.6 367.2,48.1 368.0,47.6 368.8,47.3 369.6,47.1 370.4,47.0 371.2,47.0 372.0,47.2 372.8,47.4 373.6,47.8 374.4,48.3 375.2,48.8 376.0,49.5 376.8,50.3 377.6,51.2 378.4,52.1 379.2,53.2 380.0,54.3 380.8,55.5 381.6,56.7 382.4,58.1 383.2,59.4 384.0,60.8 384.8,62.3 385.6,63.8 386.4,65.3 387.2,66.8 388.0,68.3 388.8,69.8 389.6,71.3 390.4,72.8 391.2,74.3 392.0,75.8 392.8,77.2 393.6,78.5 394.4,79.9 395.2,81.1 396.0,82.3 396.8,83.4 397.6,84.5 398.4,85.5 399.2,86.3 400.0,87.1 400.8,87.9 401.6,88.5 402.4,89.0 403.2,89.4 404.0,89.8 404.8,90.0 405.6,90.1 406.4,90.1 407.2,90.0 408.0,89.9 408.8,89.6 409.6,89.2 410.4,88.8 411.2,88.2 412.0,87.6 412.8,86.8 413.6,86.0 414.4,85.1 415.2,84.2 416.0,83.2 416.8,82.1 417.6,81.0 418.4,79.8 419.2,78.6 420.0,77.3 420.8,76.0 421.6,74.7 422.4,73.4 423.2,72.1 424.0,70.7 424.8,69.4 425.6,68.1 426.4,66.8 427.2,65.5 428.0,64.3 428.8,63.1 429.6,61.9 430.4,60.8 431.2,59.7 432.0,58.7 432.8,57.7 433.6,56.8 434.4,56.0 435.2,55.3 436.0,54.6 436.8,54.1 437.6,53.6 438.4,53.2 439.2,52.8 440.0,52.6 440.8,52.4 441.6,52.4 442.4,52.4 443.2,52.5 444.0,52.7 444.8,53.0 445.6,53.4 446.4,53.8 447.2,54.4 448.0,55.0 448.8,55.6 449.6,56.4 450.4,57.2 451.2,58.1 452.0,59.0 452.8,60.0 453.6,61.0 454.4,62.0 455.2,63.1 456.0,64.2 456.8,65.4 457.6,66.5 458.4,67.7 459.2,68.8 460.0,70.0 460.8,71.2 461.6,72.3 462.4,73.4 463.2,74.5 464.0,75.6 464.8,76.7 465.6,77.7 466.4,78.6 467.2,79.5 468.0,80.4 468.8,81.2 469.6,81.9 470.4,82.6 471.2,83.2 472.0,83.7 472.8,84.2 473.6,84.6 474.4,84.9 475.2,85.2 476.0,85.3 476.8,85.4 477.6,85.4 478.4,85.3 479.2,85.2 480.0,85.0 480.8,84.7 481.6,84.3 482.4,83.9 483.2,83.4 484.0,82.8 484.8,82.2 485.6,81.5 486.4,80.8 487.2,80.0 488.0,79.2 488.8,78.3 489.6,77.4 490.4,76.5 491.2,75.5 492.0,74.5 492.8,73.5 493.6,72.5 494.4,71.5 495.2,70.5 496.0,69.4 496.8,68.4 497.6,67.4 498.4,66.5 499.2,65.5 500.0,64.6 500.8,63.7 501.6,62.8 502.4,62.0 503.2,61.2 504.0,60.5 504.8,59.9 505.6,59.2 506.4,58.7 507.2,58.2 508.0,57.7 508.8,57.4 509.6,57.1 510.4,56.8 511.2,56.7 512.0,56.5 512.8,56.5 513.6,56.5 514.4,56.6 515.2,56.8 516.0,57.0 516.8,57.3 517.6,57.7 518.4,58.1 519.2,58.5 520.0,59.1 520.8,59.6 521.6,60.3 522.4,60.9 523.2,61.6 524.0,62.4 524.8,63.2 525.6,64.0 526.4,64.8 527.2,65.7 528.0,66.5 528.8,67.4 529.6,68.3 530.4,69.2 531.2,70.1 532.0,71.0 532.8,71.9 533.6,72.7 534.4,73.6 535.2,74.4 536.0,75.2 536.8,75.9 537.6,76.7 538.4,77.4 539.2,78.0 540.0,78.6 540.8,79.2 541.6,79.7 542.4,80.2 543.2,80.6 544.0,80.9 544.8,81.2 545.6,81.4 546.4,81.6 547.2,81.7 548.0,81.8 548.8,81.8 549.6,81.7 550.4,81.6 551.2,81.5 552.0,81.2 552.8,80.9 553.6,80.6 554.4,80.2 555.2,79.8 556.0,79.3 556.8,78.8 557.6,78.2 558.4,77.6 559.2,77.0 560.0,76.3 560.8,75.6 561.6,74.9 562.4,74.1 563.2,73.4 564.0,72.6 564.8,71.8 565.6,71.0 566.4,70.3 567.2,69.5 568.0,68.7 568.8,67.9 569.6,67.2 570.4,66.5 571.2,65.8 572.0,65.1 572.8,64.4 573.6,63.8 574.4,63.2 575.2,62.7 576.0,62.2 576.8,61.7 577.6,61.3 578.4,60.9 579.2,60.6 580.0,60.3 580.8,60.1 581.6,59.9 582.4,59.8 583.2,59.7 584.0,59.7 584.8,59.7 585.6,59.8 586.4,59.9 587.2,60.1 588.0,60.3 588.8,60.6 589.6,60.9 590.4,61.3 591.2,61.7 592.0,62.1 592.8,62.6 593.6,63.1 594.4,63.7 595.2,64.2 596.0,64.8 596.8,65.5 597.6,66.1 598.4,66.8 599.2,67.4 600.0,68.1 600.8,68.8 601.6,69.5 602.4,70.2 603.2,70.8 604.0,71.5 604.8,72.2 605.6,72.8 606.4,73.4 607.2,74.0 608.0,74.6 608.8,75.2 609.6,75.7 610.4,76.2 611.2,76.7 612.0,77.1 612.8,77.5 613.6,77.8 614.4,78.1 615.2,78.4 616.0,78.6 616.8,78.8 617.6,78.9 618.4,79.0 619.2,79.0 620.0,79.0" fill="none" stroke="var(--muted)" stroke-width="1.8"/>
+    <text x="300.0" y="124.0" fill="var(--l-fizik)" font-weight="700">gerilim ℰ = −dΦ/dt: ω₀ ile çarpılmış, 90° kayık</text>
+    <line x1="300.0" y1="165.0" x2="620.0" y2="165.0" stroke="var(--line)" stroke-width="1"/>
+    <polyline points="300.0,165.0 300.8,162.9 301.6,160.8 302.4,158.7 303.2,156.7 304.0,154.8 304.8,152.9 305.6,151.1 306.4,149.3 307.2,147.7 308.0,146.1 308.8,144.6 309.6,143.3 310.4,142.1 311.2,141.0 312.0,140.0 312.8,139.1 313.6,138.4 314.4,137.8 315.2,137.4 316.0,137.1 316.8,136.9 317.6,136.9 318.4,137.0 319.2,137.3 320.0,137.7 320.8,138.2 321.6,138.9 322.4,139.7 323.2,140.6 324.0,141.6 324.8,142.8 325.6,144.0 326.4,145.3 327.2,146.8 328.0,148.3 328.8,149.9 329.6,151.5 330.4,153.2 331.2,155.0 332.0,156.8 332.8,158.6 333.6,160.5 334.4,162.3 335.2,164.2 336.0,166.0 336.8,167.9 337.6,169.7 338.4,171.5 339.2,173.2 340.0,174.9 340.8,176.5 341.6,178.1 342.4,179.5 343.2,181.0 344.0,182.3 344.8,183.5 345.6,184.6 346.4,185.6 347.2,186.5 348.0,187.3 348.8,188.0 349.6,188.6 350.4,189.0 351.2,189.3 352.0,189.5 352.8,189.6 353.6,189.5 354.4,189.4 355.2,189.1 356.0,188.6 356.8,188.1 357.6,187.5 358.4,186.7 359.2,185.9 360.0,184.9 360.8,183.9 361.6,182.7 362.4,181.5 363.2,180.2 364.0,178.9 364.8,177.5 365.6,176.0 366.4,174.5 367.2,172.9 368.0,171.3 368.8,169.7 369.6,168.1 370.4,166.4 371.2,164.8 372.0,163.2 372.8,161.6 373.6,160.0 374.4,158.5 375.2,157.0 376.0,155.6 376.8,154.2 377.6,152.8 378.4,151.6 379.2,150.4 380.0,149.3 380.8,148.3 381.6,147.3 382.4,146.5 383.2,145.8 384.0,145.1 384.8,144.6 385.6,144.1 386.4,143.8 387.2,143.6 388.0,143.5 388.8,143.5 389.6,143.6 390.4,143.8 391.2,144.1 392.0,144.6 392.8,145.1 393.6,145.7 394.4,146.4 395.2,147.2 396.0,148.1 396.8,149.0 397.6,150.1 398.4,151.2 399.2,152.3 400.0,153.5 400.8,154.8 401.6,156.1 402.4,157.5 403.2,158.9 404.0,160.3 404.8,161.7 405.6,163.1 406.4,164.5 407.2,165.9 408.0,167.4 408.8,168.7 409.6,170.1 410.4,171.4 411.2,172.7 412.0,173.9 412.8,175.1 413.6,176.3 414.4,177.3 415.2,178.3 416.0,179.3 416.8,180.1 417.6,180.9 418.4,181.6 419.2,182.2 420.0,182.7 420.8,183.1 421.6,183.4 422.4,183.6 423.2,183.8 424.0,183.8 424.8,183.8 425.6,183.6 426.4,183.4 427.2,183.1 428.0,182.7 428.8,182.2 429.6,181.6 430.4,180.9 431.2,180.2 432.0,179.4 432.8,178.5 433.6,177.5 434.4,176.6 435.2,175.5 436.0,174.4 436.8,173.3 437.6,172.1 438.4,170.9 439.2,169.7 440.0,168.5 440.8,167.2 441.6,166.0 442.4,164.7 443.2,163.5 444.0,162.3 444.8,161.1 445.6,159.9 446.4,158.7 447.2,157.6 448.0,156.6 448.8,155.6 449.6,154.6 450.4,153.7 451.2,152.9 452.0,152.1 452.8,151.4 453.6,150.8 454.4,150.2 455.2,149.7 456.0,149.3 456.8,149.0 457.6,148.8 458.4,148.6 459.2,148.5 460.0,148.5 460.8,148.6 461.6,148.8 462.4,149.0 463.2,149.4 464.0,149.8 464.8,150.3 465.6,150.8 466.4,151.4 467.2,152.1 468.0,152.9 468.8,153.6 469.6,154.5 470.4,155.4 471.2,156.3 472.0,157.3 472.8,158.3 473.6,159.4 474.4,160.4 475.2,161.5 476.0,162.6 476.8,163.7 477.6,164.8 478.4,165.8 479.2,166.9 480.0,168.0 480.8,169.0 481.6,170.0 482.4,171.0 483.2,172.0 484.0,172.9 484.8,173.7 485.6,174.5 486.4,175.3 487.2,176.0 488.0,176.6 488.8,177.2 489.6,177.7 490.4,178.2 491.2,178.6 492.0,178.9 492.8,179.1 493.6,179.3 494.4,179.4 495.2,179.4 496.0,179.4 496.8,179.3 497.6,179.1 498.4,178.8 499.2,178.5 500.0,178.1 500.8,177.6 501.6,177.1 502.4,176.6 503.2,175.9 504.0,175.3 504.8,174.5 505.6,173.8 506.4,173.0 507.2,172.1 508.0,171.2 508.8,170.3 509.6,169.4 510.4,168.5 511.2,167.5 512.0,166.6 512.8,165.6 513.6,164.7 514.4,163.7 515.2,162.8 516.0,161.9 516.8,161.0 517.6,160.1 518.4,159.3 519.2,158.5 520.0,157.7 520.8,157.0 521.6,156.3 522.4,155.6 523.2,155.1 524.0,154.5 524.8,154.0 525.6,153.6 526.4,153.3 527.2,153.0 528.0,152.7 528.8,152.5 529.6,152.4 530.4,152.4 531.2,152.4 532.0,152.5 532.8,152.6 533.6,152.8 534.4,153.1 535.2,153.4 536.0,153.8 536.8,154.2 537.6,154.7 538.4,155.2 539.2,155.8 540.0,156.4 540.8,157.0 541.6,157.7 542.4,158.4 543.2,159.2 544.0,160.0 544.8,160.8 545.6,161.6 546.4,162.4 547.2,163.2 548.0,164.1 548.8,164.9 549.6,165.7 550.4,166.6 551.2,167.4 552.0,168.2 552.8,168.9 553.6,169.7 554.4,170.4 555.2,171.1 556.0,171.8 556.8,172.4 557.6,172.9 558.4,173.5 559.2,174.0 560.0,174.4 560.8,174.8 561.6,175.1 562.4,175.4 563.2,175.7 564.0,175.8 564.8,176.0 565.6,176.0 566.4,176.0 567.2,176.0 568.0,175.9 568.8,175.8 569.6,175.6 570.4,175.3 571.2,175.0 572.0,174.6 572.8,174.2 573.6,173.8 574.4,173.3 575.2,172.8 576.0,172.2 576.8,171.6 577.6,171.0 578.4,170.4 579.2,169.7 580.0,169.0 580.8,168.3 581.6,167.6 582.4,166.9 583.2,166.1 584.0,165.4 584.8,164.7 585.6,164.0 586.4,163.2 587.2,162.5 588.0,161.9 588.8,161.2 589.6,160.5 590.4,159.9 591.2,159.3 592.0,158.8 592.8,158.3 593.6,157.8 594.4,157.3 595.2,156.9 596.0,156.6 596.8,156.3 597.6,156.0 598.4,155.8 599.2,155.6 600.0,155.4 600.8,155.4 601.6,155.3 602.4,155.3 603.2,155.4 604.0,155.5 604.8,155.7 605.6,155.9 606.4,156.1 607.2,156.4 608.0,156.8 608.8,157.1 609.6,157.5 610.4,158.0 611.2,158.4 612.0,159.0 612.8,159.5 613.6,160.0 614.4,160.6 615.2,161.2 616.0,161.8 616.8,162.4 617.6,163.1 618.4,163.7 619.2,164.4 620.0,165.0" fill="none" stroke="var(--l-fizik)" stroke-width="2.4"/>
+    <text x="620.0" y="212.0" font-size="11" fill="var(--muted)" text-anchor="end">t →</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">056</span> Sinyal ne kadar büyük? {#s056}
+
+**Girdi:** bobindeki gerilim $\mathcal E(t)$ (adım 055). **Çıktı:** o gerilimin genliği $A$: sinyalin ne kadar büyük olduğu ve neye bağlı olduğu.
+
+Sinyalin genliği, zincirin halkalarının çarpımıdır:
+
+$$A\ \propto\ \underbrace{\omega_0}_{\text{Faraday}}\cdot\underbrace{B_1^-}_{\text{bobin duyarlılığı}}\cdot\underbrace{\rho\,V\,M_0}_{\text{voksel}}\cdot\underbrace{\sin\alpha}_{\text{darbe}}$$
+
+- $\omega_0 \propto B_0$ ve $M_0 \propto B_0$ (M05): **sinyal $B_0^2$ ile büyür.** 1.5 T'den 3 T'ye geçmek sinyali 4 katına çıkarır; gürültü de büyüdüğü için kazanç SNR'da yaklaşık 2 kattır (adım 059).
+- $\sin\alpha$: 90° en büyük sinyali verir (M08).
+- $\rho V$: vokseldeki proton sayısı. Voksel hacmi iki katına çıkarsa sinyal de iki katına çıkar.
+- **Bobin duyarlılığı $B_1^-$:** bobinin bir noktayı ne kadar iyi duyduğu, o bobinden 1 A geçtiğinde o noktada oluşan alana eşittir (karşılıklılık, *reciprocity*). Yüzey bobini yakını iyi, derini zayıf duyar; hacim bobini her yeri eşit ama daha zayıf duyar.
+
+Bobin, gördüğü bütün hacmin ağırlıklı **toplamını** ölçer. Sinyalin hangi noktadan geldiği bilgisi yoktur; bu iş gradientlerindir (P5).
+
+<svg viewBox="0 0 600 180" width="100%" style="max-width:600px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Yuzey bobini yakini iyi duyar, hacim bobini her yeri esit duyar">
+  <g font-size="12" fill="var(--ink)">
+    <defs><clipPath id="m13clip"><rect x="20" y="30" width="260" height="140"/></clipPath></defs>
+    <text x="150.0" y="20.0" text-anchor="middle" font-weight="700">yüzey bobini</text>
+    <rect x="20" y="30" width="260" height="140" fill="none" stroke="var(--line)"/>
+    <g clip-path="url(#m13clip)"><circle cx="150" cy="170" r="115" fill="var(--l-mat)" fill-opacity="0.07"/><circle cx="150" cy="170" r="80" fill="var(--l-mat)" fill-opacity="0.16"/><circle cx="150" cy="170" r="50" fill="var(--l-mat)" fill-opacity="0.3"/><circle cx="150" cy="170" r="25" fill="var(--l-mat)" fill-opacity="0.5"/></g>
+    <rect x="105" y="164" width="90" height="7" fill="var(--l-mat)"/>
+    <text x="150.0" y="52.0" font-size="11" fill="var(--muted)" text-anchor="middle">derin: zayıf duyar</text>
+    <text x="150.0" y="156.0" font-size="11" text-anchor="middle" font-weight="700">yakın: güçlü</text>
+    <text x="450.0" y="20.0" text-anchor="middle" font-weight="700">hacim bobini</text>
+    <rect x="320" y="30" width="260" height="140" fill="var(--l-mat)" fill-opacity=".16" stroke="var(--line)"/>
+    <ellipse cx="450" cy="100" rx="122" ry="62" fill="none" stroke="var(--l-mat)" stroke-width="3"/>
+    <text x="450.0" y="98.0" font-size="11" text-anchor="middle">her yer eşit,</text>
+    <text x="450.0" y="113.0" font-size="11" text-anchor="middle">ama daha zayıf</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">057</span> Taşıyıcıyı kaldır: demodülasyon {#s057}
+
+**Girdi:** 128 MHz'de salınan gerilim, genliği $A$ (adım 055–056). **Çıktı:** taşıyıcısı kaldırılmış, yavaş değişen sinyal.
+
+Bobin gerilimi 128 MHz'de salınır. İlginç olan her şey (sönme, Hz–kHz düzeyindeki frekans farkları) bu taşıyıcının üstündeki yavaş değişimdir (M06: taşıyıcı ve zarf).
+
+Alıcı, gerilimi RF ile aynı frekanstaki bir **referansla çarpar**. Çarpım iki frekans üretir: **fark** ($\Delta f$, Hz–kHz) ve **toplam** (≈ 256 MHz). Alçak geçiren bir süzgeç toplamı atar, fark kalır:
+
+$$\cos(\omega_0 t)\cdot\cos(\omega_{ref}\,t) = \tfrac12\cos\bigl((\omega_{ref}-\omega_0)\,t\bigr) + \tfrac12\cos\bigl((\omega_{ref}+\omega_0)\,t\bigr)$$
+
+Bu, M06'daki **dönen çerçevenin** devredeki karşılığıdır. Demodüle sinyal, referansla birlikte dönen bir gözlemcinin gördüğü $M_{x'} + iM_{y'}$'dir. Spin tam rezonanstaysa yalnız sönen zarf kalır; frekans farkı varsa yavaş bir dönme ($e^{i\Delta\omega t}$) eklenir.
+
+<svg viewBox="0 0 640 222" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Demodulasyon: tasiyici frekansindaki sinyal sifira yakin kaydirilir, toplam frekans suzulur">
+  <defs><marker id="m13d" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="40.0" y="20.0" font-weight="700">bobin gerilimi: sinyal 128 MHz'lik taşıyıcının etrafında</text>
+    <line x1="40.0" y1="90.0" x2="612.0" y2="90.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m13d)"/>
+    <text x="620.0" y="94.0" font-size="11" fill="var(--muted)">f</text>
+    <line x1="90.0" y1="90.0" x2="90.0" y2="95.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="90.0" y="106.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">0</text>
+    <polyline points="420.0,89.2 420.8,89.2 421.7,89.2 422.5,89.1 423.3,89.1 424.2,89.1 425.0,89.0 425.8,89.0 426.7,89.0 427.5,88.9 428.3,88.9 429.2,88.8 430.0,88.8 430.8,88.7 431.7,88.7 432.5,88.6 433.3,88.6 434.2,88.5 435.0,88.4 435.8,88.4 436.7,88.3 437.5,88.2 438.3,88.1 439.2,88.0 440.0,87.9 440.8,87.8 441.7,87.6 442.5,87.5 443.3,87.3 444.2,87.2 445.0,87.0 445.8,86.8 446.7,86.6 447.5,86.3 448.3,86.1 449.2,85.8 450.0,85.5 450.8,85.1 451.7,84.7 452.5,84.2 453.3,83.7 454.2,83.1 455.0,82.4 455.8,81.6 456.7,80.7 457.5,79.7 458.3,78.5 459.2,77.1 460.0,75.4 460.8,73.5 461.7,71.2 462.5,68.5 463.3,65.4 464.2,61.7 465.0,57.5 465.8,52.9 466.7,48.0 467.5,43.1 468.3,38.9 469.2,36.0 470.0,35.0 470.8,36.0 471.7,38.9 472.5,43.1 473.3,48.0 474.2,52.9 475.0,57.5 475.8,61.7 476.7,65.4 477.5,68.5 478.3,71.2 479.2,73.5 480.0,75.4 480.8,77.1 481.7,78.5 482.5,79.7 483.3,80.7 484.2,81.6 485.0,82.4 485.8,83.1 486.7,83.7 487.5,84.2 488.3,84.7 489.2,85.1 490.0,85.5 490.8,85.8 491.7,86.1 492.5,86.3 493.3,86.6 494.2,86.8 495.0,87.0 495.8,87.2 496.7,87.3 497.5,87.5 498.3,87.6 499.2,87.8 500.0,87.9 500.8,88.0 501.7,88.1 502.5,88.2 503.3,88.3 504.2,88.4 505.0,88.4 505.8,88.5 506.7,88.6 507.5,88.6 508.3,88.7 509.2,88.7 510.0,88.8 510.8,88.8 511.7,88.9 512.5,88.9 513.3,89.0 514.2,89.0 515.0,89.0 515.8,89.1 516.7,89.1 517.5,89.1 518.3,89.2 519.2,89.2 520.0,89.2" fill="none" stroke="var(--l-sim)" stroke-width="2.4"/>
+    <text x="470.0" y="106.0" font-size="11" fill="var(--l-sim)" text-anchor="middle" font-weight="700">f₀ ≈ 127.7 MHz</text>
+    <line x1="330.0" y1="112.0" x2="330.0" y2="134.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13d)"/>
+    <text x="342.0" y="127.0" font-size="11" fill="var(--muted)">× referans (f_RF), sonra alçak geçiren süzgeç</text>
+    <rect x="50" y="150" width="185" height="50" fill="var(--l-mat)" fill-opacity=".08" stroke="var(--l-mat)" stroke-dasharray="4 3"/>
+    <text x="55.0" y="146.0" font-size="10.5" fill="var(--l-mat)">süzgeç geçirir</text>
+    <line x1="40.0" y1="200.0" x2="612.0" y2="200.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m13d)"/>
+    <text x="620.0" y="204.0" font-size="11" fill="var(--muted)">f</text>
+    <line x1="90.0" y1="200.0" x2="90.0" y2="205.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="90.0" y="216.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">0</text>
+    <polyline points="60.0,199.4 60.8,199.4 61.7,199.4 62.5,199.3 63.3,199.3 64.2,199.3 65.0,199.3 65.8,199.2 66.7,199.2 67.5,199.2 68.3,199.1 69.2,199.1 70.0,199.1 70.8,199.0 71.7,199.0 72.5,199.0 73.3,198.9 74.2,198.9 75.0,198.8 75.8,198.7 76.7,198.7 77.5,198.6 78.3,198.5 79.2,198.5 80.0,198.4 80.8,198.3 81.7,198.2 82.5,198.1 83.3,198.0 84.2,197.9 85.0,197.7 85.8,197.6 86.7,197.4 87.5,197.2 88.3,197.0 89.2,196.8 90.0,196.5 90.8,196.3 91.7,195.9 92.5,195.6 93.3,195.2 94.2,194.7 95.0,194.2 95.8,193.6 96.7,192.9 97.5,192.1 98.3,191.2 99.2,190.1 100.0,188.9 100.8,187.4 101.7,185.7 102.5,183.6 103.3,181.2 104.2,178.4 105.0,175.2 105.8,171.7 106.7,167.9 107.5,164.2 108.3,161.0 109.2,158.8 110.0,158.0 110.8,158.8 111.7,161.0 112.5,164.2 113.3,167.9 114.2,171.7 115.0,175.2 115.8,178.4 116.7,181.2 117.5,183.6 118.3,185.7 119.2,187.4 120.0,188.9 120.8,190.1 121.7,191.2 122.5,192.1 123.3,192.9 124.2,193.6 125.0,194.2 125.8,194.7 126.7,195.2 127.5,195.6 128.3,195.9 129.2,196.3 130.0,196.5 130.8,196.8 131.7,197.0 132.5,197.2 133.3,197.4 134.2,197.6 135.0,197.7 135.8,197.9 136.7,198.0 137.5,198.1 138.3,198.2 139.2,198.3 140.0,198.4 140.8,198.5 141.7,198.5 142.5,198.6 143.3,198.7 144.2,198.7 145.0,198.8 145.8,198.9 146.7,198.9 147.5,199.0 148.3,199.0 149.2,199.0 150.0,199.1 150.8,199.1 151.7,199.1 152.5,199.2 153.3,199.2 154.2,199.2 155.0,199.3 155.8,199.3 156.7,199.3 157.5,199.3 158.3,199.4 159.2,199.4 160.0,199.4" fill="none" stroke="var(--l-fizik)" stroke-width="2.4"/>
+    <text x="126.0" y="178.0" font-size="11" fill="var(--l-fizik)" font-weight="700">Δf: kalan yavaş sinyal</text>
+    <polyline points="510.0,199.4 510.8,199.4 511.7,199.4 512.5,199.3 513.3,199.3 514.2,199.3 515.0,199.3 515.8,199.2 516.7,199.2 517.5,199.2 518.3,199.1 519.2,199.1 520.0,199.1 520.8,199.0 521.7,199.0 522.5,199.0 523.3,198.9 524.2,198.9 525.0,198.8 525.8,198.7 526.7,198.7 527.5,198.6 528.3,198.5 529.2,198.5 530.0,198.4 530.8,198.3 531.7,198.2 532.5,198.1 533.3,198.0 534.2,197.9 535.0,197.7 535.8,197.6 536.7,197.4 537.5,197.2 538.3,197.0 539.2,196.8 540.0,196.5 540.8,196.3 541.7,195.9 542.5,195.6 543.3,195.2 544.2,194.7 545.0,194.2 545.8,193.6 546.7,192.9 547.5,192.1 548.3,191.2 549.2,190.1 550.0,188.9 550.8,187.4 551.7,185.7 552.5,183.6 553.3,181.2 554.2,178.4 555.0,175.2 555.8,171.7 556.7,167.9 557.5,164.2 558.3,161.0 559.2,158.8 560.0,158.0 560.8,158.8 561.7,161.0 562.5,164.2 563.3,167.9 564.2,171.7 565.0,175.2 565.8,178.4 566.7,181.2 567.5,183.6 568.3,185.7 569.2,187.4 570.0,188.9 570.8,190.1 571.7,191.2 572.5,192.1 573.3,192.9 574.2,193.6 575.0,194.2 575.8,194.7 576.7,195.2 577.5,195.6 578.3,195.9 579.2,196.3 580.0,196.5 580.8,196.8 581.7,197.0 582.5,197.2 583.3,197.4 584.2,197.6 585.0,197.7 585.8,197.9 586.7,198.0 587.5,198.1 588.3,198.2 589.2,198.3 590.0,198.4 590.8,198.5 591.7,198.5 592.5,198.6 593.3,198.7 594.2,198.7 595.0,198.8 595.8,198.9 596.7,198.9 597.5,199.0 598.3,199.0 599.2,199.0 600.0,199.1 600.8,199.1 601.7,199.1 602.5,199.2 603.3,199.2 604.2,199.2 605.0,199.3 605.8,199.3 606.7,199.3 607.5,199.3 608.3,199.4 609.2,199.4 610.0,199.4" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="548.0" y1="168.0" x2="572.0" y2="192.0" stroke="var(--muted)" stroke-width="1.6"/>
+    <line x1="572.0" y1="168.0" x2="548.0" y2="192.0" stroke="var(--muted)" stroke-width="1.6"/>
+    <text x="560.0" y="146.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">toplam ≈ 2f₀: atılır</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">058</span> İki kanal: I ve Q {#s058}
+
+**Girdi:** tek referansla demodüle edilmiş sinyal (adım 057). **Çıktı:** iki kanal, $I$ ve $Q$; yani kompleks $s(t)$.
+
+Tek referansla çarpınca dönen okun yalnız **bir gölgesini** alırız. Gölgeden okun hangi yöne döndüğü anlaşılmaz: $\cos(+\Delta\omega t) = \cos(-\Delta\omega t)$. Bu MR'da kabul edilemez, çünkü P5'te konum frekansın **işaretine** yazılacak (merkezin bir yanı +, öbür yanı −).
+
+Çözüm: ikinci bir çarpıcıya 90° kaydırılmış referans (sin) verilir (*quadrature detection*):
+
+$$I(t) = A\cos(\Delta\omega t + \varphi_0),\qquad Q(t) = A\sin(\Delta\omega t + \varphi_0),\qquad s(t) = I + iQ = A\,e^{\,i(\Delta\omega t + \varphi_0)}$$
+
+- **I** (*in-phase*) ve **Q** (*quadrature*), dönen okun x′ ve y′ gölgeleridir.
+- $\Delta\omega$'nın işareti değişince I aynı kalır, Q'nun işareti döner: dönüş yönünü Q söyler.
+- $|s| = \sqrt{I^2 + Q^2}$ genliği (doku bilgisi), $\arg s$ fazı (frekans; ileride konum) taşır. MR sinyalinin kompleks olmasının nedeni budur (M00: $x + iy = |z|\,e^{i\theta}$).
+- Gürültü iki kanalda bağımsız, sinyal ortaktır; iki kanal birlikte SNR'ı √2 kat artırır.
+
+<svg viewBox="0 0 600 168" width="100%" style="max-width:600px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Quadrature: iki karistirici, biri cos biri sin referansla, I ve Q kanallari">
+  <defs><marker id="m13q" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <rect x="10" y="70" width="100" height="30" rx="5" fill="none" stroke="var(--l-mat)" stroke-width="1.6"/>
+    <text x="60.0" y="89.0" font-size="11.5" text-anchor="middle">bobin r(t)</text>
+    <line x1="110.0" y1="85.0" x2="140.0" y2="85.0" stroke="var(--muted)" stroke-width="1.4"/>
+    <line x1="140.0" y1="45.0" x2="140.0" y2="125.0" stroke="var(--muted)" stroke-width="1.4"/>
+    <line x1="140.0" y1="45.0" x2="184.0" y2="45.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <line x1="140.0" y1="125.0" x2="184.0" y2="125.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <circle cx="200" cy="45" r="14" fill="none" stroke="var(--l-fizik)" stroke-width="1.8"/>
+    <text x="200.0" y="50.0" font-size="15" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">×</text>
+    <circle cx="200" cy="125" r="14" fill="none" stroke="var(--l-fizik)" stroke-width="1.8"/>
+    <text x="200.0" y="130.0" font-size="15" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">×</text>
+    <text x="200.0" y="22.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle">cos(ω_ref t)</text>
+    <text x="200.0" y="160.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle">sin(ω_ref t): 90° kaydırılmış</text>
+    <rect x="172" y="72" width="56" height="26" rx="4" fill="none" stroke="var(--l-fizik)" stroke-dasharray="3 2"/>
+    <text x="200.0" y="89.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle">f_RF</text>
+    <line x1="200.0" y1="72.0" x2="200.0" y2="61.0" stroke="var(--l-fizik)" stroke-width="1.2"/>
+    <line x1="200.0" y1="98.0" x2="200.0" y2="109.0" stroke="var(--l-fizik)" stroke-width="1.2"/>
+    <line x1="214.0" y1="45.0" x2="250.0" y2="45.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <line x1="214.0" y1="125.0" x2="250.0" y2="125.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <rect x="252" y="33" width="74" height="24" rx="4" fill="none" stroke="var(--l-mat)"/>
+    <text x="289.0" y="49.0" font-size="11" fill="var(--l-mat)" text-anchor="middle">süzgeç</text>
+    <rect x="252" y="113" width="74" height="24" rx="4" fill="none" stroke="var(--l-mat)"/>
+    <text x="289.0" y="129.0" font-size="11" fill="var(--l-mat)" text-anchor="middle">süzgeç</text>
+    <line x1="326.0" y1="45.0" x2="370.0" y2="45.0" stroke="var(--muted)" stroke-width="1.4"/>
+    <line x1="326.0" y1="125.0" x2="370.0" y2="125.0" stroke="var(--muted)" stroke-width="1.4"/>
+    <text x="348.0" y="38.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">I(t)</text>
+    <text x="348.0" y="118.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">Q(t)</text>
+    <line x1="370.0" y1="45.0" x2="410.0" y2="78.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <line x1="370.0" y1="125.0" x2="410.0" y2="92.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m13q)"/>
+    <rect x="412" y="70" width="176" height="30" rx="5" fill="var(--l-sim)" fill-opacity=".10" stroke="var(--l-sim)" stroke-width="1.6"/>
+    <text x="500.0" y="90.0" fill="var(--l-sim)" text-anchor="middle" font-weight="700">s(t) = I(t) + i·Q(t)</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">059</span> Ham veri: gürültülü FID ve SNR {#s059}
+
+**Girdi:** $s(t) = I + iQ$ (adım 058) ve genlik $A$ (adım 056). **Çıktı:** ADC'ye giren gürültülü analog sinyal $s(t)$.
+
+Hepsi bir arada: 90° darbeden sonra ADC'ye giren FID. Bu sinyal hâlâ **analog**, yani zamanın sürekli bir fonksiyonudur:
+
+$$s(t) = A\,e^{-t/T_2^*}\,e^{\,i(2\pi\Delta f\,t + \varphi_0)} + \text{gürültü}(t)$$
+
+$A$ adım 056'dan, $e^{-t/T_2^*}$ M12'den, $e^{i2\pi\Delta f t}$ adım 057'den gelir. M14'te ADC bu sinyalden her $\Delta t$'de bir örnek alıp $s[n] = s(n\Delta t)$ dizisini üretecek.
+
+- **Gürültü:** bobinin ve hastanın ısıl hareketi rastgele bir gerilim üretir. I ve Q kanallarına birbirinden bağımsız, Gauss dağılımlı gürültü biner. Gürültü sönmez: FID bitince geriye yalnız gürültü kalır ve gürültünün büyüklüğü (σ) oradan ölçülür.
+- **SNR** = sinyal genliği / σ. Klinik alanlarda gürültünün çoğu hastadan gelir ve B₀ ile büyür; sinyal B₀² ile büyüdüğü için **SNR yaklaşık B₀ ile artar** (1.5 → 3 T: ≈ 2 kat). Alıcı ne kadar geniş bir frekans aralığını dinlerse o kadar çok gürültü toplar: σ ∝ √BW (M14, adım 063). Ayrıntılar M24'te.
+- Bu sinyal (örneklendikten sonra dizi) **ham veridir**. Kafayı değil, kesitin tamamının toplamını taşır; görüntü bu toplamdan gradientler (P5) ve Fourier dönüşümü (P6) ile ayrıştırılır.
+
+<div class="mrsim" data-sim="fid" data-params='{"T2s":40,"df":25,"snr":30,"fs":2000,"N":256}'></div>
+
+*Dene:* Δf = 0 yap: Q sıfırlanır, I saf üstel olur (ok referansla birlikte duruyor). Δf = +25 ve −25 Hz: I aynı kalır, Q'nun işareti döner; spektrumdaki tepe işaretli frekansta. T₂*'ı 5 ms'ye çek: FID hızla biter, spektrum tepesi genişler. SNR'ı 5'e, sonra 1'e indir: zaman sinyali gürültüye gömülür, ama spektrumdaki tepe uzun süre seçilebilir kalır.
+
+**Zincirin tamamı.** 055'ten 059'a her kutunun çıktısı bir sonrakinin girdisidir:
+
+<svg viewBox="0 0 680 262" width="100%" style="max-width:680px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Sinyal zinciri: dönen dik pay bobinde gerilim üretir, gerilimin genliği hesaplanır, taşıyıcı demodülasyonla kaldırılır, I ve Q kanallarına ayrılır, gürültü eklenir ve ADC ye giren ham analog sinyal s t elde edilir">
+<defs><marker id="m13f" markerWidth="5" markerHeight="5" refX="3.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="10" y="20" font-size="11" fill="var(--muted)">girdi: dik pay M<tspan dy="3" font-size="9">xy</tspan><tspan dy="-3"></tspan>(t), P3 çıktısı</text>
+    <text x="670" y="20" font-size="11" fill="var(--muted)" text-anchor="end">çıktı: ADC'ye giren s(t) → örnekleme (M14)</text>
+    <rect x="10" y="40" width="120" height="170" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+    <text x="20" y="60" font-weight="700"><tspan fill="var(--muted)" font-weight="400">055</tspan> bobin</text>
+<polyline points="20.0,110.0 20.8,92.8 21.7,84.7 22.5,89.7 23.3,104.8 24.2,122.3 25.0,133.1 25.8,131.9 26.7,119.6 27.5,102.8 28.3,90.0 29.2,87.6 30.0,96.7 30.8,112.3 31.7,126.4 32.5,131.8 33.3,126.0 34.2,112.2 35.0,97.6 35.8,89.6 36.7,92.2 37.5,103.7 38.3,118.2 39.2,128.2 40.0,128.7 40.8,119.7 41.7,106.0 42.5,94.6 43.3,91.3 44.2,97.6 45.0,110.0 45.8,122.1 46.7,127.8 47.5,124.3 48.3,113.6 49.2,101.4 50.0,93.8 50.8,94.6 51.7,103.2 52.5,115.1 53.3,124.1 54.2,125.8 55.0,119.4 55.8,108.4 56.7,98.4 57.5,94.6 58.3,98.7 59.2,108.4 60.0,118.7 60.8,124.4 61.7,122.6 62.5,114.4 63.3,104.2 64.2,97.2 65.0,96.8 65.8,103.2 66.7,112.8 67.5,120.8 68.3,123.1 69.2,118.7 70.0,110.0 70.8,101.5 71.7,97.5 72.5,99.9 73.3,107.4 74.2,116.1 75.0,121.4 75.8,120.9 76.7,114.8 77.5,106.4 78.3,100.0 79.2,98.9 80.0,103.4 80.8,111.2 81.7,118.1 82.5,120.8 83.3,118.0 84.2,111.1 85.0,103.8 85.8,99.9 86.7,101.1 87.5,106.9 88.3,114.1 89.2,119.0 90.0,119.3 90.8,114.8 91.7,108.0 92.5,102.4 93.3,100.7 94.2,103.8 95.0,110.0 95.8,116.0 96.7,118.8 97.5,117.1 98.3,111.8 99.2,105.7 100.0,101.9 100.8,102.3 101.7,106.6 102.5,112.5 103.3,117.0 104.2,117.8 105.0,114.6 105.8,109.2 106.7,104.3 107.5,102.4 108.3,104.4 109.2,109.2 110.0,114.3 110.8,117.1 111.7,116.2 112.5,112.2 113.3,107.1 114.2,103.6 115.0,103.5 115.8,106.6 116.7,111.4 117.5,115.4 118.3,116.5 119.2,114.3 120.0,110.0" fill="none" stroke="var(--l-sim)" stroke-width="1.4"/>
+    <text x="20" y="162" font-size="11">dönen M<tspan dy="3" font-size="9">xy</tspan><tspan dy="-3"></tspan> →</text>
+    <text x="20" y="177" font-size="11">gerilim ℰ(t)</text>
+    <text x="20" y="198" font-size="11" fill="var(--l-fizik)" font-weight="700">Faraday</text>
+    <line x1="131" y1="110" x2="141" y2="110" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#m13f)"/>
+    <rect x="142" y="40" width="120" height="170" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+    <text x="152" y="60" font-weight="700"><tspan fill="var(--muted)" font-weight="400">056</tspan> genlik</text>
+<polyline points="152.0,110.0 152.8,92.8 153.7,84.7 154.5,89.7 155.3,104.8 156.2,122.3 157.0,133.1 157.8,131.9 158.7,119.6 159.5,102.8 160.3,90.0 161.2,87.6 162.0,96.7 162.8,112.3 163.7,126.4 164.5,131.8 165.3,126.0 166.2,112.2 167.0,97.6 167.8,89.6 168.7,92.2 169.5,103.7 170.3,118.2 171.2,128.2 172.0,128.7 172.8,119.7 173.7,106.0 174.5,94.6 175.3,91.3 176.2,97.6 177.0,110.0 177.8,122.1 178.7,127.8 179.5,124.3 180.3,113.6 181.2,101.4 182.0,93.8 182.8,94.6 183.7,103.2 184.5,115.1 185.3,124.1 186.2,125.8 187.0,119.4 187.8,108.4 188.7,98.4 189.5,94.6 190.3,98.7 191.2,108.4 192.0,118.7 192.8,124.4 193.7,122.6 194.5,114.4 195.3,104.2 196.2,97.2 197.0,96.8 197.8,103.2 198.7,112.8 199.5,120.8 200.3,123.1 201.2,118.7 202.0,110.0 202.8,101.5 203.7,97.5 204.5,99.9 205.3,107.4 206.2,116.1 207.0,121.4 207.8,120.9 208.7,114.8 209.5,106.4 210.3,100.0 211.2,98.9 212.0,103.4 212.8,111.2 213.7,118.1 214.5,120.8 215.3,118.0 216.2,111.1 217.0,103.8 217.8,99.9 218.7,101.1 219.5,106.9 220.3,114.1 221.2,119.0 222.0,119.3 222.8,114.8 223.7,108.0 224.5,102.4 225.3,100.7 226.2,103.8 227.0,110.0 227.8,116.0 228.7,118.8 229.5,117.1 230.3,111.8 231.2,105.7 232.0,101.9 232.8,102.3 233.7,106.6 234.5,112.5 235.3,117.0 236.2,117.8 237.0,114.6 237.8,109.2 238.7,104.3 239.5,102.4 240.3,104.4 241.2,109.2 242.0,114.3 242.8,117.1 243.7,116.2 244.5,112.2 245.3,107.1 246.2,103.6 247.0,103.5 247.8,106.6 248.7,111.4 249.5,115.4 250.3,116.5 251.2,114.3 252.0,110.0" fill="none" stroke="var(--l-sim)" stroke-width="1.2" opacity=".5"/>
+<polyline points="152.0,84.0 154.5,84.9 157.0,85.8 159.5,86.6 162.0,87.4 164.5,88.2 167.0,88.9 169.5,89.6 172.0,90.3 174.5,91.0 177.0,91.7 179.5,92.3 182.0,92.9 184.5,93.5 187.0,94.1 189.5,94.6 192.0,95.1 194.5,95.7 197.0,96.2 199.5,96.6 202.0,97.1 204.5,97.5 207.0,98.0 209.5,98.4 212.0,98.8 214.5,99.2 217.0,99.5 219.5,99.9 222.0,100.2 224.5,100.6 227.0,100.9 229.5,101.2 232.0,101.5 234.5,101.8 237.0,102.1 239.5,102.4 242.0,102.6 244.5,102.9 247.0,103.1 249.5,103.4 252.0,103.6" fill="none" stroke="var(--l-fizik)" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="149" y1="110" x2="149" y2="85" stroke="var(--l-fizik)" stroke-width="1.6" marker-end="url(#m13f)"/>
+<text x="158" y="80" font-size="11" font-weight="700" fill="var(--l-fizik)">A</text>
+    <text x="152" y="162" font-size="11">ℰ'nin boyu A:</text>
+    <text x="152" y="177" font-size="11">ne kadar büyük</text>
+    <text x="152" y="198" font-size="11" fill="var(--l-fizik)" font-weight="700">A ∝ B₀²</text>
+    <line x1="263" y1="110" x2="273" y2="110" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#m13f)"/>
+    <rect x="274" y="40" width="120" height="170" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+    <text x="284" y="60" font-weight="700"><tspan fill="var(--muted)" font-weight="400">057</tspan> demodülasyon</text>
+<polyline points="284.0,84.0 284.8,84.5 285.7,85.5 286.5,86.8 287.3,88.5 288.2,90.5 289.0,92.9 289.8,95.4 290.7,98.2 291.5,101.0 292.3,104.0 293.2,107.0 294.0,110.0 294.8,112.9 295.7,115.7 296.5,118.4 297.3,120.8 298.2,123.0 299.0,124.9 299.8,126.5 300.7,127.8 301.5,128.8 302.3,129.4 303.2,129.7 304.0,129.7 304.8,129.3 305.7,128.5 306.5,127.5 307.3,126.2 308.2,124.7 309.0,123.0 309.8,121.0 310.7,118.9 311.5,116.8 312.3,114.5 313.2,112.3 314.0,110.0 314.8,107.8 315.7,105.7 316.5,103.7 317.3,101.8 318.2,100.2 319.0,98.7 319.8,97.5 320.7,96.5 321.5,95.8 322.3,95.3 323.2,95.1 324.0,95.1 324.8,95.4 325.7,96.0 326.5,96.8 327.3,97.7 328.2,98.9 329.0,100.2 329.8,101.7 330.7,103.2 331.5,104.9 332.3,106.6 333.2,108.3 334.0,110.0 334.8,111.7 335.7,113.3 336.5,114.8 337.3,116.2 338.2,117.4 339.0,118.5 339.8,119.4 340.7,120.2 341.5,120.7 342.3,121.1 343.2,121.3 344.0,121.2 344.8,121.0 345.7,120.6 346.5,120.0 347.3,119.3 348.2,118.4 349.0,117.4 349.8,116.3 350.7,115.1 351.5,113.9 352.3,112.6 353.2,111.3 354.0,110.0 354.8,108.7 355.7,107.5 356.5,106.4 357.3,105.3 358.2,104.4 359.0,103.6 359.8,102.9 360.7,102.3 361.5,101.9 362.3,101.6 363.2,101.5 364.0,101.5 364.8,101.7 365.7,102.0 366.5,102.4 367.3,103.0 368.2,103.7 369.0,104.4 369.8,105.2 370.7,106.1 371.5,107.1 372.3,108.0 373.2,109.0 374.0,110.0 374.8,111.0 375.7,111.9 376.5,112.7 377.3,113.5 378.2,114.2 379.0,114.9 379.8,115.4 380.7,115.8 381.5,116.1 382.3,116.3 383.2,116.4 384.0,116.4" fill="none" stroke="var(--l-sim)" stroke-width="1.8"/>
+    <text x="284" y="162" font-size="11">taşıyıcıyı kaldır:</text>
+    <text x="284" y="177" font-size="11">yavaş sinyal</text>
+    <text x="284" y="198" font-size="11" fill="var(--l-fizik)" font-weight="700">çarp + süz</text>
+    <line x1="395" y1="110" x2="405" y2="110" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#m13f)"/>
+    <rect x="406" y="40" width="120" height="170" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+    <text x="416" y="60" font-weight="700"><tspan fill="var(--muted)" font-weight="400">058</tspan> I ve Q</text>
+<polyline points="416.0,84.0 416.8,84.5 417.7,85.5 418.5,86.8 419.3,88.5 420.2,90.5 421.0,92.9 421.8,95.4 422.7,98.2 423.5,101.0 424.3,104.0 425.2,107.0 426.0,110.0 426.8,112.9 427.7,115.7 428.5,118.4 429.3,120.8 430.2,123.0 431.0,124.9 431.8,126.5 432.7,127.8 433.5,128.8 434.3,129.4 435.2,129.7 436.0,129.7 436.8,129.3 437.7,128.5 438.5,127.5 439.3,126.2 440.2,124.7 441.0,123.0 441.8,121.0 442.7,118.9 443.5,116.8 444.3,114.5 445.2,112.3 446.0,110.0 446.8,107.8 447.7,105.7 448.5,103.7 449.3,101.8 450.2,100.2 451.0,98.7 451.8,97.5 452.7,96.5 453.5,95.8 454.3,95.3 455.2,95.1 456.0,95.1 456.8,95.4 457.7,96.0 458.5,96.8 459.3,97.7 460.2,98.9 461.0,100.2 461.8,101.7 462.7,103.2 463.5,104.9 464.3,106.6 465.2,108.3 466.0,110.0 466.8,111.7 467.7,113.3 468.5,114.8 469.3,116.2 470.2,117.4 471.0,118.5 471.8,119.4 472.7,120.2 473.5,120.7 474.3,121.1 475.2,121.3 476.0,121.2 476.8,121.0 477.7,120.6 478.5,120.0 479.3,119.3 480.2,118.4 481.0,117.4 481.8,116.3 482.7,115.1 483.5,113.9 484.3,112.6 485.2,111.3 486.0,110.0 486.8,108.7 487.7,107.5 488.5,106.4 489.3,105.3 490.2,104.4 491.0,103.6 491.8,102.9 492.7,102.3 493.5,101.9 494.3,101.6 495.2,101.5 496.0,101.5 496.8,101.7 497.7,102.0 498.5,102.4 499.3,103.0 500.2,103.7 501.0,104.4 501.8,105.2 502.7,106.1 503.5,107.1 504.3,108.0 505.2,109.0 506.0,110.0 506.8,111.0 507.7,111.9 508.5,112.7 509.3,113.5 510.2,114.2 511.0,114.9 511.8,115.4 512.7,115.8 513.5,116.1 514.3,116.3 515.2,116.4 516.0,116.4" fill="none" stroke="var(--l-sim)" stroke-width="1.8"/>
+<polyline points="416.0,110.0 416.8,106.6 417.7,103.4 418.5,100.4 419.3,97.6 420.2,95.1 421.0,92.9 421.8,91.0 422.7,89.5 423.5,88.4 424.3,87.7 425.2,87.3 426.0,87.4 426.8,87.8 427.7,88.7 428.5,89.8 429.3,91.3 430.2,93.1 431.0,95.1 431.8,97.3 432.7,99.7 433.5,102.2 434.3,104.8 435.2,107.4 436.0,110.0 436.8,112.5 437.7,115.0 438.5,117.3 439.3,119.4 440.2,121.3 441.0,123.0 441.8,124.4 442.7,125.5 443.5,126.3 444.3,126.9 445.2,127.1 446.0,127.1 446.8,126.7 447.7,126.1 448.5,125.2 449.3,124.1 450.2,122.8 451.0,121.3 451.8,119.6 452.7,117.8 453.5,115.9 454.3,113.9 455.2,112.0 456.0,110.0 456.8,108.1 457.7,106.2 458.5,104.5 459.3,102.9 460.2,101.5 461.0,100.2 461.8,99.1 462.7,98.3 463.5,97.6 464.3,97.2 465.2,97.0 466.0,97.1 466.8,97.3 467.7,97.8 468.5,98.5 469.3,99.3 470.2,100.3 471.0,101.5 471.8,102.8 472.7,104.1 473.5,105.6 474.3,107.0 475.2,108.5 476.0,110.0 476.8,111.4 477.7,112.8 478.5,114.1 479.3,115.4 480.2,116.4 481.0,117.4 481.8,118.2 482.7,118.9 483.5,119.3 484.3,119.6 485.2,119.8 486.0,119.8 486.8,119.6 487.7,119.2 488.5,118.7 489.3,118.1 490.2,117.3 491.0,116.4 491.8,115.5 492.7,114.4 493.5,113.4 494.3,112.2 495.2,111.1 496.0,110.0 496.8,108.9 497.7,107.9 498.5,106.9 499.3,106.0 500.2,105.1 501.0,104.4 501.8,103.8 502.7,103.3 503.5,102.9 504.3,102.7 505.2,102.6 506.0,102.6 506.8,102.8 507.7,103.0 508.5,103.4 509.3,103.9 510.2,104.5 511.0,105.1 511.8,105.9 512.7,106.6 513.5,107.5 514.3,108.3 515.2,109.2 516.0,110.0" fill="none" stroke="var(--l-kod)" stroke-width="1.8"/>
+    <text x="416" y="162" font-size="11">iki kanal:</text>
+    <text x="416" y="177" font-size="11">s = I + iQ</text>
+    <text x="416" y="198" font-size="11" fill="var(--l-fizik)" font-weight="700">yön bilgisi</text>
+    <line x1="527" y1="110" x2="537" y2="110" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#m13f)"/>
+    <rect x="538" y="40" width="120" height="170" rx="8" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+    <text x="548" y="60" font-weight="700"><tspan fill="var(--muted)" font-weight="400">059</tspan> gürültü</text>
+<polyline points="548.0,81.2 549.2,88.5 550.5,83.6 551.8,96.6 553.0,92.6 554.2,97.0 555.5,99.2 556.8,107.9 558.0,114.4 559.2,116.6 560.5,112.4 561.8,127.9 563.0,128.6 564.2,124.6 565.5,123.5 566.8,120.7 568.0,124.2 569.2,129.6 570.5,126.8 571.8,123.2 573.0,127.5 574.2,116.3 575.5,112.8 576.8,104.7 578.0,113.1 579.2,107.7 580.5,99.9 581.8,96.6 583.0,104.7 584.2,105.8 585.5,90.6 586.8,103.5 588.0,93.4 589.2,100.3 590.5,95.7 591.8,98.0 593.0,102.1 594.2,108.2 595.5,102.2 596.8,103.5 598.0,113.6 599.2,103.9 600.5,108.7 601.8,118.8 603.0,114.8 604.2,126.7 605.5,118.8 606.8,120.3 608.0,117.6 609.2,113.5 610.5,121.9 611.8,112.8 613.0,115.2 614.2,124.5 615.5,116.1 616.8,119.0 618.0,108.9 619.2,110.5 620.5,112.8 621.8,99.3 623.0,111.4 624.2,110.1 625.5,107.4 626.8,94.3 628.0,100.6 629.2,102.0 630.5,104.7 631.8,110.6 633.0,105.3 634.2,109.2 635.5,109.3 636.8,115.4 638.0,101.9 639.2,106.1 640.5,113.9 641.8,112.7 643.0,123.6 644.2,107.2 645.5,122.3 646.8,119.1 648.0,111.9" fill="none" stroke="var(--l-sim)" stroke-width="1.4"/>
+<polyline points="548.0,106.0 549.2,99.0 550.5,106.2 551.8,92.7 553.0,101.0 554.2,81.3 555.5,96.9 556.8,93.6 558.0,78.4 559.2,85.0 560.5,98.2 561.8,96.9 563.0,92.6 564.2,104.7 565.5,94.8 566.8,107.2 568.0,103.4 569.2,113.8 570.5,123.4 571.8,115.2 573.0,132.0 574.2,119.6 575.5,130.1 576.8,133.8 578.0,132.2 579.2,127.4 580.5,129.9 581.8,119.1 583.0,117.4 584.2,122.7 585.5,121.2 586.8,109.8 588.0,108.2 589.2,100.2 590.5,109.7 591.8,108.8 593.0,99.2 594.2,89.8 595.5,98.9 596.8,99.3 598.0,105.1 599.2,101.5 600.5,94.4 601.8,104.9 603.0,104.2 604.2,104.8 605.5,107.7 606.8,102.5 608.0,102.5 609.2,109.8 610.5,114.6 611.8,114.6 613.0,115.2 614.2,114.0 615.5,112.0 616.8,121.5 618.0,122.5 619.2,127.6 620.5,119.8 621.8,118.5 623.0,122.4 624.2,112.1 625.5,105.7 626.8,106.4 628.0,101.8 629.2,100.7 630.5,99.0 631.8,102.6 633.0,104.4 634.2,101.2 635.5,94.4 636.8,110.7 638.0,111.2 639.2,106.2 640.5,101.4 641.8,101.4 643.0,112.1 644.2,104.5 645.5,105.9 646.8,104.8 648.0,102.6" fill="none" stroke="var(--l-kod)" stroke-width="1.4"/>
+    <text x="548" y="162" font-size="11">+ gürültü:</text>
+    <text x="548" y="177" font-size="11">s(t), SNR = A/σ</text>
+    <text x="548" y="198" font-size="11" fill="var(--l-fizik)" font-weight="700">ham sinyal</text>
+    <text x="10" y="244" font-size="11" fill="var(--muted)">her kutunun çıktısı bir sonrakinin girdisidir; adımların başındaki "Girdi / Çıktı" satırları bu zinciri izler</text>
+  </g>
+</svg>
+:::
+
+## Modül kontrol listesi
+
+- [ ] Bobindeki gerilimin dik payın dönmesinden doğduğunu (Faraday) ve $\omega_0$ ile büyüdüğünü açıklayabilirim.
+- [ ] Sinyalin $B_0^2$, $\rho V$, $\sin\alpha$ ve bobin duyarlılığıyla ölçeklendiğini söyleyebilirim.
+- [ ] Demodülasyonun taşıyıcıyı kaldırıp dönen çerçeveye geçirdiğini, I ve Q'nun neden ikisinin de gerektiğini açıklayabilirim.
+- [ ] Ham FID'i $s(t) = A\,e^{-t/T_2^*}e^{i2\pi\Delta f t}$ + gürültü olarak yazabilir, SNR'ın ne olduğunu söyleyebilirim.

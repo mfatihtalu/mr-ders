@@ -1,0 +1,184 @@
+---
+title: "M09 · Bloch Denklemlerine Giriş"
+subtitle: "Adımlar 041–043 · Bölüm P3"
+---
+
+::: {.chain}
+<span>1 · M'yi yatır (RF darbesi)</span><i>→</i><span class="on">2 · hareket denklemi (Bloch)</span><i>→</i><span>3 · darbeden sonra: FID ve toparlanma</span><i>→</i><span>4 · T₁: hız ve kontrast</span><i>→</i><span>5 · T₂ ve T₂*: dik payın kaybı</span>
+:::
+
+**Girdi:** darbeyle yatırılmış M (M08) ve ayrı ayrı bilinen üç kural: döndürme, $M_{xy}$'nin sönmesi, $M_z$'nin toparlanması. **Çıktı:** M'nin her an nasıl değiştiğini söyleyen tek denklem (Bloch) ve onu çözmenin yolu.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">041</span> Bloch denklemi: döndür ve dengeye çek {#s041}
+
+**Nereden geliyoruz.** M08 bize M'yi yatırmayı verdi: dönen çerçevede M, B₁ (frekans farkı varsa $\mathbf B_{\text{eff}}$) etrafında döner ve dengeden başlayan bir darbenin sonunda $\mathbf M = M_0\,(0,\ \sin\alpha,\ \cos\alpha)$ olur (adım 038). M08 bunu yaparken iki şeyi bilerek dışarıda bıraktı:
+
+1. Darbe sırasında dik payın sönmesini ihmal ettik (darbe $T_2$'den çok kısa, adım 038).
+2. Darbeden sonrasına hiç bakmadık. Oysa P2'den biliyoruz: $M_{xy}$ faz dağılmasıyla söner (M07, adım 034), $M_z$ çevreyle enerji alışverişiyle $M_0$'a geri büyür (M05, adım 027).
+
+**Sorun.** Elimizde üç ayrı kural var ve her biri tek bir durumu anlatıyor: darbede döndürme, darbeden sonra sönme ve toparlanma. Gerçekte üçü aynı anda işler: dik pay hem döner hem söner, bu sırada $M_z$ büyür. Sinyali hesaplamak için, hangi alan uygulanırsa uygulansın M'nin her an nasıl değiştiğini veren **tek bir kural** gerekiyor: girdi alan $\mathbf B(t)$, çıktı $\mathbf M(t)$.
+
+**Fikir: değişim hızlarını topla.** Kısa bir $dt$ süresinde her etki M'nin ucunu biraz iter. Küçük itişler uç uca eklenir; yani değişim hızları (türevler) toplanır. Üç katkı vardır:
+
+① **Döndür** (M04, M08): $\gamma\,\mathbf M\times\mathbf B$. M'ye dik olduğu için M'nin boyunu değiştirmez, yalnız döndürür. Alan B₀ ise Larmor yalpalaması, dönen çerçevede B₁ ise devrilmedir; dönen çerçevede $\mathbf B$ yerine $\mathbf B_{\text{eff}}$ yazılır (adım 037).
+
+② **Dik payı söndür** (M07, adım 034): $-\dfrac{M_x\hat x + M_y\hat y}{T_2}$. Hedef 0, zaman sabiti $T_2$.
+
+③ **$M_z$'yi toparla** (M05, adım 027): $-\dfrac{M_z - M_0}{T_1}\,\hat z$. Hedef $M_0$, zaman sabiti $T_1$.
+
+② ve ③, M01'deki "hedefe üstel yaklaşma" denklemidir: $\dot y = -(y - \text{hedef})/\tau$ (M01, adım 011–012). Şekilde her renkli ok, kısa bir $dt$'de M'nin ucunun itildiği yönü gösterir:
+
+<svg viewBox="0 0 680 272" width="100%" style="max-width:680px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Bloch denkleminin algoritması: M nin ucuna üç değişim hızı etki eder, döndürme, dik payın sönmesi ve M z nin toparlanması; üçü uç uca eklenince toplam hız çıkar; her küçük zaman adımında M bu hızla ilerletilir">
+<defs><marker id="m9s" markerWidth="5" markerHeight="5" refX="3.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <line x1="92" y1="128" x2="92.0" y2="58.6" stroke="var(--muted)" stroke-width="1"/>
+    <text x="97.0" y="62.6" font-size="11" fill="var(--muted)">z</text>
+    <line x1="92" y1="128" x2="161.4" y2="128.0" stroke="var(--muted)" stroke-width="1"/>
+    <text x="164.4" y="142.0" font-size="11" fill="var(--muted)">y′</text>
+    <line x1="92" y1="128" x2="51.6" y2="157.9" stroke="var(--muted)" stroke-width="1"/>
+    <text x="37.6" y="167.9" font-size="11" fill="var(--muted)">x′</text>
+    <polyline points="126.2,93.8 122.0,96.5 116.9,99.2 111.0,101.7 104.6,103.9 97.7,105.9 90.7,107.4 83.8,108.6 77.1,109.3 70.8,109.5 65.2,109.3 60.4,108.6 56.5,107.4 53.8,105.9 52.2,103.9 51.8,101.7 52.6,99.2 54.6,96.5 57.8,93.8 62.0,91.1 67.1,88.4 73.0,85.9 79.4,83.7 86.3,81.8 93.3,80.2 100.2,79.0 106.9,78.3 113.2,78.1 118.8,78.3 123.6,79.0 127.5,80.2 130.2,81.8 131.8,83.7 132.2,85.9 131.4,88.4 129.4,91.1 126.2,93.8" fill="none" stroke="var(--l-kod)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+    <line x1="92.0" y1="128.0" x2="54.6" y2="96.5" stroke="var(--l-sim)" stroke-width="3" marker-end="url(#m9s)"/>
+    <text x="38.6" y="100.5" font-weight="700" fill="var(--l-sim)">M</text>
+    <line x1="54.6" y1="96.5" x2="74.1" y2="76.4" stroke="var(--l-kod)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="258" y1="128" x2="258.0" y2="58.6" stroke="var(--muted)" stroke-width="1"/>
+    <text x="263.0" y="62.6" font-size="11" fill="var(--muted)">z</text>
+    <line x1="258" y1="128" x2="327.4" y2="128.0" stroke="var(--muted)" stroke-width="1"/>
+    <text x="330.4" y="142.0" font-size="11" fill="var(--muted)">y′</text>
+    <line x1="258" y1="128" x2="217.6" y2="157.9" stroke="var(--muted)" stroke-width="1"/>
+    <text x="203.6" y="167.9" font-size="11" fill="var(--muted)">x′</text>
+    <line x1="220.6" y1="96.5" x2="220.6" y2="130.7" stroke="var(--muted)" stroke-dasharray="3 3"/>
+    <line x1="258" y1="128" x2="220.6" y2="130.7" stroke="var(--l-fizik)" stroke-width="1.6" opacity=".55"/>
+    <line x1="258.0" y1="128.0" x2="220.6" y2="96.5" stroke="var(--l-sim)" stroke-width="3" marker-end="url(#m9s)"/>
+    <text x="204.6" y="100.5" font-weight="700" fill="var(--l-sim)">M</text>
+    <line x1="220.6" y1="96.5" x2="240.6" y2="95.1" stroke="var(--l-fizik)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="424" y1="128" x2="424.0" y2="58.6" stroke="var(--muted)" stroke-width="1"/>
+    <text x="429.0" y="62.6" font-size="11" fill="var(--muted)">z</text>
+    <line x1="424" y1="128" x2="493.4" y2="128.0" stroke="var(--muted)" stroke-width="1"/>
+    <text x="496.4" y="142.0" font-size="11" fill="var(--muted)">y′</text>
+    <line x1="424" y1="128" x2="383.6" y2="157.9" stroke="var(--muted)" stroke-width="1"/>
+    <text x="369.6" y="167.9" font-size="11" fill="var(--muted)">x′</text>
+    <line x1="416" y1="69.1" x2="432" y2="69.1" stroke="var(--l-mat)" stroke-width="1.6"/>
+    <text x="435" y="73.1" font-size="10" fill="var(--l-mat)">M₀</text>
+    <line x1="424.0" y1="128.0" x2="386.6" y2="96.5" stroke="var(--l-sim)" stroke-width="3" marker-end="url(#m9s)"/>
+    <text x="370.6" y="100.5" font-weight="700" fill="var(--l-sim)">M</text>
+    <line x1="386.6" y1="96.5" x2="386.6" y2="78.5" stroke="var(--l-mat)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="546.0" y1="150.0" x2="546.0" y2="118.5" stroke="var(--l-mat)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="546.0" y1="118.5" x2="580.0" y2="83.2" stroke="var(--l-kod)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="580.0" y1="83.2" x2="614.9" y2="80.7" stroke="var(--l-fizik)" stroke-width="2.6" marker-end="url(#m9s)"/>
+    <line x1="546.0" y1="150.0" x2="614.9" y2="80.7" stroke="var(--ink)" stroke-width="2.6" marker-end="url(#m9s)" stroke-dasharray="5 3"/>
+    <circle cx="546.0" cy="150.0" r="3" fill="var(--l-sim)"/>
+    <text x="552.0" y="165.0" font-size="10" fill="var(--muted)">M'nin ucu</text>
+    <text x="590.5" y="129.3" font-size="11" font-weight="700">dM/dt</text>
+    <text x="175" y="96" font-size="18" text-anchor="middle" fill="var(--muted)">+</text>
+    <text x="341" y="96" font-size="18" text-anchor="middle" fill="var(--muted)">+</text>
+    <text x="507" y="96" font-size="18" text-anchor="middle" fill="var(--muted)">=</text>
+    <text x="26" y="20" font-weight="700">① döndür</text>
+    <text x="26" y="186" font-size="11">γ M × B · boy sabit</text>
+    <text x="26" y="201" font-size="11" fill="var(--muted)">kim: alan (sekans)</text>
+    <text x="192" y="20" font-weight="700">② dik payı söndür</text>
+    <text x="192" y="186" font-size="11">−M<tspan dy="3" font-size="9">xy</tspan><tspan dy="-3">/T₂ · hedef 0</tspan></text>
+    <text x="192" y="201" font-size="11" fill="var(--muted)">kim: doku (T₂)</text>
+    <text x="358" y="20" font-weight="700">③ M<tspan dy="3" font-size="9">z</tspan><tspan dy="-3">'yi toparla</tspan></text>
+    <text x="358" y="186" font-size="11">−(M<tspan dy="3" font-size="9">z</tspan><tspan dy="-3"> − M₀)/T₁ · hedef M₀</tspan></text>
+    <text x="358" y="201" font-size="11" fill="var(--muted)">kim: doku (T₁)</text>
+    <text x="522" y="20" font-weight="700">④ toplam hız (uç büyütülmüş)</text>
+    <text x="522" y="186" font-size="11">üç ok uç uca: dM/dt</text>
+    <text x="522" y="201" font-size="11" fill="var(--muted)">M'nin ucu bu yöne gider</text>
+    <rect x="10" y="216" width="205" height="46" rx="6" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="20" y="234" font-size="11" font-weight="700">girdi</text>
+    <text x="20" y="252" font-size="11">B(t) ← sekans; T₁, T₂, M₀ ← doku</text>
+    <rect x="238" y="216" width="222" height="46" rx="6" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="248" y="234" font-size="11" font-weight="700">her küçük dt adımında, tekrar tekrar</text>
+    <text x="248" y="252" font-size="11">④'ü hesapla, M'yi ilerlet (adım 043)</text>
+    <rect x="492" y="216" width="178" height="46" rx="6" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+    <text x="502" y="234" font-size="11" font-weight="700">çıktı</text>
+    <text x="502" y="252" font-size="11">M(t); sinyal = M<tspan dy="3" font-size="9">xy</tspan><tspan dy="-3"> (M13)</tspan></text>
+    <line x1="217.0" y1="239.0" x2="234.0" y2="239.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m9s)"/>
+    <line x1="462.0" y1="239.0" x2="488.0" y2="239.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m9s)"/>
+  </g>
+</svg>
+
+**Toplam: Bloch denklemi** (Felix Bloch, 1946):
+
+$$\frac{d\mathbf M}{dt} = \underbrace{\gamma\,\mathbf M\times\mathbf B}_{\text{① döndürür}}\ \underbrace{-\ \frac{M_x\hat x + M_y\hat y}{T_2}}_{\text{② söndürür}}\ \underbrace{-\ \frac{M_z - M_0}{T_1}\hat z}_{\text{③ toparlar}}$$
+
+| terim | hedef | zaman sabiti | tipik (3 T, beyaz cevher) |
+|---|---|---|---|
+| ② $-M_x/T_2$, $-M_y/T_2$ | 0 (fazlar dağılır) | $T_2$ | 80 ms |
+| ③ $-(M_z - M_0)/T_1$ | $M_0$ (↑/↓ fazlalığı geri gelir) | $T_1$ | 830 ms |
+
+Girdi alan $\mathbf B(t)$'dir (biz seçeriz); sabitler $T_1$, $T_2$, $M_0$ dokunundur; çıktı $\mathbf M(t)$'dir ve sinyal dik paydan okunur (M13). Bu, milyarlarca protonun ortalaması olan M'nin denklemidir; klasik araçlarla çözülür. Bileşenleri adım 042'de, adım adım sayısal çözümü adım 043'te.
+:::
+
+::: {.step}
+### <span class="stepno">042</span> Üç satır ve iki iş {#s042}
+
+Denklemi bileşenlerle yazalım (M00, adım 003):
+
+$$\frac{dM_x}{dt} = \gamma(M_yB_z - M_zB_y) - \frac{M_x}{T_2},\qquad \frac{dM_y}{dt} = \gamma(M_zB_x - M_xB_z) - \frac{M_y}{T_2},\qquad \frac{dM_z}{dt} = \gamma(M_xB_y - M_yB_x) - \frac{M_z - M_0}{T_1}$$
+
+- x ve y satırları zıt işaretli bir çift olarak birbirine bağlıdır: M01'deki dönme sistemi (M01, adım 014); çözümü sinüs ve kosinüstür.
+- z satırında $B_z$ yoktur: z yönündeki alan $M_z$'yi değiştiremez. $M_z$'yi yalnız dik alanlar (B₁) ve $T_1$ değiştirir.
+
+| | döndürme ($\gamma\mathbf M\times\mathbf B$) | dengeye dönüş ($T_1$, $T_2$) |
+|---|---|---|
+| hız (3 T) | laboratuvarda 10⁸ tur/s; dönen çerçevede Hz–kHz | saniyede birkaç–yüz kez |
+| M'nin boyu | korunur | değişir |
+| geri alınabilir mi? | evet | hayır |
+| kim belirler? | sekans (alan) | doku |
+| sinyale etkisi | frekans ve faz → konum | genlik → kontrast |
+
+MR'ın bütün mantığı bu ikiliğe dayanır: **faz ile konum, genlik ile doku**.
+
+<svg viewBox="0 0 680 262" width="100%" style="max-width:680px;display:block;margin:.5rem auto .2rem" role="img" aria-label="90 derece darbeden sonra M spiral cizerek dengeye doner">
+  <defs><marker id="m9a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <polyline points="150.0,212.0 160.7,211.8 171.7,211.4 183.1,210.6 194.7,209.5 206.3,208.1 218.0,206.4 229.7,204.4 241.2,202.2 252.4,199.7 263.4,197.0 273.9,194.1 283.9,191.0 293.4,187.7 302.2,184.4 310.4,180.9 317.8,177.3 324.3,173.7 330.0,170.0 334.8,166.3 338.6,162.7 341.4,159.1 343.3,155.6 344.1,152.3 343.9,149.0 342.7,145.9 340.5,143.0 337.3,140.3 333.1,137.8 328.0,135.6 322.0,133.6 315.1,131.9 307.4,130.5 299.0,129.4 289.9,128.6 280.2,128.2 270.0,128.0 259.3,128.2 248.3,128.6 236.9,129.4 225.3,130.5 213.7,131.9 202.0,133.6 190.3,135.6 178.8,137.8 167.6,140.3 156.6,143.0 146.1,145.9 136.1,149.0 126.6,152.3 117.8,155.6 109.6,159.1 102.2,162.7 95.7,166.3 90.0,170.0 85.2,173.7 81.4,177.3 78.6,180.9 76.7,184.4 75.9,187.7 76.1,191.0 77.3,194.1 79.5,197.0 82.7,199.7 86.9,202.2 92.0,204.4 98.0,206.4 104.9,208.1 112.6,209.5 121.0,210.6 130.1,211.4 139.8,211.8 150.0,212.0" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="210" y1="170" x2="210.0" y2="14.0" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#m9a)"/>
+    <line x1="210" y1="170" x2="366.0" y2="170.0" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#m9a)"/>
+    <line x1="210" y1="170" x2="132.0" y2="224.6" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#m9a)"/>
+    <text x="218.0" y="24.0" font-size="11" fill="var(--muted)">z (B₀)</text>
+    <text x="372.0" y="174.0" font-size="11" fill="var(--muted)">y′</text>
+    <text x="116.0" y="228.6" font-size="11" fill="var(--muted)">x′</text>
+    <polyline points="330.0,170.0 335.1,163.0 337.2,156.4 336.3,150.3 332.6,144.8 326.3,140.1 317.6,136.0 306.8,132.8 294.2,130.3 280.2,128.7 265.2,127.9 249.5,127.9 233.5,128.7 217.7,130.1 202.2,132.1 187.6,134.6 174.0,137.5 161.8,140.8 151.2,144.3 142.3,147.9 135.2,151.5 130.2,155.0 127.1,158.4 126.1,161.5 127.0,164.2 129.7,166.6 134.2,168.4 140.2,169.9 147.5,170.7 156.0,171.1 165.3,170.9 175.3,170.2 185.7,169.0 196.2,167.3 206.7,165.1 216.8,162.6 226.3,159.8 235.1,156.7 243.0,153.5 249.9,150.1 255.5,146.6 259.9,143.2 263.0,139.8 264.8,136.5 265.3,133.5 264.5,130.7 262.5,128.1 259.4,125.9 255.3,124.0 250.3,122.5 244.6,121.3 238.4,120.5 231.7,120.0 224.9,119.9 217.9,120.0 211.1,120.5 204.5,121.2 198.2,122.2 192.5,123.3 187.4,124.5 183.0,125.8 179.4,127.1 176.7,128.5 174.8,129.7 173.7,130.9 173.6,132.0 174.2,132.9 175.7,133.7 177.8,134.2 180.7,134.5 184.0,134.6 187.8,134.5 192.0,134.1 196.4,133.5 201.0,132.7 205.5,131.7 210.0,130.5 214.4,129.2 218.4,127.7 222.1,126.1 225.4,124.5 228.2,122.8 230.5,121.1 232.2,119.4 233.4,117.8 234.0,116.2 234.0,114.7 233.5,113.3 232.4,112.1 230.9,111.0 229.0,110.0 226.7,109.2 224.2,108.5 221.4,108.1 218.5,107.7 215.5,107.5 212.4,107.5 209.5,107.5 206.7,107.7 204.0,107.9 201.6,108.3 199.5,108.6 197.7,109.0 196.3,109.5 195.2,109.9 194.5,110.2 194.2,110.6 194.2,110.8 194.6,111.1 195.4,111.2 196.4,111.2 197.7,111.2 199.2,111.0 201.0,110.8 202.8,110.4 204.8,109.9 206.7,109.4 208.7,108.8 210.7,108.1 212.5,107.3 214.2,106.5 215.8,105.7 217.1,104.8 218.3,103.9 219.2,103.0 219.9,102.2 220.3,101.3 220.4,100.5 220.4,99.7 220.1,99.0 219.5,98.3 218.8,97.7 217.9,97.2 216.9,96.7 215.8,96.3 214.5,96.0 213.2,95.7 211.9,95.5 210.6,95.4 209.4,95.3 208.2,95.2 207.0,95.2 206.0,95.2 205.2,95.3 204.4,95.3 203.9,95.4 203.4,95.4 203.2,95.4 203.1,95.4 203.2,95.4 203.4,95.4 203.8,95.3 204.3,95.2 204.9,95.0 205.6,94.8 206.3,94.6 207.2,94.3 208.0,93.9 208.9,93.6 209.7,93.2 210.6,92.7 211.3,92.3 212.1,91.8 212.7,91.3 213.3,90.8 213.7,90.3 214.1,89.8 214.4,89.3 214.5,88.9 214.5,88.4 214.5,88.0 214.3,87.5 214.1,87.2 213.7,86.8 213.3,86.5 212.8,86.2 212.3,85.9 211.8,85.7 211.2,85.4 210.6,85.3 210.1,85.1 209.5,85.0 209.0,84.9 208.6,84.7 208.1,84.7 207.8,84.6 207.5,84.5 207.3,84.4 207.1,84.3 207.0,84.3 207.0,84.2 207.1,84.1 207.2,83.9 207.4,83.8 207.6,83.6 207.9,83.5 208.2,83.3 208.5,83.1 208.9,82.9 209.3,82.6 209.6,82.4 210.0,82.1 210.4,81.8 210.7,81.5 211.0,81.2 211.3,80.9 211.5,80.6 211.7,80.3 211.8,80.0 211.9,79.7 212.0,79.4 212.0,79.2 211.9,78.9 211.8,78.6 211.7,78.4 211.6,78.1 211.4,77.9 211.2,77.7 210.9,77.5 210.7,77.3 210.4,77.2 210.2,77.0 210.0,76.9 209.7,76.7 209.5,76.6 209.3,76.5 209.1,76.4 209.0,76.3 208.9,76.2 208.8,76.1 208.7,76.0 208.7,75.8 208.7,75.7 208.7,75.6 208.8,75.5 208.9,75.3 209.0,75.2 209.1,75.1 209.3,74.9 209.4,74.7 209.6,74.6 209.7,74.4 209.9,74.2 210.1,74.0 210.2,73.8 210.3,73.6 210.5,73.5 210.6,73.3 210.7,73.1 210.8,72.9 210.8,72.7 210.8,72.5 210.9,72.3 210.9,72.1 210.8,71.9 210.8,71.7 210.7,71.6 210.7,71.4 210.6,71.3 210.5,71.1 210.4,71.0 210.3,70.8 210.2,70.7 210.1,70.6 209.9,70.5 209.8,70.3 209.8,70.2 209.7,70.1 209.6,70.0 209.5,69.9 209.5,69.8 209.5,69.7 209.4,69.6 209.4,69.5 209.4,69.4 209.5,69.3 209.5,69.2 209.5,69.1 209.6,68.9 209.6,68.8 209.7,68.7 209.8,68.6 209.8,68.5 209.9,68.3 210.0,68.2 210.0,68.1 210.1,67.9 210.2,67.8 210.2,67.7 210.3,67.5 210.3,67.4 210.3,67.3 210.4,67.1 210.4,67.0 210.4,66.9 210.4,66.7 210.4,66.6 210.3,66.5 210.3,66.4 210.3,66.3 210.2,66.1 210.2,66.0 210.1,65.9 210.1,65.8 210.1,65.7 210.0,65.6 210.0,65.5 209.9,65.4 209.9,65.3 209.8,65.3 209.8,65.2 209.8,65.1 209.8,65.0 209.8,64.9 209.8,64.8 209.8,64.7 209.8,64.6 209.8,64.5 209.8,64.5 209.8,64.4 209.8,64.3 209.9,64.2 209.9,64.1 209.9,64.0 209.9,63.9 210.0,63.8 210.0,63.7 210.0,63.6 210.1,63.5 210.1,63.4 210.1,63.3 210.1,63.2 210.1,63.1 210.1,63.0 210.2,62.9 210.2,62.8 210.2,62.8 210.2,62.7 210.2,62.6 210.1,62.5 210.1,62.4 210.1,62.3 210.1,62.2 210.1,62.1 210.1,62.1 210.0,62.0 210.0,61.9 210.0,61.8 210.0,61.8 210.0,61.7 209.9,61.6 209.9,61.5 209.9,61.5 209.9,61.4 209.9,61.3 209.9,61.3 209.9,61.2 209.9,61.1 209.9,61.1 209.9,61.0 209.9,60.9 209.9,60.8 209.9,60.8 209.9,60.7 210.0,60.6 210.0,60.6 210.0,60.5 210.0,60.4 210.0,60.3 210.0,60.3 210.0,60.2 210.0,60.1 210.0,60.1 210.1,60.0 210.1,59.9 210.1,59.9 210.1,59.8 210.1,59.7 210.1,59.6 210.1,59.6 210.1,59.5 210.1,59.4 210.1,59.4 210.0,59.3 210.0,59.3 210.0,59.2 210.0,59.1 210.0,59.1 210.0,59.0 210.0,59.0 210.0,58.9 210.0,58.8 210.0,58.8 210.0,58.7 210.0,58.7 210.0,58.6 210.0,58.6 210.0,58.5 210.0,58.5 210.0,58.4 210.0,58.3 210.0,58.3 210.0,58.2 210.0,58.2 210.0,58.1 210.0,58.1 210.0,58.0 210.0,58.0 210.0,57.9 210.0,57.9 210.0,57.8 210.0,57.8 210.0,57.7 210.0,57.7 210.0,57.6 210.0,57.5 210.0,57.5 210.0,57.4 210.0,57.4 210.0,57.3 210.0,57.3 210.0,57.2 210.0,57.2 210.0,57.1 210.0,57.1 210.0,57.0 210.0,57.0 210.0,57.0 210.0,56.9 210.0,56.9 210.0,56.8 210.0,56.8 210.0,56.7 210.0,56.7 210.0,56.6 210.0,56.6 210.0,56.6 210.0,56.5 210.0,56.5 210.0,56.4 210.0,56.4 210.0,56.3 210.0,56.3 210.0,56.3 210.0,56.2 210.0,56.2 210.0,56.1 210.0,56.1 210.0,56.1 210.0,56.0 210.0,56.0 210.0,55.9 210.0,55.9 210.0,55.9 210.0,55.8 210.0,55.8 210.0,55.7 210.0,55.7 210.0,55.7 210.0,55.6 210.0,55.6 210.0,55.6 210.0,55.5 210.0,55.5 210.0,55.4 210.0,55.4 210.0,55.4 210.0,55.3 210.0,55.3 210.0,55.3 210.0,55.2 210.0,55.2 210.0,55.2 210.0,55.1 210.0,55.1 210.0,55.1 210.0,55.0 210.0,55.0 210.0,55.0 210.0,54.9 210.0,54.9 210.0,54.9 210.0,54.8 210.0,54.8 210.0,54.8 210.0,54.7 210.0,54.7 210.0,54.7 210.0,54.6 210.0,54.6 210.0,54.6 210.0,54.5 210.0,54.5 210.0,54.5 210.0,54.5 210.0,54.4 210.0,54.4 210.0,54.4 210.0,54.3 210.0,54.3 210.0,54.3 210.0,54.3 210.0,54.2 210.0,54.2 210.0,54.2 210.0,54.1 210.0,54.1 210.0,54.1 210.0,54.1 210.0,54.0 210.0,54.0 210.0,54.0 210.0,54.0 210.0,53.9 210.0,53.9 210.0,53.9 210.0,53.8 210.0,53.8 210.0,53.8 210.0,53.8 210.0,53.7 210.0,53.7 210.0,53.7 210.0,53.7 210.0,53.6 210.0,53.6 210.0,53.6 210.0,53.6 210.0,53.6 210.0,53.5 210.0,53.5 210.0,53.5 210.0,53.5 210.0,53.4 210.0,53.4 210.0,53.4 210.0,53.4 210.0,53.3 210.0,53.3 210.0,53.3 210.0,53.3 210.0,53.3 210.0,53.2 210.0,53.2 210.0,53.2 210.0,53.2 210.0,53.1 210.0,53.1 210.0,53.1 210.0,53.1 210.0,53.1 210.0,53.0 210.0,53.0 210.0,53.0 210.0,53.0 210.0,53.0 210.0,52.9 210.0,52.9 210.0,52.9 210.0,52.9 210.0,52.9 210.0,52.9 210.0,52.8 210.0,52.8 210.0,52.8 210.0,52.8 210.0,52.8 210.0,52.7 210.0,52.7 210.0,52.7 210.0,52.7 210.0,52.7 210.0,52.6 210.0,52.6 210.0,52.6 210.0,52.6 210.0,52.6 210.0,52.6 210.0,52.5 210.0,52.5 210.0,52.5 210.0,52.5 210.0,52.5 210.0,52.5 210.0,52.4 210.0,52.4 210.0,52.4 210.0,52.4 210.0,52.4 210.0,52.4 210.0,52.3 210.0,52.3 210.0,52.3 210.0,52.3 210.0,52.3 210.0,52.3 210.0,52.3 210.0,52.2 210.0,52.2 210.0,52.2 210.0,52.2" fill="none" stroke="var(--l-fizik)" stroke-width="2"/>
+    <circle cx="330.0" cy="170.0" r="5" fill="var(--l-fizik)"/>
+    <circle cx="210.0" cy="50.0" r="5" fill="var(--l-mat)"/>
+    <text x="330.0" y="192.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--l-fizik)">başlangıç (0, M₀, 0)</text>
+    <text x="222.0" y="44.0" font-size="11" font-weight="700" fill="var(--l-mat)">denge (0, 0, M₀)</text>
+    <text x="420" y="40" font-weight="700">90° darbeden sonra M'nin yolu</text>
+    <text x="420" y="57" font-size="11" fill="var(--muted)">(dönen çerçeve, küçük bir frekans farkıyla)</text>
+    <circle cx="426" cy="88" r="5" fill="var(--l-sim)"/><text x="438" y="92" font-size="11.5">dönme (γM×B): spiralin turları</text>
+    <circle cx="426" cy="112" r="5" fill="var(--l-fizik)"/><text x="438" y="116" font-size="11.5">dik pay küçülür: T₂</text>
+    <circle cx="426" cy="136" r="5" fill="var(--l-mat)"/><text x="438" y="140" font-size="11.5">alan yönünde yükselir: T₁</text>
+    <text x="420" y="176" font-size="11" fill="var(--muted)">M, kürenin içinden dolaşarak</text>
+    <text x="420" y="192" font-size="11" fill="var(--muted)">dengeye döner; boyu yol boyunca</text>
+    <text x="420" y="208" font-size="11" fill="var(--muted)">M₀'dan küçüktür.</text>
+  </g>
+</svg>
+
+<div class="mrsim" data-sim="bloch" data-params='{"T1":830,"T2":80,"alpha":90,"df":5,"Tmax":400}'></div>
+
+*Dene:* Dönen çerçevede 90° sonrası (Δf = 5 Hz): M spiral çizerek z'ye toparlanır; dönüş Δf'den, küçülme T₂'den, yükselme T₁'den gelir. Δf'yi 0 yap: spiral kaybolur. T₂'yi 2000 ms yap: dik pay neredeyse sabit kalır, yalnız döner.
+:::
+
+::: {.step}
+### <span class="stepno">043</span> Bloch denklemini sayısal çözmek {#s043}
+
+Kapalı çözüm yalnız alan sabitken vardır (M10). Gerçek sekanslarda B₁ ve gradientler zamanla değişir; sayısal çözüm gerekir. M01'deki RK4 tam bu iş içindir (M01, adım 010):
+
+1. Durum $\mathbf M$; sağ taraf $f(t, \mathbf M) = \gamma\,\mathbf M\times\mathbf B_{\text{eff}}(t)$ + sönme terimleri.
+2. Her adımda $\mathbf M_{n+1} = \text{RK4}(f,\ t_n,\ \mathbf M_n,\ h)$.
+
+Tek kural: adım $h$, en hızlı hareketten çok küçük olmalıdır. Laboratuvarda bu ~1 ns demektir (1 ms'lik bir sekans için milyonlarca adım); dönen çerçevede ~100 µs yeter. Bu yüzden Bloch denklemi hep dönen çerçevede çözülür. Aynı adımla Euler (M01, adım 009) hem hata biriktirir hem M'nin boyunu şişirir; RK4 binlerce kat daha doğrudur. Alanın sabit olduğu parçalarda sayısal çözüm, M10'daki kapalı çözümle eşleşmelidir; yukarıdaki simülasyonun okuma panelinde bu karşılaştırma görülür.
+:::
+
+## Modül kontrol listesi
+
+- [ ] Bloch denklemini yazabilir; döndürme ve dengeye dönüş terimlerinin ne yaptığını söyleyebilirim.
+- [ ] z satırında $B_z$ olmadığını, $M_z$'yi yalnız B₁ ve $T_1$'in değiştirdiğini açıklayabilirim.
+- [ ] Döndürmenin M'nin boyunu koruduğunu, dengeye dönüşün değiştirdiğini; "faz → konum, genlik → doku" ayrımını söyleyebilirim.
+- [ ] Bloch denkleminin neden dönen çerçevede ve RK4 ile çözüldüğünü açıklayabilirim.

@@ -1,0 +1,120 @@
+---
+title: "M11 · T1 Relaxation"
+subtitle: "Adımlar 048–051 · Bölüm P3"
+---
+
+::: {.chain}
+<span>1 · M'yi yatır (RF darbesi)</span><i>→</i><span>2 · hareket denklemi (Bloch)</span><i>→</i><span>3 · darbeden sonra: FID ve toparlanma</span><i>→</i><span class="on">4 · T₁: hız ve kontrast</span><i>→</i><span>5 · T₂ ve T₂*: dik payın kaybı</span>
+:::
+
+**Girdi:** alan yönündeki payın toparlanma eğrisi. **Çıktı:** $T_1$'in ölçeği, nedeni ve dokular arasındaki $T_1$ farkını kontrasta çeviren düğme (TR).
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">048</span> T₁'in ölçeği: %63, %95, 5T₁ {#s048}
+
+$T_1$, toparlanmanın **tam süresi değil, ölçeğidir**: her $T_1$ süresinde kalan açığın %63'ü kapanır (M10, adım 044).
+
+| geçen süre | toparlanan |
+|---|---|
+| $T_1$ | %63.2 |
+| $2T_1$ | %86.5 |
+| $3T_1$ | %95.0 |
+| $4T_1$ | %98.2 |
+| $5T_1$ | %99.3 |
+
+- "Tam toparlanma için TR ≥ 5T₁": BOS için 20 s, beyaz cevher için ~4 s.
+- %100'e hiçbir zaman ulaşılmaz, yalnız yaklaşılır. İlk $T_1$ %63 kazandırır, beşinci $T_1$ yalnız %1.1.
+- 3 T değerleri: yağ 380, beyaz cevher 830, gri cevher 1330, kas 1400, BOS 4000 ms. Kısa $T_1$ = hızlı toparlanma.
+- Başlangıç eğimiyle çizilen teğet, M₀'a tam $T_1$ anında ulaşır: ölçülen bir eğriden $T_1$'i cetvelle okumanın yolu.
+
+<div class="mrsim" data-sim="relax" data-params='{"mode":"t1","T1":830,"T1b":4000,"Mz0":0}'></div>
+
+*Dene:* Beyaz cevher (kalın) ve BOS (noktalı), 90° sonrası; eğrinin üstünde nT₁ yüzdeleri yazılıdır. t = 500 ms'de iki eğri arasındaki dikey fark kontrasttır. 2. dokunun T₁'ini 380 ms (yağ) yap: yağ 500 ms'de %73'tedir.
+:::
+
+::: {.step}
+### <span class="stepno">049</span> Neden toparlanır: çevreyle enerji alışverişi {#s049}
+
+90° darbeden sonra spin sistemi fazla enerji taşır; ↑/↓ fazlalığı silinmiştir (M05). Bu enerji çevreye, yani moleküllerin hareketine (*lattice*) gitmelidir; bu yüzden $T_1$'e *spin–lattice* gevşemesi denir. Ama proton çevreyle yalnız manyetik alan üzerinden konuşur ve seviye atlamak için **Larmor frekansında** salınan bir alan gerekir (M08'deki rezonans).
+
+Bu alanı komşu moleküller üretir: her proton komşularının küçük alanını görür, moleküller rastgele döndükçe bu yerel alan dalgalanır. Dalgalanmanın Larmor frekansındaki payı ↑↔↓ geçişlerini tetikler; geçiş hızı $1/T_1$'dir:
+
+$$\frac{1}{T_1} \propto J(\omega_0) = \frac{2\tau_c}{1 + \omega_0^2\tau_c^2}$$
+
+$\tau_c$, yerel alanın "hafızası"dır (korelasyon zamanı).
+
+- Çok hızlı hareket (serbest su, BOS): Larmor frekansında az güç → $T_1$ uzun.
+- $\omega_0\tau_c \approx 1$: güç en çok → $T_1$ en kısa.
+- Çok yavaş hareket (katıya doğru): yine az güç → $T_1$ uzun.
+- **B₀ büyüdükçe $T_1$ uzar** (dokuda $\omega_0\tau_c \gtrsim 1$): beyaz cevher 1.5 T'de ~600, 3 T'de ~830, 7 T'de ~1200 ms. $T_2$ ise alandan pek etkilenmez (M12).
+
+Darbenin yüklediği enerji çok küçüktür (1 mm³ suda ~10⁻¹¹ J); hastayı ısıtan bu değil, RF'nin dokuda oluşturduğu akımlardır (SAR).
+
+<svg viewBox="0 0 640 262" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Toparlanma hizi 1/T1 molekul hareketinin hizina ve alana baglidir">
+  <defs><marker id="m11j" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="70" y="22" font-weight="700">toparlanma hızı 1/T₁: yerel alanın Larmor frekansındaki payı</text>
+    <line x1="64" y1="200" x2="590" y2="200" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m11j)"/>
+    <line x1="70" y1="206" x2="70" y2="36" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m11j)"/>
+    <text x="78" y="44" font-size="11" fill="var(--muted)">1/T₁ (bağıl)</text>
+    <text x="70" y="216" font-size="10" fill="var(--muted)" text-anchor="middle">10⁻¹²</text><text x="237" y="216" font-size="10" fill="var(--muted)" text-anchor="middle">10⁻¹⁰</text><text x="403" y="216" font-size="10" fill="var(--muted)" text-anchor="middle">10⁻⁸</text><text x="570" y="216" font-size="10" fill="var(--muted)" text-anchor="middle">10⁻⁶</text>
+    <text x="590" y="232" font-size="10.5" fill="var(--muted)" text-anchor="end">τ_c (s): molekül hareketinin "hafızası" →</text>
+    <polyline points="70.0,199.9 71.7,199.9 73.3,199.9 75.0,199.9 76.7,199.9 78.3,199.8 80.0,199.8 81.7,199.8 83.3,199.8 85.0,199.8 86.7,199.8 88.3,199.8 90.0,199.8 91.7,199.8 93.3,199.8 95.0,199.8 96.7,199.7 98.3,199.7 100.0,199.7 101.7,199.7 103.3,199.7 105.0,199.7 106.7,199.7 108.3,199.7 110.0,199.6 111.7,199.6 113.3,199.6 115.0,199.6 116.7,199.6 118.3,199.5 120.0,199.5 121.7,199.5 123.3,199.5 125.0,199.4 126.7,199.4 128.3,199.4 130.0,199.4 131.7,199.3 133.3,199.3 135.0,199.3 136.7,199.2 138.3,199.2 140.0,199.2 141.7,199.1 143.3,199.1 145.0,199.0 146.7,199.0 148.3,199.0 150.0,198.9 151.7,198.9 153.3,198.8 155.0,198.7 156.7,198.7 158.3,198.6 160.0,198.6 161.7,198.5 163.3,198.4 165.0,198.3 166.7,198.3 168.3,198.2 170.0,198.1 171.7,198.0 173.3,197.9 175.0,197.8 176.7,197.7 178.3,197.6 180.0,197.5 181.7,197.4 183.3,197.2 185.0,197.1 186.7,197.0 188.3,196.8 190.0,196.7 191.7,196.5 193.3,196.4 195.0,196.2 196.7,196.0 198.3,195.8 200.0,195.6 201.7,195.4 203.3,195.2 205.0,195.0 206.7,194.7 208.3,194.5 210.0,194.2 211.7,194.0 213.3,193.7 215.0,193.4 216.7,193.1 218.3,192.7 220.0,192.4 221.7,192.1 223.3,191.7 225.0,191.3 226.7,190.9 228.3,190.4 230.0,190.0 231.7,189.5 233.3,189.0 235.0,188.5 236.7,188.0 238.3,187.4 240.0,186.8 241.7,186.2 243.3,185.6 245.0,184.9 246.7,184.2 248.3,183.4 250.0,182.7 251.7,181.8 253.3,181.0 255.0,180.1 256.7,179.2 258.3,178.2 260.0,177.2 261.7,176.1 263.3,175.0 265.0,173.9 266.7,172.7 268.3,171.4 270.0,170.1 271.7,168.7 273.3,167.2 275.0,165.7 276.7,164.2 278.3,162.5 280.0,160.8 281.7,159.0 283.3,157.2 285.0,155.3 286.7,153.3 288.3,151.2 290.0,149.0 291.7,146.8 293.3,144.4 295.0,142.0 296.7,139.5 298.3,136.9 300.0,134.2 301.7,131.5 303.3,128.6 305.0,125.7 306.7,122.7 308.3,119.6 310.0,116.4 311.7,113.2 313.3,109.9 315.0,106.6 316.7,103.2 318.3,99.8 320.0,96.3 321.7,92.9 323.3,89.4 325.0,86.0 326.7,82.6 328.3,79.3 330.0,76.0 331.7,72.8 333.3,69.8 335.0,66.9 336.7,64.1 338.3,61.6 340.0,59.2 341.7,57.1 343.3,55.2 345.0,53.6 346.7,52.3 348.3,51.3 350.0,50.5 351.7,50.1 353.3,50.0 355.0,50.2 356.7,50.7 358.3,51.6 360.0,52.7 361.7,54.2 363.3,55.9 365.0,57.8 366.7,60.0 368.3,62.5 370.0,65.1 371.7,67.9 373.3,70.8 375.0,73.9 376.7,77.1 378.3,80.4 380.0,83.8 381.7,87.2 383.3,90.6 385.0,94.1 386.7,97.5 388.3,100.9 390.0,104.4 391.7,107.7 393.3,111.1 395.0,114.3 396.7,117.5 398.3,120.7 400.0,123.7 401.7,126.7 403.3,129.6 405.0,132.4 406.7,135.2 408.3,137.8 410.0,140.4 411.7,142.9 413.3,145.2 415.0,147.6 416.7,149.8 418.3,151.9 420.0,154.0 421.7,155.9 423.3,157.8 425.0,159.7 426.7,161.4 428.3,163.1 430.0,164.7 431.7,166.3 433.3,167.7 435.0,169.2 436.7,170.5 438.3,171.8 440.0,173.1 441.7,174.3 443.3,175.4 445.0,176.5 446.7,177.6 448.3,178.6 450.0,179.5 451.7,180.4 453.3,181.3 455.0,182.1 456.7,182.9 458.3,183.7 460.0,184.4 461.7,185.1 463.3,185.8 465.0,186.4 466.7,187.0 468.3,187.6 470.0,188.2 471.7,188.7 473.3,189.2 475.0,189.7 476.7,190.2 478.3,190.6 480.0,191.0 481.7,191.4 483.3,191.8 485.0,192.2 486.7,192.5 488.3,192.9 490.0,193.2 491.7,193.5 493.3,193.8 495.0,194.1 496.7,194.3 498.3,194.6 500.0,194.8 501.7,195.1 503.3,195.3 505.0,195.5 506.7,195.7 508.3,195.9 510.0,196.1 511.7,196.3 513.3,196.4 515.0,196.6 516.7,196.7 518.3,196.9 520.0,197.0 521.7,197.2 523.3,197.3 525.0,197.4 526.7,197.5 528.3,197.6 530.0,197.7 531.7,197.8 533.3,197.9 535.0,198.0 536.7,198.1 538.3,198.2 540.0,198.3 541.7,198.4 543.3,198.4 545.0,198.5 546.7,198.6 548.3,198.6 550.0,198.7 551.7,198.8 553.3,198.8 555.0,198.9 556.7,198.9 558.3,199.0 560.0,199.0 561.7,199.1 563.3,199.1 565.0,199.1 566.7,199.2 568.3,199.2 570.0,199.3" fill="none" stroke="var(--l-sim)" stroke-width="2.6"/>
+    <polyline points="70.0,199.9 71.7,199.9 73.3,199.9 75.0,199.9 76.7,199.9 78.3,199.8 80.0,199.8 81.7,199.8 83.3,199.8 85.0,199.8 86.7,199.8 88.3,199.8 90.0,199.8 91.7,199.8 93.3,199.8 95.0,199.8 96.7,199.7 98.3,199.7 100.0,199.7 101.7,199.7 103.3,199.7 105.0,199.7 106.7,199.7 108.3,199.7 110.0,199.6 111.7,199.6 113.3,199.6 115.0,199.6 116.7,199.6 118.3,199.5 120.0,199.5 121.7,199.5 123.3,199.5 125.0,199.4 126.7,199.4 128.3,199.4 130.0,199.4 131.7,199.3 133.3,199.3 135.0,199.3 136.7,199.2 138.3,199.2 140.0,199.2 141.7,199.1 143.3,199.1 145.0,199.0 146.7,199.0 148.3,199.0 150.0,198.9 151.7,198.9 153.3,198.8 155.0,198.7 156.7,198.7 158.3,198.6 160.0,198.6 161.7,198.5 163.3,198.4 165.0,198.3 166.7,198.3 168.3,198.2 170.0,198.1 171.7,198.0 173.3,197.9 175.0,197.8 176.7,197.7 178.3,197.6 180.0,197.5 181.7,197.4 183.3,197.2 185.0,197.1 186.7,197.0 188.3,196.8 190.0,196.7 191.7,196.5 193.3,196.4 195.0,196.2 196.7,196.0 198.3,195.8 200.0,195.6 201.7,195.4 203.3,195.2 205.0,195.0 206.7,194.8 208.3,194.5 210.0,194.2 211.7,194.0 213.3,193.7 215.0,193.4 216.7,193.1 218.3,192.8 220.0,192.4 221.7,192.1 223.3,191.7 225.0,191.3 226.7,190.9 228.3,190.5 230.0,190.0 231.7,189.6 233.3,189.1 235.0,188.6 236.7,188.0 238.3,187.5 240.0,186.9 241.7,186.3 243.3,185.7 245.0,185.0 246.7,184.3 248.3,183.6 250.0,182.8 251.7,182.0 253.3,181.2 255.0,180.4 256.7,179.5 258.3,178.5 260.0,177.6 261.7,176.6 263.3,175.5 265.0,174.4 266.7,173.3 268.3,172.2 270.0,170.9 271.7,169.7 273.3,168.4 275.0,167.0 276.7,165.7 278.3,164.2 280.0,162.8 281.7,161.3 283.3,159.7 285.0,158.1 286.7,156.5 288.3,154.9 290.0,153.2 291.7,151.5 293.3,149.8 295.0,148.1 296.7,146.3 298.3,144.6 300.0,142.9 301.7,141.2 303.3,139.5 305.0,137.9 306.7,136.3 308.3,134.8 310.0,133.4 311.7,132.0 313.3,130.7 315.0,129.6 316.7,128.5 318.3,127.6 320.0,126.8 321.7,126.1 323.3,125.6 325.0,125.2 326.7,125.0 328.3,125.0 330.0,125.1 331.7,125.4 333.3,125.8 335.0,126.4 336.7,127.1 338.3,128.0 340.0,129.0 341.7,130.1 343.3,131.3 345.0,132.6 346.7,134.0 348.3,135.5 350.0,137.0 351.7,138.6 353.3,140.3 355.0,142.0 356.7,143.7 358.3,145.4 360.0,147.1 361.7,148.8 363.3,150.6 365.0,152.3 366.7,153.9 368.3,155.6 370.0,157.2 371.7,158.8 373.3,160.4 375.0,161.9 376.7,163.4 378.3,164.9 380.0,166.3 381.7,167.7 383.3,169.0 385.0,170.3 386.7,171.5 388.3,172.7 390.0,173.8 391.7,174.9 393.3,176.0 395.0,177.0 396.7,178.0 398.3,179.0 400.0,179.9 401.7,180.8 403.3,181.6 405.0,182.4 406.7,183.2 408.3,183.9 410.0,184.6 411.7,185.3 413.3,185.9 415.0,186.6 416.7,187.2 418.3,187.7 420.0,188.3 421.7,188.8 423.3,189.3 425.0,189.8 426.7,190.2 428.3,190.7 430.0,191.1 431.7,191.5 433.3,191.9 435.0,192.2 436.7,192.6 438.3,192.9 440.0,193.2 441.7,193.5 443.3,193.8 445.0,194.1 446.7,194.4 448.3,194.6 450.0,194.9 451.7,195.1 453.3,195.3 455.0,195.5 456.7,195.7 458.3,195.9 460.0,196.1 461.7,196.3 463.3,196.4 465.0,196.6 466.7,196.8 468.3,196.9 470.0,197.0 471.7,197.2 473.3,197.3 475.0,197.4 476.7,197.5 478.3,197.6 480.0,197.8 481.7,197.9 483.3,198.0 485.0,198.0 486.7,198.1 488.3,198.2 490.0,198.3 491.7,198.4 493.3,198.4 495.0,198.5 496.7,198.6 498.3,198.6 500.0,198.7 501.7,198.8 503.3,198.8 505.0,198.9 506.7,198.9 508.3,199.0 510.0,199.0 511.7,199.1 513.3,199.1 515.0,199.1 516.7,199.2 518.3,199.2 520.0,199.3 521.7,199.3 523.3,199.3 525.0,199.4 526.7,199.4 528.3,199.4 530.0,199.4 531.7,199.5 533.3,199.5 535.0,199.5 536.7,199.5 538.3,199.6 540.0,199.6 541.7,199.6 543.3,199.6 545.0,199.6 546.7,199.6 548.3,199.7 550.0,199.7 551.7,199.7 553.3,199.7 555.0,199.7 556.7,199.7 558.3,199.7 560.0,199.8 561.7,199.8 563.3,199.8 565.0,199.8 566.7,199.8 568.3,199.8 570.0,199.8" fill="none" stroke="var(--l-fizik)" stroke-width="2.6"/>
+    <rect x="320.0" y="40" width="83.3" height="160" fill="var(--l-mat)" fill-opacity=".10"/>
+    <text x="361.7" y="194" font-size="10.5" fill="var(--l-mat)" text-anchor="middle">doku suyu</text>
+    <text x="96" y="176" font-size="10.5" fill="var(--muted)">serbest su: hızlı → T₁ uzun</text>
+    <text x="590" y="140" text-anchor="end" font-size="10.5" fill="var(--muted)">katıya doğru: yavaş → T₁ uzun</text>
+    <g font-size="11.5">
+      <line x1="420" y1="88" x2="444" y2="88" stroke="var(--l-sim)" stroke-width="2.6"/><text x="450" y="92">1.5 T</text>
+      <line x1="420" y1="108" x2="444" y2="108" stroke="var(--l-fizik)" stroke-width="2.6"/><text x="450" y="112">3 T</text>
+    </g>
+    <text x="70" y="252" font-size="11" fill="var(--muted)">doku bölgesinde 3 T eğrisi daha aşağıda: toparlanma yavaş, T₁ daha uzun</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">050</span> T₁ farkı kontrast üretir: TR düğmesi {#s050}
+
+Dokuları **yarış ortasında** yakalarsak $T_1$ farkı parlaklık farkına dönüşür. Her TR'de bir 90° darbe atılırsa, darbeden hemen önceki $M_z(TR) = M_0(1 - e^{-TR/T_1})$ sinyal olur:
+
+- TR = 500 ms'de yağ %73, beyaz cevher %45, gri cevher %31, BOS %12 toparlanmıştır. Parlaklık sıralaması budur: kısa $T_1$ parlaktır.
+- TR çok kısaysa kimse toparlanmamış, çok uzunsa herkes toparlanmıştır; iki uçta da $T_1$ farkı silinir. Fark arada bir TR'de en büyüktür:
+
+$$TR_{\text{opt}} = \frac{\ln(T_{1B}/T_{1A})}{1/T_{1A} - 1/T_{1B}}\qquad(\text{beyaz–gri cevher: } \approx 1040\ \text{ms, } \rho \text{ eşit sayılırsa})$$
+
+- Gerçekte proton yoğunluğu ρ da çarpar; uzun TR'de yalnız ρ farkı kalır (PD ağırlığı). Klinik T1w'de TR ≈ 400–700 ms seçilmesinin nedeni budur.
+
+Kontrast bir **seçimdir** (TR bizim); $T_1$ ise dokunun özelliğidir (ayrıntı M22).
+
+<div class="mrsim" data-sim="contrast" data-params='{"mode":"se","TR":500,"TE":15,"A":"Beyaz cevher","B":"Gri cevher"}'></div>
+
+*Dene:* TR'yi 100 → 500 → 1250 → 4000 ms yap ve çubuk grafikteki beyaz/gri cevher sıralamasının nasıl değiştiğine bak. TE'yi 15 ms'de tut (T₂ etkisini bastır).
+:::
+
+::: {.step}
+### <span class="stepno">051</span> T₁ haritası ile T1-ağırlıklı görüntü farklıdır {#s051}
+
+- **T1-ağırlıklı görüntü** tek bir çekimdir: $S \propto \rho\,(1 - e^{-TR/T_1})\,e^{-TE/T_2}$. $T_1$ farkı sinyal farkına çevrilmiştir, ama birim keyfidir ve ρ ile $T_2$ de karışır. Kısa $T_1$ parlaktır.
+- **T₁ haritası** her vokselde $T_1$'in sayısal değerini (ms) verir. Aynı kesit birden çok TI (inversion recovery, M10 adım 046) ya da birden çok TR ile çekilir ve her voksele genel çözüm uydurulur; logaritmik eksende eğimden de okunabilir. Uzun $T_1$ büyük değerdir: parlaklık sıralaması T1w'nin **tersidir**.
+
+| | T1w görüntü | T₁ haritası |
+|---|---|---|
+| birim | keyfi | ms |
+| neye bağlı | ρ, $T_1$, $T_2$, TR, TE | yalnız $T_1$ (ideal) |
+| kısa $T_1$ (yağ) | parlak | küçük değer (koyu) |
+| uzun $T_1$ (BOS) | koyu | büyük değer (parlak) |
+| çekim | 1 | 3–5 + uydurma |
+
+T1w, parametreden sinyale giden **ileri** yöndür; harita, sinyallerden parametreye giden **ters** yöndür.
+:::
+
+## Modül kontrol listesi
+
+- [ ] $T_1$'in tam toparlanma süresi değil bir ölçek olduğunu ve %63 … %99.3 tablosunu biliyorum.
+- [ ] Spin–lattice mekanizmasını $J(\omega_0)$ ile anlatabilir, $T_1$'in B₀ ile neden uzadığını söyleyebilirim.
+- [ ] TR'nin $T_1$ farkını kontrasta çevirdiğini; çok kısa ve çok uzun TR'de kontrastın kaybolduğunu gösterebilirim.
+- [ ] T₁ haritası ile T1-ağırlıklı görüntüyü ayırabilirim.

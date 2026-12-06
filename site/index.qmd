@@ -1,0 +1,135 @@
+---
+title: "Öğrenme Haritası"
+subtitle: "112 adım · 27 modül · 8 bölüm"
+---
+
+::: {.chain}
+<span>proton</span><i>→</i><span>spin</span><i>→</i><span>μ</span><i>→</i><span>B₀</span><i>→</i><span>Zeeman</span><i>→</i><span>M₀</span><i>→</i><span>Larmor</span><i>→</i><span>RF/B₁</span><i>→</i><span>rezonans</span><i>→</i><span>Bloch</span><i>→</i><span>T₁/T₂/T₂*</span><i>→</i><span>sinyal</span><i>→</i><span>ADC</span><i>→</i><span>gradient</span><i>→</i><span>spatial encoding</span><i>→</i><span>k‑uzayı</span><i>→</i><span>FFT</span><i>→</i><span>görüntü</span><i>→</i><span>sekans</span><i>→</i><span>T1w</span>
+:::
+
+**Nasıl çalışılır:** Her modül ölçüm zincirinin bir aşamasıdır. Üstteki şerit aşamayı, **Girdi/Çıktı** satırı modülün neyi alıp neyi ürettiğini gösterir. Adımlar sırayla okunur; şekiller ve *Dene:* satırlı simülasyonlar sonucu gözle doğrulamak içindir. Jupyter laboratuvarı (`notebooks/`) aynı hesapları `mrlab` ile yapar.
+
+Mimari ve tasarım ilkeleri: `ARCHITECTURE.md`. Sembol sözlüğü: [Semboller](symbols.qmd). Tüm simülasyonlar tek sayfada: [Simülasyon Laboratuvarı](simulations.qmd).
+
+## P1 · Temeller: Matematik Dili
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M00 · Matematiksel Temeller: Vektörler ve Kompleks Sayılar](modules/m00-matematiksel-temeller.qmd) | 001–007 (7) | Vektör: üç sayı, bir ok … Gerçek sinyal iki oktur; Fourier bu yüzden kompleks |
+| [M01 · Kalkülüs ve Diferansiyel Denklemlere Hazırlık](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd) | 008–014 (7) | Fonksiyon, türev ve diferansiyel denklem … dz/dt = a·z: sönme, dönme, spiral |
+| [M02 · Atomdan görüntüye MR problemi](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd) | 015–016 (2) | Protondan görüntüye tek zincir … Spin, moment, manyetizasyon, sinyal: dört ayrı basamak |
+
+## P2 · Spin, Manyetik Moment ve Denge Manyetizasyonu
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M03 · Atomdan Hidrojen Çekirdeğine](modules/m03-atomdan-hidrojen-cekirdegine.qmd) | 017–019 (3) | Ne ölçüyoruz: hidrojen çekirdeği … Ölçünce yalnız iki sonuç: ↑ ya da ↓ |
+| [M04 · Manyetik Moment ve Spin: Fiziksel Sezgi](modules/m04-manyetik-moment-ve-spin.qmd) | 020–024 (5) | Eğik ok: ölçüm olasılığı … Sinyal: dönen dik pay bobinde gerilim üretir |
+| [M05 · Manyetik Alan B₀ ve Zeeman Fiziği](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd) | 025–028 (4) | B₀ ve iki enerji seviyesi … M₀ neye bağlı: alan ve proton yoğunluğu |
+| [M06 · Larmor Frekansı ve Presesyon](modules/m06-larmor-frekansi-ve-presesyon.qmd) | 029–031 (3) | Bilgi yavaş değişimde: taşıyıcı ve zarf … Frekans farkı: dönen çerçevede yavaş dönme ve faz |
+| [M07 · Çok Sayıda Spin ve Faz Dağılımı](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd) | 032–034 (3) | Enine manyetizasyon: dik payları dört adımda toplamak … Faz dağılması |
+
+## P3 · Uyarma ve Dinamik: RF, Bloch, Relaxation
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M08 · RF Alanı B₁ ve Rezonans](modules/m08-rf-alani-b1-ve-rezonans.qmd) | 035–040 (6) | B₁: B₀'a dik, Larmor frekansında dönen zayıf alan … Bant genişliği ve seçici darbe |
+| [M09 · Bloch Denklemlerine Giriş](modules/m09-bloch-denklemlerine-giris.qmd) | 041–043 (3) | Bloch denklemi: döndür ve dengeye çek … Bloch denklemini sayısal çözmek |
+| [M10 · 90° ve 180° Pulse Sonrası Dinamikler](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd) | 044–047 (4) | Darbeden sonra: başlangıç ve genel çözüm … T₁ ve T₂ yan yana |
+| [M11 · T1 Relaxation](modules/m11-t1-relaxation.qmd) | 048–051 (4) | T₁'in ölçeği: %63, %95, 5T₁ … T₁ haritası ile T1-ağırlıklı görüntü farklıdır |
+| [M12 · T2 ve T2* Relaxation](modules/m12-t2-ve-t2-relaxation.qmd) | 052–054 (3) | T₂: dik payın geri alınamaz kaybı … FID T₂* ile söner; echo T₂'yi kurtarır |
+
+## P4 · Sinyal, Örnekleme ve Echo
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M13 · MR Sinyalinin Fiziksel Oluşumu](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd) | 055–059 (5) | Bobin: dönen dik pay gerilim üretir … Ham veri: gürültülü FID ve SNR |
+| [M14 · ADC, Sampling ve Dijital Sinyal](modules/m14-adc-sampling-ve-dijital-sinyal.qmd) | 060–063 (4) | ADC: her Δt'de bir sayı … Okuma süresi, çözünürlük, bant genişliği |
+| [M15 · Spin Echo ve Echo Kavramı](modules/m15-spin-echo-ve-echo-kavrami.qmd) | 064–067 (4) | Spin echo sırası: 90° → 180° → echo … TE düğmesi: T₂ ağırlığı |
+
+## P5 · Uzamsal Kodlama ve k-Uzayı
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M16 · Gradient Manyetik Alanları](modules/m16-gradient-manyetik-alanlari.qmd) | 068–071 (4) | Gradient: alanı konuma göre eğmek … Donanım sınırları: slew rate ve dB/dt |
+| [M17 · Spatial Encoding](modules/m17-spatial-encoding.qmd) | 072–076 (5) | Dilim seçme: B_z açıkken seçici B₁ darbesi … Gradient echo: satırın ortasında k = 0 |
+| [M18 · k‑Space](modules/m18-k-space.qmd) | 077–081 (5) | k-uzayı görüntü değildir: her hücre bir desen … Satır sırası: merkez ne zaman alınır? |
+
+## P6 · Fourier, Rekonstrüksiyon ve Radon/CT
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M19 · Fourier Dönüşümüne Giriş](modules/m19-fourier-donusumune-giris.qmd) | 082–087 (6) | Fourier fikri: sinyal = dönen fazörlerin toplamı … İki boyut; büyüklük “ne kadar”, faz “nerede” |
+| [M20 · k‑Space → Image Reconstruction](modules/m20-k-space-image-reconstruction.qmd) | 088–093 (6) | Rekonstrüksiyon: ρ̂ = ifft2c(S) … Hareket ve faz tutarsızlığı: hayaletler |
+| [M21 · Radon Dönüşümü ve CT ile Karşılaştırma](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd) | 094–097 (4) | Radon dönüşümü: projeksiyon ve sinogram … Radyal MRI: MRI'nın kendi sinogramı |
+
+## P7 · Sekanslar ve T1-Weighted Kontrast
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M22 · Sekans ve Kontrast Düğmeleri](modules/m22-sekans-ve-kontrast-dugmeleri.qmd) | 098–101 (4) | Sekans: zaman programı ve üç düğme … Inversion recovery: dokuyu susturmak (STIR, FLAIR) |
+| [M23 · T1‑Weighted Görüntü Baştan Sona](modules/m23-t1w-goruntu-bastan-sona.qmd) | 102–103 (2) | Dijital hastadan görüntüye: tek denklem, tek zincir … Düğmeleri çevir: T1w, T2w, PD ve CNR |
+
+## P8 · Gerçek Görüntü: Kalite, Hız ve Cihaz
+
+| Modül | Adımlar | İçerik |
+|---|---|---|
+| [M24 · Görüntü Kalitesi: Gürültü ve Artefaktlar](modules/m24-goruntu-kalitesi.qmd) | 104–106 (3) | Gürültü ve SNR bütçesi … Genel sinyal denklemi: suçlu terimi bul |
+| [M25 · Hızlı Görüntüleme: Echo Treni, EPI ve 3B](modules/m25-hizli-goruntuleme.qmd) | 107–109 (3) | k-uzayını hızlı doldurmak: echo treni, partial Fourier, paralel … 3B: ikinci faz kodlama ve izotropik voksel |
+| [M26 · Cihazdan DICOM'a](modules/m26-cihazdan-dicoma.qmd) | 110–112 (3) | Donanım: mıknatıs, gradient, RF ve alıcı zinciri … Nereye gidilir |
+
+## Tüm adımlar
+
+**M00 Matematiksel Temeller: Vektörler ve Kompleks Sayılar** — [001](modules/m00-matematiksel-temeller.qmd#s001) · [002](modules/m00-matematiksel-temeller.qmd#s002) · [003](modules/m00-matematiksel-temeller.qmd#s003) · [004](modules/m00-matematiksel-temeller.qmd#s004) · [005](modules/m00-matematiksel-temeller.qmd#s005) · [006](modules/m00-matematiksel-temeller.qmd#s006) · [007](modules/m00-matematiksel-temeller.qmd#s007)
+
+**M01 Kalkülüs ve Diferansiyel Denklemlere Hazırlık** — [008](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s008) · [009](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s009) · [010](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s010) · [011](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s011) · [012](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s012) · [013](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s013) · [014](modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd#s014)
+
+**M02 Atomdan görüntüye MR problemi** — [015](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd#s015) · [016](modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd#s016)
+
+**M03 Atomdan Hidrojen Çekirdeğine** — [017](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s017) · [018](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s018) · [019](modules/m03-atomdan-hidrojen-cekirdegine.qmd#s019)
+
+**M04 Manyetik Moment ve Spin: Fiziksel Sezgi** — [020](modules/m04-manyetik-moment-ve-spin.qmd#s020) · [021](modules/m04-manyetik-moment-ve-spin.qmd#s021) · [022](modules/m04-manyetik-moment-ve-spin.qmd#s022) · [023](modules/m04-manyetik-moment-ve-spin.qmd#s023) · [024](modules/m04-manyetik-moment-ve-spin.qmd#s024)
+
+**M05 Manyetik Alan B₀ ve Zeeman Fiziği** — [025](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s025) · [026](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s026) · [027](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s027) · [028](modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd#s028)
+
+**M06 Larmor Frekansı ve Presesyon** — [029](modules/m06-larmor-frekansi-ve-presesyon.qmd#s029) · [030](modules/m06-larmor-frekansi-ve-presesyon.qmd#s030) · [031](modules/m06-larmor-frekansi-ve-presesyon.qmd#s031)
+
+**M07 Çok Sayıda Spin ve Faz Dağılımı** — [032](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s032) · [033](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s033) · [034](modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd#s034)
+
+**M08 RF Alanı B₁ ve Rezonans** — [035](modules/m08-rf-alani-b1-ve-rezonans.qmd#s035) · [036](modules/m08-rf-alani-b1-ve-rezonans.qmd#s036) · [037](modules/m08-rf-alani-b1-ve-rezonans.qmd#s037) · [038](modules/m08-rf-alani-b1-ve-rezonans.qmd#s038) · [039](modules/m08-rf-alani-b1-ve-rezonans.qmd#s039) · [040](modules/m08-rf-alani-b1-ve-rezonans.qmd#s040)
+
+**M09 Bloch Denklemlerine Giriş** — [041](modules/m09-bloch-denklemlerine-giris.qmd#s041) · [042](modules/m09-bloch-denklemlerine-giris.qmd#s042) · [043](modules/m09-bloch-denklemlerine-giris.qmd#s043)
+
+**M10 90° ve 180° Pulse Sonrası Dinamikler** — [044](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s044) · [045](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s045) · [046](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s046) · [047](modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd#s047)
+
+**M11 T1 Relaxation** — [048](modules/m11-t1-relaxation.qmd#s048) · [049](modules/m11-t1-relaxation.qmd#s049) · [050](modules/m11-t1-relaxation.qmd#s050) · [051](modules/m11-t1-relaxation.qmd#s051)
+
+**M12 T2 ve T2* Relaxation** — [052](modules/m12-t2-ve-t2-relaxation.qmd#s052) · [053](modules/m12-t2-ve-t2-relaxation.qmd#s053) · [054](modules/m12-t2-ve-t2-relaxation.qmd#s054)
+
+**M13 MR Sinyalinin Fiziksel Oluşumu** — [055](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s055) · [056](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s056) · [057](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s057) · [058](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s058) · [059](modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd#s059)
+
+**M14 ADC, Sampling ve Dijital Sinyal** — [060](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s060) · [061](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s061) · [062](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s062) · [063](modules/m14-adc-sampling-ve-dijital-sinyal.qmd#s063)
+
+**M15 Spin Echo ve Echo Kavramı** — [064](modules/m15-spin-echo-ve-echo-kavrami.qmd#s064) · [065](modules/m15-spin-echo-ve-echo-kavrami.qmd#s065) · [066](modules/m15-spin-echo-ve-echo-kavrami.qmd#s066) · [067](modules/m15-spin-echo-ve-echo-kavrami.qmd#s067)
+
+**M16 Gradient Manyetik Alanları** — [068](modules/m16-gradient-manyetik-alanlari.qmd#s068) · [069](modules/m16-gradient-manyetik-alanlari.qmd#s069) · [070](modules/m16-gradient-manyetik-alanlari.qmd#s070) · [071](modules/m16-gradient-manyetik-alanlari.qmd#s071)
+
+**M17 Spatial Encoding** — [072](modules/m17-spatial-encoding.qmd#s072) · [073](modules/m17-spatial-encoding.qmd#s073) · [074](modules/m17-spatial-encoding.qmd#s074) · [075](modules/m17-spatial-encoding.qmd#s075) · [076](modules/m17-spatial-encoding.qmd#s076)
+
+**M18 k‑Space** — [077](modules/m18-k-space.qmd#s077) · [078](modules/m18-k-space.qmd#s078) · [079](modules/m18-k-space.qmd#s079) · [080](modules/m18-k-space.qmd#s080) · [081](modules/m18-k-space.qmd#s081)
+
+**M19 Fourier Dönüşümüne Giriş** — [082](modules/m19-fourier-donusumune-giris.qmd#s082) · [083](modules/m19-fourier-donusumune-giris.qmd#s083) · [084](modules/m19-fourier-donusumune-giris.qmd#s084) · [085](modules/m19-fourier-donusumune-giris.qmd#s085) · [086](modules/m19-fourier-donusumune-giris.qmd#s086) · [087](modules/m19-fourier-donusumune-giris.qmd#s087)
+
+**M20 k‑Space → Image Reconstruction** — [088](modules/m20-k-space-image-reconstruction.qmd#s088) · [089](modules/m20-k-space-image-reconstruction.qmd#s089) · [090](modules/m20-k-space-image-reconstruction.qmd#s090) · [091](modules/m20-k-space-image-reconstruction.qmd#s091) · [092](modules/m20-k-space-image-reconstruction.qmd#s092) · [093](modules/m20-k-space-image-reconstruction.qmd#s093)
+
+**M21 Radon Dönüşümü ve CT ile Karşılaştırma** — [094](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s094) · [095](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s095) · [096](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s096) · [097](modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd#s097)
+
+**M22 Sekans ve Kontrast Düğmeleri** — [098](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s098) · [099](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s099) · [100](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s100) · [101](modules/m22-sekans-ve-kontrast-dugmeleri.qmd#s101)
+
+**M23 T1‑Weighted Görüntü Baştan Sona** — [102](modules/m23-t1w-goruntu-bastan-sona.qmd#s102) · [103](modules/m23-t1w-goruntu-bastan-sona.qmd#s103)
+
+**M24 Görüntü Kalitesi: Gürültü ve Artefaktlar** — [104](modules/m24-goruntu-kalitesi.qmd#s104) · [105](modules/m24-goruntu-kalitesi.qmd#s105) · [106](modules/m24-goruntu-kalitesi.qmd#s106)
+
+**M25 Hızlı Görüntüleme: Echo Treni, EPI ve 3B** — [107](modules/m25-hizli-goruntuleme.qmd#s107) · [108](modules/m25-hizli-goruntuleme.qmd#s108) · [109](modules/m25-hizli-goruntuleme.qmd#s109)
+
+**M26 Cihazdan DICOM'a** — [110](modules/m26-cihazdan-dicoma.qmd#s110) · [111](modules/m26-cihazdan-dicoma.qmd#s111) · [112](modules/m26-cihazdan-dicoma.qmd#s112)

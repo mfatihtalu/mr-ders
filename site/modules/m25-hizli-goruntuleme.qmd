@@ -1,0 +1,246 @@
+---
+title: "M25 · Hızlı Görüntüleme: Echo Treni, EPI ve 3B"
+subtitle: "Adımlar 107–109 · Bölüm P8"
+---
+
+::: {.chain}
+<span>1 · görüntü kalitesi</span><i>→</i><span class="on">2 · hızlı görüntüleme</span><i>→</i><span>3 · cihazdan DICOM'a</span>
+:::
+
+**Girdi:** tarama süresi $T = N_y\times TR\times\text{NEX}$ (M22), SNR bütçesi ve Hz → piksel kuralı (M24). **Çıktı:** k-uzayını daha az uyarmayla ya da daha az satırla doldurmanın yolları ve bedelleri; tek uyarmada bütün k-uzayı (EPI) ve bir hacmi tek seferde kodlamak (3B).
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">107</span> k-uzayını hızlı doldurmak: echo treni, partial Fourier, paralel {#s107}
+
+Süreyi kısaltmanın iki yolu vardır: bir uyarmada çok satır okumak ya da bazı satırları hiç okumamak. Her yolun bedeli k-uzayının bir özelliğinden okunur.
+
+**① Echo treni (bir uyarmada çok satır).** 90°'den sonra 180° darbeler tekrarlanırsa (FSE) her echo ayrı bir satıra yazılır; tren uzunluğu ETL ise süre ETL kat kısalır.
+
+- **Kontrast = merkezin alındığı an:** etkin TE, k-uzayının merkez satırını dolduran echo'nun zamanıdır (M18, adım 081).
+- **Bulanıklık:** satırlar farklı sinyal seviyesinde ($e^{-t/T_2}$) ölçülür; k-uzayı bir zarfla çarpılır, bu da görüntüde evrişimdir (M19): ince ayrıntı bulanır.
+
+<svg viewBox="0 0 640 252" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Echo treni: satir-echo eslemesi ve bulaniklik">
+  <defs><marker id="m30s" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <rect x="60.0" y="178.0" width="170.0" height="8.5" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="60.0" y="168.0" width="170.0" height="8.5" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="60.0" y="158.0" width="170.0" height="8.5" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="60.0" y="148.0" width="170.0" height="8.5" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="60.0" y="138.0" width="170.0" height="8.5" fill="var(--l-mat)" fill-opacity=".45"/>
+    <rect x="60.0" y="128.0" width="170.0" height="8.5" fill="var(--l-mat)" fill-opacity=".45"/>
+    <rect x="60.0" y="118.0" width="170.0" height="8.5" fill="var(--l-mat)" fill-opacity=".45"/>
+    <rect x="60.0" y="108.0" width="170.0" height="8.5" fill="var(--l-mat)" fill-opacity=".45"/>
+    <rect x="60.0" y="98.0" width="170.0" height="8.5" fill="var(--l-fizik)" fill-opacity=".45"/>
+    <rect x="60.0" y="88.0" width="170.0" height="8.5" fill="var(--l-fizik)" fill-opacity=".45"/>
+    <rect x="60.0" y="78.0" width="170.0" height="8.5" fill="var(--l-fizik)" fill-opacity=".45"/>
+    <rect x="60.0" y="68.0" width="170.0" height="8.5" fill="var(--l-fizik)" fill-opacity=".45"/>
+    <rect x="60.0" y="58.0" width="170.0" height="8.5" fill="var(--l-kod)" fill-opacity=".45"/>
+    <rect x="60.0" y="48.0" width="170.0" height="8.5" fill="var(--l-kod)" fill-opacity=".45"/>
+    <rect x="60.0" y="38.0" width="170.0" height="8.5" fill="var(--l-kod)" fill-opacity=".45"/>
+    <rect x="60.0" y="28.0" width="170.0" height="8.5" fill="var(--l-kod)" fill-opacity=".45"/>
+    <line x1="54.0" y1="102.0" x2="40.0" y2="102.0" stroke="var(--ink)" stroke-width="1.2"/>
+    <text x="38.0" y="106.0" font-size="9.5" fill="var(--ink)" text-anchor="end">k_y = 0</text>
+    <text x="145.0" y="18.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">16 satır, ETL = 4 (iç içe)</text>
+    <rect x="244.0" y="50.0" width="12.0" height="12.0" fill="var(--l-sim)" fill-opacity=".55"/>
+    <text x="262.0" y="60.0" font-size="9.5">echo 1: t = 1·ESP</text>
+    <rect x="244.0" y="72.0" width="12.0" height="12.0" fill="var(--l-mat)" fill-opacity=".55"/>
+    <text x="262.0" y="82.0" font-size="9.5">echo 2: t = 2·ESP</text>
+    <rect x="244.0" y="94.0" width="12.0" height="12.0" fill="var(--l-fizik)" fill-opacity=".55"/>
+    <text x="262.0" y="104.0" font-size="9.5">echo 3: t = 3·ESP</text>
+    <rect x="244.0" y="116.0" width="12.0" height="12.0" fill="var(--l-kod)" fill-opacity=".55"/>
+    <text x="262.0" y="126.0" font-size="9.5">echo 4: t = 4·ESP</text>
+    <text x="60.0" y="205.0" font-size="10" fill="var(--ink)">merkez 3. echo'da: TE_etkin = 3·ESP</text>
+    <line x1="395.0" y1="180.0" x2="628.0" y2="180.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m30s)"/>
+    <line x1="395.0" y1="180.0" x2="395.0" y2="22.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m30s)"/>
+    <text x="628.0" y="195.0" font-size="10" fill="var(--muted)" text-anchor="end">piksel</text>
+    <text x="507.0" y="16.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">nokta yayılım fonksiyonu (PSF)</text>
+    <polyline points="395.0,180.0 396.4,178.2 397.8,176.4 399.2,174.7 400.6,173.2 402.0,171.9 403.4,170.9 404.8,170.2 406.2,169.9 407.7,169.9 409.1,170.4 410.5,171.2 411.9,172.4 413.3,174.0 414.7,175.8 416.1,177.8 417.5,180.0 418.9,177.7 420.3,175.5 421.7,173.4 423.1,171.4 424.5,169.7 425.9,168.4 427.3,167.5 428.8,167.0 430.2,167.0 431.6,167.5 433.0,168.6 434.4,170.1 435.8,172.1 437.2,174.4 438.6,177.1 440.0,180.0 441.4,177.0 442.8,173.9 444.2,171.0 445.6,168.3 447.0,165.9 448.4,164.0 449.8,162.6 451.2,161.8 452.7,161.7 454.1,162.3 455.5,163.6 456.9,165.7 458.3,168.4 459.7,171.8 461.1,175.7 462.5,180.0 463.9,175.4 465.3,170.7 466.7,166.1 468.1,161.6 469.5,157.6 470.9,154.1 472.3,151.4 473.8,149.7 475.2,149.0 476.6,149.4 478.0,151.2 479.4,154.3 480.8,158.7 482.2,164.5 483.6,171.6 485.0,180.0 486.4,170.5 487.8,160.1 489.2,148.9 490.6,137.1 492.0,125.0 493.4,112.8 494.8,100.7 496.2,89.1 497.7,78.1 499.1,68.0 500.5,59.0 501.9,51.4 503.3,45.3 504.7,40.8 506.1,38.1 507.5,37.1 508.9,38.1 510.3,40.8 511.7,45.3 513.1,51.4 514.5,59.0 515.9,68.0 517.3,78.1 518.8,89.1 520.2,100.7 521.6,112.8 523.0,125.0 524.4,137.1 525.8,148.9 527.2,160.1 528.6,170.5 530.0,180.0 531.4,171.6 532.8,164.5 534.2,158.7 535.6,154.3 537.0,151.2 538.4,149.4 539.8,149.0 541.2,149.7 542.7,151.4 544.1,154.1 545.5,157.6 546.9,161.6 548.3,166.1 549.7,170.7 551.1,175.4 552.5,180.0 553.9,175.7 555.3,171.8 556.7,168.4 558.1,165.7 559.5,163.6 560.9,162.3 562.3,161.7 563.8,161.8 565.2,162.6 566.6,164.0 568.0,165.9 569.4,168.3 570.8,171.0 572.2,173.9 573.6,177.0 575.0,180.0 576.4,177.1 577.8,174.4 579.2,172.1 580.6,170.1 582.0,168.6 583.4,167.5 584.8,167.0 586.2,167.0 587.7,167.5 589.1,168.4 590.5,169.7 591.9,171.4 593.3,173.4 594.7,175.5 596.1,177.7 597.5,180.0 598.9,177.8 600.3,175.8 601.7,174.0 603.1,172.4 604.5,171.2 605.9,170.4 607.3,169.9 608.8,169.9 610.2,170.2 611.6,170.9 613.0,171.9 614.4,173.2 615.8,174.7 617.2,176.4 618.6,178.2 620.0,180.0" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <polyline points="395.0,177.7 396.4,177.1 397.8,175.8 399.2,174.3 400.6,172.9 402.0,171.7 403.4,170.7 404.8,170.1 406.2,169.8 407.7,169.9 409.1,170.3 410.5,171.2 411.9,172.4 413.3,174.0 414.7,175.8 416.1,177.8 417.5,180.0 418.9,177.7 420.3,175.5 421.7,173.4 423.1,171.4 424.5,169.7 425.9,168.4 427.3,167.4 428.8,166.9 430.2,166.9 431.6,167.3 433.0,168.3 434.4,169.7 435.8,171.4 437.2,173.4 438.6,175.3 440.0,176.2 441.4,175.1 442.8,172.8 444.2,170.2 445.6,167.7 447.0,165.5 448.4,163.6 449.8,162.2 451.2,161.5 452.7,161.3 454.1,161.9 455.5,163.1 456.9,165.0 458.3,167.5 459.7,170.3 461.1,173.0 462.5,174.3 463.9,172.6 465.3,169.0 466.7,164.9 468.1,160.7 469.5,156.9 470.9,153.5 472.3,150.9 473.8,149.1 475.2,148.3 476.6,148.7 478.0,150.3 479.4,153.0 480.8,156.9 482.2,161.7 483.6,166.5 485.0,168.7 486.4,164.7 487.8,156.5 489.2,146.4 490.6,135.2 492.0,123.5 493.4,111.6 494.8,99.8 496.2,88.3 497.7,77.5 499.1,67.6 500.5,58.7 501.9,51.2 503.3,45.2 504.7,40.7 506.1,38.0 507.5,37.1 508.9,38.0 510.3,40.7 511.7,45.2 513.1,51.2 514.5,58.7 515.9,67.6 517.3,77.5 518.8,88.3 520.2,99.8 521.6,111.6 523.0,123.5 524.4,135.2 525.8,146.4 527.2,156.5 528.6,164.7 530.0,168.7 531.4,166.5 532.8,161.7 534.2,156.9 535.6,153.0 537.0,150.3 538.4,148.7 539.8,148.3 541.2,149.1 542.7,150.9 544.1,153.5 545.5,156.9 546.9,160.7 548.3,164.9 549.7,169.0 551.1,172.6 552.5,174.3 553.9,173.0 555.3,170.3 556.7,167.5 558.1,165.0 559.5,163.1 560.9,161.9 562.3,161.3 563.8,161.5 565.2,162.2 566.6,163.6 568.0,165.5 569.4,167.7 570.8,170.2 572.2,172.8 573.6,175.1 575.0,176.2 576.4,175.3 577.8,173.4 579.2,171.4 580.6,169.7 582.0,168.3 583.4,167.3 584.8,166.9 586.2,166.9 587.7,167.4 589.1,168.4 590.5,169.7 591.9,171.4 593.3,173.4 594.7,175.5 596.1,177.7 597.5,180.0 598.9,177.8 600.3,175.8 601.7,174.0 603.1,172.4 604.5,171.2 605.9,170.3 607.3,169.9 608.8,169.8 610.2,170.1 611.6,170.7 613.0,171.7 614.4,172.9 615.8,174.3 617.2,175.8 618.6,177.1 620.0,177.7" fill="none" stroke="var(--l-mat)" stroke-width="2.2"/>
+    <polyline points="395.0,161.9 396.4,161.7 397.8,161.4 399.2,161.0 400.6,160.6 402.0,160.2 403.4,159.9 404.8,159.5 406.2,159.2 407.7,158.9 409.1,158.7 410.5,158.6 411.9,158.4 413.3,158.2 414.7,158.1 416.1,157.8 417.5,157.5 418.9,157.1 420.3,156.7 421.7,156.2 423.1,155.6 424.5,155.0 425.9,154.5 427.3,153.9 428.8,153.4 430.2,153.0 431.6,152.6 433.0,152.3 434.4,152.0 435.8,151.7 437.2,151.3 438.6,150.9 440.0,150.3 441.4,149.7 442.8,148.9 444.2,148.1 445.6,147.1 447.0,146.2 448.4,145.2 449.8,144.3 451.2,143.4 452.7,142.6 454.1,141.8 455.5,141.1 456.9,140.4 458.3,139.6 459.7,138.8 461.1,137.8 462.5,136.7 463.9,135.3 465.3,133.8 466.7,132.1 468.1,130.2 469.5,128.3 470.9,126.2 472.3,124.1 473.8,122.1 475.2,120.1 476.6,118.1 478.0,116.0 479.4,113.9 480.8,111.7 482.2,109.2 483.6,106.5 485.0,103.3 486.4,99.6 487.8,95.5 489.2,90.9 490.6,85.8 492.0,80.4 493.4,74.8 494.8,69.1 496.2,63.5 497.7,58.0 499.1,53.0 500.5,48.4 501.9,44.5 503.3,41.4 504.7,39.0 506.1,37.6 507.5,37.1 508.9,37.6 510.3,39.0 511.7,41.4 513.1,44.5 514.5,48.4 515.9,53.0 517.3,58.0 518.8,63.5 520.2,69.1 521.6,74.8 523.0,80.4 524.4,85.8 525.8,90.9 527.2,95.5 528.6,99.6 530.0,103.3 531.4,106.5 532.8,109.2 534.2,111.7 535.6,113.9 537.0,116.0 538.4,118.1 539.8,120.1 541.2,122.1 542.7,124.1 544.1,126.2 545.5,128.3 546.9,130.2 548.3,132.1 549.7,133.8 551.1,135.3 552.5,136.7 553.9,137.8 555.3,138.8 556.7,139.6 558.1,140.4 559.5,141.1 560.9,141.8 562.3,142.6 563.8,143.4 565.2,144.3 566.6,145.2 568.0,146.2 569.4,147.1 570.8,148.1 572.2,148.9 573.6,149.7 575.0,150.3 576.4,150.9 577.8,151.3 579.2,151.7 580.6,152.0 582.0,152.3 583.4,152.6 584.8,153.0 586.2,153.4 587.7,153.9 589.1,154.5 590.5,155.0 591.9,155.6 593.3,156.2 594.7,156.7 596.1,157.1 597.5,157.5 598.9,157.8 600.3,158.1 601.7,158.2 603.1,158.4 604.5,158.6 605.9,158.7 607.3,158.9 608.8,159.2 610.2,159.5 611.6,159.9 613.0,160.2 614.4,160.6 615.8,161.0 617.2,161.4 618.6,161.7 620.0,161.9" fill="none" stroke="var(--l-fizik)" stroke-width="2.2"/>
+    <text x="417.5" y="194.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">-4</text>
+    <text x="462.5" y="194.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">-2</text>
+    <text x="507.5" y="194.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">0</text>
+    <text x="552.5" y="194.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">2</text>
+    <text x="597.5" y="194.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">4</text>
+    <line x1="400.0" y1="210.0" x2="422.0" y2="210.0" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
+    <text x="428.0" y="214.0" font-size="9.5">düzgün ağırlık: PSF genişliği 1.21 piksel</text>
+    <line x1="400.0" y1="224.0" x2="422.0" y2="224.0" stroke="var(--l-mat)" stroke-width="2.4"/>
+    <text x="428.0" y="228.0" font-size="9.5">ETL 4: PSF genişliği 1.22 piksel</text>
+    <line x1="400.0" y1="238.0" x2="422.0" y2="238.0" stroke="var(--l-fizik)" stroke-width="2.4"/>
+    <text x="428.0" y="242.0" font-size="9.5">ETL 32: PSF genişliği 2.22 piksel</text>
+  </g>
+</svg>
+
+**② Partial Fourier (yarısını ölç).** Gerçel bir nesnenin k-uzayı kendini aynalar: $S(-\mathbf k) = S^*(\mathbf k)$. Satırların %55–75'i ölçülür, gerisi hesaplanır. Gerçek görüntünün yavaş değişen fazı merkezdeki simetrik banttan kestirilir. Bedeli SNR: %60 satır → 0.77 kat.
+
+**③ Paralel görüntüleme (satır atla, bobinler çözsün).** Her R satırdan biri alınırsa süre R kat kısalır, ama FOV R kat küçülür ve görüntü katlanır (M20, adım 091). Dizi bobinin her elemanı katlanan pikselleri farklı ağırlıkla görür (M24, adım 104); $N_{bobin} \ge R$ ise bu ağırlıklardan doğrusal bir sistem kurulur ve katlanma çözülür (SENSE; k-uzayındaki eşi GRAPPA):
+
+$$\mathbf I = \mathsf C\,\boldsymbol\rho\ \Rightarrow\ \hat{\boldsymbol\rho} = (\mathsf C^H\mathsf C)^{-1}\mathsf C^H\mathbf I,\qquad \text{SNR}_R = \frac{\text{SNR}}{g\,\sqrt R}$$
+
+$\sqrt R$ daha az veriden, $g \ge 1$ bobinlerin katlanan konumları ne kadar iyi ayırdığından gelir. 3 T beyinde R = 2 neredeyse bedavadır.
+
+<svg viewBox="0 0 640 194" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="SENSE: iki bobin katlanan iki pikseli farkli agirlikla gorur">
+  <defs><marker id="m30g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <line x1="60.0" y1="170.0" x2="345.0" y2="170.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m30g)"/>
+    <line x1="60.0" y1="170.0" x2="60.0" y2="20.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m30g)"/>
+    <text x="345.0" y="185.0" font-size="10" fill="var(--muted)" text-anchor="end">y (FOV)</text>
+    <text x="66.0" y="24.0" font-size="10" fill="var(--muted)">|C|</text>
+    <polyline points="60.0,36.7 62.3,36.7 64.5,36.8 66.8,36.9 69.1,37.1 71.3,37.3 73.6,37.6 75.9,37.9 78.2,38.3 80.4,38.8 82.7,39.3 85.0,39.8 87.2,40.4 89.5,41.0 91.8,41.7 94.0,42.4 96.3,43.2 98.6,44.0 100.8,44.9 103.1,45.8 105.4,46.7 107.6,47.7 109.9,48.7 112.2,49.8 114.5,50.9 116.7,52.1 119.0,53.2 121.3,54.4 123.5,55.7 125.8,56.9 128.1,58.2 130.3,59.6 132.6,60.9 134.9,62.3 137.1,63.7 139.4,65.1 141.7,66.6 143.9,68.1 146.2,69.6 148.5,71.1 150.8,72.6 153.0,74.1 155.3,75.7 157.6,77.2 159.8,78.8 162.1,80.4 164.4,82.0 166.6,83.6 168.9,85.1 171.2,86.7 173.4,88.3 175.7,90.0 178.0,91.6 180.3,93.2 182.5,94.7 184.8,96.3 187.1,97.9 189.3,99.5 191.6,101.1 193.9,102.6 196.1,104.2 198.4,105.7 200.7,107.3 202.9,108.8 205.2,110.3 207.5,111.8 209.7,113.3 212.0,114.7 214.3,116.2 216.6,117.6 218.8,119.0 221.1,120.4 223.4,121.8 225.6,123.1 227.9,124.5 230.2,125.8 232.4,127.1 234.7,128.3 237.0,129.6 239.2,130.8 241.5,132.0 243.8,133.2 246.1,134.3 248.3,135.5 250.6,136.6 252.9,137.7 255.1,138.7 257.4,139.8 259.7,140.8 261.9,141.8 264.2,142.8 266.5,143.7 268.7,144.7 271.0,145.6 273.3,146.4 275.5,147.3 277.8,148.1 280.1,148.9 282.4,149.7 284.6,150.5 286.9,151.2 289.2,152.0 291.4,152.7 293.7,153.4 296.0,154.0 298.2,154.7 300.5,155.3 302.8,155.9 305.0,156.5 307.3,157.0 309.6,157.6 311.8,158.1 314.1,158.6 316.4,159.1 318.7,159.6 320.9,160.0 323.2,160.5 325.5,160.9 327.7,161.3 330.0,161.7" fill="none" stroke="var(--l-sim)" stroke-width="2.4"/>
+    <polyline points="60.0,161.7 62.3,161.3 64.5,160.9 66.8,160.5 69.1,160.0 71.3,159.6 73.6,159.1 75.9,158.6 78.2,158.1 80.4,157.6 82.7,157.0 85.0,156.5 87.2,155.9 89.5,155.3 91.8,154.7 94.0,154.0 96.3,153.4 98.6,152.7 100.8,152.0 103.1,151.2 105.4,150.5 107.6,149.7 109.9,148.9 112.2,148.1 114.5,147.3 116.7,146.4 119.0,145.6 121.3,144.7 123.5,143.7 125.8,142.8 128.1,141.8 130.3,140.8 132.6,139.8 134.9,138.7 137.1,137.7 139.4,136.6 141.7,135.5 143.9,134.3 146.2,133.2 148.5,132.0 150.8,130.8 153.0,129.6 155.3,128.3 157.6,127.1 159.8,125.8 162.1,124.5 164.4,123.1 166.6,121.8 168.9,120.4 171.2,119.0 173.4,117.6 175.7,116.2 178.0,114.7 180.3,113.3 182.5,111.8 184.8,110.3 187.1,108.8 189.3,107.3 191.6,105.7 193.9,104.2 196.1,102.6 198.4,101.1 200.7,99.5 202.9,97.9 205.2,96.3 207.5,94.7 209.7,93.2 212.0,91.6 214.3,90.0 216.6,88.3 218.8,86.7 221.1,85.1 223.4,83.6 225.6,82.0 227.9,80.4 230.2,78.8 232.4,77.2 234.7,75.7 237.0,74.1 239.2,72.6 241.5,71.1 243.8,69.6 246.1,68.1 248.3,66.6 250.6,65.1 252.9,63.7 255.1,62.3 257.4,60.9 259.7,59.6 261.9,58.2 264.2,56.9 266.5,55.7 268.7,54.4 271.0,53.2 273.3,52.1 275.5,50.9 277.8,49.8 280.1,48.7 282.4,47.7 284.6,46.7 286.9,45.8 289.2,44.9 291.4,44.0 293.7,43.2 296.0,42.4 298.2,41.7 300.5,41.0 302.8,40.4 305.0,39.8 307.3,39.3 309.6,38.8 311.8,38.3 314.1,37.9 316.4,37.6 318.7,37.3 320.9,37.1 323.2,36.9 325.5,36.8 327.7,36.7 330.0,36.7" fill="none" stroke="var(--l-mat)" stroke-width="2.4"/>
+    <line x1="141.0" y1="170.0" x2="141.0" y2="34.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="141.0" cy="66.2" r="4" fill="var(--l-sim)"/>
+    <circle cx="141.0" cy="135.8" r="4" fill="var(--l-mat)"/>
+    <text x="141.0" y="184.0" font-size="10" fill="var(--muted)" text-anchor="middle">y₁</text>
+    <line x1="276.0" y1="170.0" x2="276.0" y2="34.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="276.0" cy="147.5" r="4" fill="var(--l-sim)"/>
+    <circle cx="276.0" cy="50.7" r="4" fill="var(--l-mat)"/>
+    <text x="276.0" y="184.0" font-size="10" fill="var(--muted)" text-anchor="middle">y₂ = y₁ + FOV/2</text>
+    <text x="73.5" y="38.7" font-size="10" fill="var(--l-sim)" font-weight="700" stroke="var(--card)" stroke-width="3" paint-order="stroke">bobin 1</text>
+    <text x="316.5" y="38.7" font-size="10" fill="var(--l-mat)" text-anchor="end" font-weight="700" stroke="var(--card)" stroke-width="3" paint-order="stroke">bobin 2</text>
+    <text x="370.0" y="40.0" font-size="11" font-weight="700">katlanmış piksel = ρ(y₁) + ρ(y₂)</text>
+    <text x="370.0" y="64.0" font-size="11" fill="var(--l-sim)">I₁ = 0.78·ρ₁ + 0.17·ρ₂</text>
+    <text x="370.0" y="84.0" font-size="11" fill="var(--l-mat)">I₂ = 0.26·ρ₁ + 0.89·ρ₂</text>
+    <text x="370.0" y="108.0" font-size="10.5">2 denklem, 2 bilinmeyen: çözülür</text>
+    <text x="370.0" y="128.0" font-size="10.5">bu çift için g = 1.14 ve 1.14</text>
+    <text x="370.0" y="150.0" font-size="10" fill="var(--muted)">bobinler benzer görürse (C₁ ≈ C₂)</text>
+    <text x="370.0" y="164.0" font-size="10" fill="var(--muted)">sistem kötü koşullu, g büyür</text>
+  </g>
+</svg>
+
+Aynı fikirlerin uzantıları: dinamik çekimde merkezi her karede yenileyip çevreyi kareler arasında paylaşmak; satırları rastgele atlayıp seyreklikten yararlanmak (sıkıştırılmış algılama); radyal ve spiral yörüngeler (M18, adım 080; M21, adım 097).
+:::
+
+::: {.step}
+### <span class="stepno">108</span> EPI: tek uyarmada bütün k-uzayı {#s108}
+
+Enine sinyal uyarmadan sonra hâlâ oradayken k-uzayında istediğin kadar dolaşabilirsin, çünkü $\mathbf k$ yalnız gradient integralidir (M17, adım 075). EPI (echo planar imaging) bunu yapar:
+
+① Okuma gradienti ileri-geri salınır; her lob bir gradient echo, yani bir satırdır. Tek satırlar soldan sağa, çift satırlar sağdan sola okunur.
+
+② Loblar arasındaki küçük bir $G_y$ darbesi (**blip**) $k_y$'yi bir satır ilerletir.
+
+③ Süre TR × $N_y$ değil, satır aralığı (ESP) × $N_y$'dir: 64 satır × 0.5 ms = **32 ms**.
+
+<svg viewBox="0 0 660 218" width="100%" style="max-width:660px;display:block;margin:.5rem auto .2rem" role="img" aria-label="EPI: ileri-geri okuma, blip ve k-uzayinda zikzak">
+  <defs><marker id="m31e" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="14.0" y="40.0" font-size="11" fill="var(--muted)">RF</text>
+    <line x1="70.0" y1="36.0" x2="445.0" y2="36.0" stroke="var(--line)" stroke-width="0.8"/>
+    <text x="14.0" y="96.0" font-size="11" fill="var(--muted)">G_x</text>
+    <line x1="70.0" y1="92.0" x2="445.0" y2="92.0" stroke="var(--line)" stroke-width="0.8"/>
+    <text x="14.0" y="150.0" font-size="11" fill="var(--muted)">G_y</text>
+    <line x1="70.0" y1="146.0" x2="445.0" y2="146.0" stroke="var(--line)" stroke-width="0.8"/>
+    <text x="14.0" y="190.0" font-size="11" fill="var(--muted)">ADC</text>
+    <line x1="70.0" y1="186.0" x2="445.0" y2="186.0" stroke="var(--line)" stroke-width="0.8"/>
+    <polyline points="80.0,36.0 80.2,36.8 80.4,37.6 80.6,38.3 80.8,39.0 81.0,39.7 81.2,40.2 81.4,40.6 81.6,40.8 81.8,40.7 82.0,40.5 82.2,40.0 82.4,39.3 82.6,38.3 82.8,37.1 83.1,35.6 83.3,34.0 83.5,32.2 83.7,30.3 83.9,28.3 84.1,26.2 84.3,24.2 84.5,22.2 84.7,20.4 84.9,18.7 85.1,17.2 85.3,16.0 85.5,15.0 85.7,14.4 85.9,14.0 86.1,14.0 86.3,14.4 86.5,15.0 86.7,16.0 86.9,17.2 87.1,18.7 87.3,20.4 87.5,22.2 87.7,24.2 87.9,26.2 88.1,28.3 88.3,30.3 88.5,32.2 88.7,34.0 88.9,35.6 89.2,37.1 89.4,38.3 89.6,39.3 89.8,40.0 90.0,40.5 90.2,40.7 90.4,40.8 90.6,40.6 90.8,40.2 91.0,39.7 91.2,39.0 91.4,38.3 91.6,37.6 91.8,36.8 92.0,36.0" fill="none" stroke="var(--l-fizik)" stroke-width="2"/>
+    <rect x="117.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="171.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="225.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="279.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="333.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <rect x="387.2" y="180.0" width="39.6" height="12.0" fill="var(--l-sim)" fill-opacity=".45"/>
+    <polyline points="80.0,92.0 94.4,92.0 95.6,106.0 105.2,106.0 106.4,92.0 117.2,72.0 156.8,72.0 164.0,92.0 171.2,112.0 210.8,112.0 218.0,92.0 225.2,72.0 264.8,72.0 272.0,92.0 279.2,112.0 318.8,112.0 326.0,92.0 333.2,72.0 372.8,72.0 380.0,92.0 387.2,112.0 426.8,112.0 434.0,92.0" fill="none" stroke="var(--l-mat)" stroke-width="2"/>
+    <polyline points="80.0,146.0 94.4,146.0 95.6,164.0 105.2,164.0 106.4,146.0 160.4,146.0 164.0,138.0 167.6,146.0 214.4,146.0 218.0,138.0 221.6,146.0 268.4,146.0 272.0,138.0 275.6,146.0 322.4,146.0 326.0,138.0 329.6,146.0 376.4,146.0 380.0,138.0 383.6,146.0 440.0,146.0" fill="none" stroke="var(--l-kod)" stroke-width="2"/>
+    <line x1="164.0" y1="122.0" x2="218.0" y2="122.0" stroke="var(--muted)" stroke-width="1"/>
+    <text x="191.0" y="134.0" font-size="10" fill="var(--muted)" text-anchor="middle">ESP</text>
+    <text x="380.0" y="132.0" font-size="10" fill="var(--l-kod)" text-anchor="middle">blip</text>
+    <polyline points="490.0,190.0 490.0,190.0 640.0,190.0 640.0,160.0 490.0,160.0 490.0,130.0 640.0,130.0 640.0,100.0 490.0,100.0 490.0,70.0 640.0,70.0 640.0,40.0 490.0,40.0" fill="none" stroke="var(--l-sim)" stroke-width="1.8"/>
+    <line x1="565.0" y1="115.0" x2="492.0" y2="188.0" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#m31e)"/>
+    <circle cx="565.0" cy="115.0" r="3.5" fill="var(--ink)"/>
+    <line x1="557.0" y1="190.0" x2="573.0" y2="190.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <line x1="573.0" y1="160.0" x2="557.0" y2="160.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <line x1="557.0" y1="130.0" x2="573.0" y2="130.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <line x1="573.0" y1="100.0" x2="557.0" y2="100.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <line x1="557.0" y1="70.0" x2="573.0" y2="70.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <line x1="573.0" y1="40.0" x2="557.0" y2="40.0" stroke="var(--l-sim)" stroke-width="1.8" marker-end="url(#m31e)"/>
+    <text x="565.0" y="22.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">k-uzayı: zikzak</text>
+    <text x="640.0" y="210.0" font-size="10" fill="var(--muted)" text-anchor="end">k_x</text>
+    <text x="474.0" y="44.0" font-size="10" fill="var(--muted)" text-anchor="end">k_y</text>
+  </g>
+</svg>
+
+Bedel, satır numarasının bir saat olmasıdır: $t_n = t_0 + n\cdot ESP$. Zamanla olan her şey $k_y$ boyunca bir ağırlık olarak yazılır:
+
+- **Distorsiyon:** faz yönünde bir pikselin bant genişliği $\text{BW}_{pe} = 1/(N_y\cdot ESP)$'dir: 31 Hz/piksel, okuma yönünden yüz kat dar. M24'teki kayma kuralı burada yüz kat güçlü çalışır: 100 Hz'lik hata 3 piksel, yağ (447 Hz) 14 piksel kayar. EPI'de yağ baskılama zorunludur.
+- **Bulanıklık:** tren boyunca sinyal $T_2^*$ ile söner; $N_y\,ESP/T_2^*$ oranı 2'yi geçerse faz yönündeki ayrıntı kaybolur. Etkin TE merkez satırın zamanıdır; fMRI'da 3 T'de ≈ 30 ms seçilir.
+- **N/2 hayaleti:** ters yönde okunan tek ve çift satırların küçük faz ve zaman hataları zıt işaretlidir; satırdan satıra sıçrayan hata FOV/2 kaymış bir hayalet üretir. Taramanın başında okunan referans satırlarıyla ölçülüp düzeltilir.
+
+Üçünün de çaresi treni kısaltmaktır: daha hızlı gradient, paralel görüntüleme (adım 107), partial Fourier.
+
+<div class="mrsim" data-sim="epi" data-params='{"N":64,"ESP":0.8,"T2s":50,"df":0,"phi":0,"FOV":240}'></div>
+
+*Dene:* Δf'i 0 → 40 → 100 Hz yap; öngörülen kaymayı ($\Delta f\cdot N\cdot ESP$) ölçülen kaymayla karşılaştır. ESP'yi 0.8 → 0.4 ms yap: kayma yarıya iner. T₂\*'ı 50 → 15 ms indir: görüntü düşey yönde bulanır. φ_e'yi 0 → 10° yap: N/2 hayaleti belirir.
+:::
+
+::: {.step}
+### <span class="stepno">109</span> 3B: ikinci faz kodlama ve izotropik voksel {#s109}
+
+2B'de "hangi dilim?" sorusunu uyarma cevaplar: yalnız ince dilim uyarılır (M17, adım 072). 3B'de kalın bir hacim (slab) birden uyarılır ve $z$ boyunca konum, tıpkı $y$ gibi faz kodlamayla çözülür.
+
+<svg viewBox="0 0 620 202" width="100%" style="max-width:620px;display:block;margin:.5rem auto .2rem" role="img" aria-label="2B dilim dilim ve 3B slab: z yonunde faz kodlama">
+  <defs><marker id="m32a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="150.0" y="16.0" font-size="11" text-anchor="middle" font-weight="700">2B: dilim dilim</text>
+    <text x="470.0" y="16.0" font-size="11" text-anchor="middle" font-weight="700">3B: tek slab</text>
+    <polygon points="70.0,44.0 96.0,30.0 236.0,30.0 210.0,44.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="210.0,44.0 236.0,30.0 236.0,39.0 210.0,53.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <rect x="70.0" y="44.0" width="140.0" height="9.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="70.0,68.0 96.0,54.0 236.0,54.0 210.0,68.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="210.0,68.0 236.0,54.0 236.0,63.0 210.0,77.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <rect x="70.0" y="68.0" width="140.0" height="9.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="70.0,92.0 96.0,78.0 236.0,78.0 210.0,92.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="210.0,92.0 236.0,78.0 236.0,87.0 210.0,101.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <rect x="70.0" y="92.0" width="140.0" height="9.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="70.0,116.0 96.0,102.0 236.0,102.0 210.0,116.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="210.0,116.0 236.0,102.0 236.0,111.0 210.0,125.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <rect x="70.0" y="116.0" width="140.0" height="9.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="70.0,140.0 96.0,126.0 236.0,126.0 210.0,140.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <polygon points="210.0,140.0 236.0,126.0 236.0,135.0 210.0,149.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <rect x="70.0" y="140.0" width="140.0" height="9.0" fill="var(--l-sim)" fill-opacity=".35" stroke="var(--l-sim)" stroke-width="1"/>
+    <text x="150.0" y="180.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">her dilim ayrı uyarma (G_z + dar bant RF),</text>
+    <text x="150.0" y="193.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">aralarda boşluk</text>
+    <polygon points="390.0,48.0 416.0,34.0 556.0,34.0 530.0,48.0" fill="var(--l-mat)" fill-opacity=".25" stroke="var(--l-mat)" stroke-width="1.2"/>
+    <polygon points="530.0,48.0 556.0,34.0 556.0,138.0 530.0,152.0" fill="var(--l-mat)" fill-opacity=".25" stroke="var(--l-mat)" stroke-width="1.2"/>
+    <rect x="390.0" y="48.0" width="140.0" height="104.0" fill="var(--l-mat)" fill-opacity=".25" stroke="var(--l-mat)" stroke-width="1.2"/>
+    <line x1="390.0" y1="61.0" x2="530.0" y2="61.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="61.0" x2="556.0" y2="47.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="74.0" x2="530.0" y2="74.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="74.0" x2="556.0" y2="60.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="87.0" x2="530.0" y2="87.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="87.0" x2="556.0" y2="73.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="100.0" x2="530.0" y2="100.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="100.0" x2="556.0" y2="86.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="113.0" x2="530.0" y2="113.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="113.0" x2="556.0" y2="99.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="126.0" x2="530.0" y2="126.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="126.0" x2="556.0" y2="112.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="390.0" y1="139.0" x2="530.0" y2="139.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <line x1="530.0" y1="139.0" x2="556.0" y2="125.0" stroke="var(--l-mat)" stroke-width="0.9"/>
+    <text x="470.0" y="180.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">z yönü k_z ile 8 partisyona ayrılır,</text>
+    <text x="470.0" y="193.0" font-size="9.5" fill="var(--muted)" text-anchor="middle">partisyonlar bitişik</text>
+    <line x1="578.0" y1="38.0" x2="578.0" y2="138.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m32a)"/>
+    <text x="586.0" y="92.0" font-size="10.5" fill="var(--muted)">z</text>
+  </g>
+</svg>
+
+| | 2B çok dilim | 3B hacim |
+|---|---|---|
+| uyarma | ince dilim | kalın slab |
+| $z$ çözünürlüğü | RF bandı ve $G_z$ (3–5 mm) | $N_z$ partisyon (≤ 1 mm) |
+| $z$ kodlaması | yok | ikinci faz kodlama: $k_z$ |
+| süre | $TR\cdot N_y\cdot\text{NEX}$ | $TR\cdot N_y\cdot N_z\cdot\text{NEX}$ |
+
+- k-uzayı bir küptür. Ters dönüşüm eksen eksen üç 1B FFT'dir (M19, adım 087); 256³ veri saniyeler içinde çözülür.
+- Süre $N_z$ kat uzar; bu yüzden 3B, çok kısa TR'li küçük açılı GRE ile kullanılır (M22, adım 100): 256 × 256 × 8 ms ≈ 8.7 dk.
+- **İzotropik voksel** (ör. 1 × 1 × 1 mm) yalnız 3B'de pratiktir. 2B'nin 0.5 × 0.5 × 5 mm vokseli düzlemde keskin, derinlikte on kat kalındır: küçük bir lezyon komşusuyla karışır (kısmi hacim) ve başka bir düzlemde yeniden dilimlenince basamaklar görünür. SNR'ı belirleyen hacimdir: 1.25 mm³ her iki biçimde aynı SNR'ı verir, ama izotropik olan her yönden okunabilir.
+:::
+
+## Modül kontrol listesi
+
+- [ ] Echo treninde etkin TE'nin merkez satırın zamanı olduğunu ve zarfın neden bulanıklık yaptığını açıklayabilirim.
+- [ ] Partial Fourier'in Hermit simetriye, paralel görüntülemenin bobin ağırlıklarına dayandığını; $\text{SNR}_R = \text{SNR}/(g\sqrt R)$ bedelini söyleyebilirim.
+- [ ] EPI'nin neden hızlı olduğunu ve $\text{BW}_{pe} = 1/(N_y\cdot ESP)$ ile faz yönündeki distorsiyonu hesaplayabilirim.
+- [ ] 2B ile 3B'yi uyarma, $z$ kodlaması ve süre açısından karşılaştırır, izotropik vokselin kazancını söyleyebilirim.

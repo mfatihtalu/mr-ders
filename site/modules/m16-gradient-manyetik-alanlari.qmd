@@ -1,0 +1,161 @@
+---
+title: "M16 · Gradient Manyetik Alanları"
+subtitle: "Adımlar 068–071 · Bölüm P5"
+---
+
+::: {.chain}
+<span class="on">1 · gradient: alan konuma bağlı</span><i>→</i><span>2 · kodla: dilim, frekans, faz</span><i>→</i><span>3 · k-uzayını oku</span>
+:::
+
+**Girdi:** echo ile toplanan ama kesitin tamamının toplamı olan sinyal (P4'ün çıktısı). **Çıktı:** konuma bağlı frekans $f(\mathbf r)$ ve gradient kapandıktan sonra kalan, konuma bağlı faz $\phi(\mathbf r)$.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">068</span> Gradient: alanı konuma göre eğmek {#s068}
+
+P4'ün sonunda sinyal kesitin tamamının toplamıydı: her proton aynı $f_0$ ile döndüğü için bobin kimin nerede olduğunu bilemez. Çözüm, alanı konuma bağlı yapmaktır. Tarayıcının içindeki üç ek bobin (gradient bobinleri) B₀'a küçük, **doğrusal bir eğim** ekler:
+
+$$B(\mathbf r) = B_0 + \mathbf G\cdot\mathbf r = B_0 + G_x\,x + G_y\,y + G_z\,z,\qquad \mathbf G = (G_x,\ G_y,\ G_z)\quad[\text{mT/m}]$$
+
+- Değişen, alanın yönü değil **şiddetidir**: alan hâlâ z yönündedir, yalnız konumla biraz büyür ya da küçülür. Merkezde ($\mathbf r = 0$) ek alan sıfırdır.
+- Büyüklük: tipik 10–40 mT/m. 10 mT/m, 10 cm'de 1 mT ekler, B₀'ın binde biri. Küçüktür ama yeter: 1 mT, 42.6 kHz'lik frekans farkı demektir.
+- Üç kanal bağımsızdır; birlikte açılınca eğimler toplanır ve her yönde eğim elde edilir. Hangi gradientin dilim, faz ya da okuma işini yapacağı fiziksel eksene değil sekansa bağlıdır.
+- Gradient bobinleri küçük yan bileşenler de üretir; B₀ çok büyük olduğu için bunlar ihmal edilir.
+
+**Ek alanların adları.** Her gradient bobininin eklediği alanı kendi adıyla anacağız: $B_x = G_x\,x$, $B_y = G_y\,y$, $B_z = G_z\,z$. Üçü de B₀ ile aynı yönde, z yönündedir; alt indis alanın yönünü değil, **şiddetinin hangi yönde değiştiğini** söyler. $G$ eğimdir (mT/m, bobine verilen ayar), $B$ o eğimin bir noktada eklediği alandır (µT). Toplam alan $B_0 + B_x + B_y + B_z$ olur.
+
+- **$B_1$ ile karıştırma.** $B_1$ (M08) RF bobininin ürettiği, 127.73 MHz'de dönen, dik yöndeki alandır; okları **yatırır** (90°, 180° darbeleri). $B_x$, $B_y$, $B_z$ ise okları yatırmaz; yalnız **dönme hızlarını konuma göre değiştirir.** Dört alan dört ayrı bobinden gelir ve her biri ayrı zamanda açılıp kapanır.
+
+Tipik bir 2B sekansta üç ek alanın işi şöyledir (ayrıntılar M17'de):
+
+| ek alan | ne zaman açık | işi |
+|---|---|---|
+| $B_z = G_z\,z$ | $B_1$ darbesi sırasında | yalnız bir dilimin frekansı darbeye uyar; yalnız o dilim yatar: **dilim seçimi** |
+| $B_y = G_y\,y$ | okumadan önce, kısa süre (≈ 1 ms) | satırlar kısa süre farklı hızda döner; kapanınca **açı farkı** kalır: **faz kodlama** |
+| $B_x = G_x\,x$ | okuma boyunca | sütunlar, biz dinlerken farklı hızda döner: **frekans kodlama** |
+
+<svg viewBox="0 0 640 200" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Gradient: alan konumla dogrusal artar">
+  <defs><marker id="m16g" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <line x1="60.0" y1="160.0" x2="612.0" y2="160.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m16g)"/>
+    <text x="618.0" y="164.0" font-size="11" fill="var(--muted)">x</text>
+    <line x1="60.0" y1="170.0" x2="60.0" y2="28.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m16g)"/>
+    <text x="66.0" y="30.0" font-size="11" fill="var(--muted)">B</text>
+    <line x1="70.0" y1="100.0" x2="600.0" y2="100.0" stroke="var(--l-mat)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="80.0" y="92.0" font-size="11" fill="var(--l-mat)">G = 0: her yerde B₀</text>
+    <line x1="80.0" y1="150.0" x2="570.0" y2="50.0" stroke="var(--l-fizik)" stroke-width="2.6"/>
+    <text x="80.0" y="44.0" font-size="11.5" fill="var(--l-fizik)" font-weight="700">G_x &gt; 0: B = B₀ + B_x = B₀ + G_x·x (eğim abartılı)</text>
+    <circle cx="130.0" cy="139.8" r="4" fill="var(--l-fizik)"/>
+    <text x="138.0" y="153.8" font-size="11" fill="var(--l-fizik)">B₀ − 1 mT</text>
+    <circle cx="325.0" cy="100.0" r="4" fill="var(--l-fizik)"/>
+    <text x="333.0" y="92.0" font-size="11" fill="var(--l-fizik)">B₀</text>
+    <circle cx="520.0" cy="60.2" r="4" fill="var(--l-fizik)"/>
+    <text x="528.0" y="76.2" font-size="11" fill="var(--l-fizik)">B₀ + 1 mT</text>
+    <line x1="130.0" y1="160.0" x2="130.0" y2="165.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="130.0" y="178.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">−10 cm</text>
+    <line x1="325.0" y1="160.0" x2="325.0" y2="165.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="325.0" y="178.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">0</text>
+    <line x1="520.0" y1="160.0" x2="520.0" y2="165.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <text x="520.0" y="178.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">+10 cm</text>
+    <text x="612.0" y="196.0" font-size="10.5" fill="var(--muted)" text-anchor="end">10 mT/m: 10 cm'de 1 mT, 3 T'nin binde biri</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">069</span> Yerel Larmor frekansı: konum → frekans {#s069}
+
+Alan konuma bağlıysa dönme hızı da konuma bağlıdır (M04: $\omega = \gamma B$):
+
+$$f(x) = f_0 + \bar\gamma\,G_x\,x,\qquad \Delta f(x) = \bar\gamma\,G_x\,x\qquad(\bar\gamma = 42.58\ \text{MHz/T})$$
+
+- 10 mT/m → 425.8 Hz/mm. 20 cm'lik görüş alanının (FOV) iki ucu arasında 85 kHz fark oluşur.
+- Dönen çerçevede (M06) merkez durur; bir yan +Δf, öbür yan −Δf ile döner. Bu, M08'deki frekans farkının aynısıdır; ama bu kez bilerek ve kontrollü uygulanmıştır.
+- Koro gibi: herkes aynı notayı söylerse kimin nerede durduğu anlaşılmaz. Soldakilere pes, sağdakilere tiz söyletirsen notadan konum okunur.
+
+<div class="mrsim" data-sim="gradient" data-params='{"G":10,"tau":0.5,"FOV":200,"B0":3,"Nx":21}'></div>
+
+*Dene:* Üst panel $B(x)$'i (eğim abartılı), alt panel $\Delta f(x)$ doğrusunu gösterir. G'yi 10 → −10 → 40 mT/m yap: doğrunun eğimi ve işareti değişir. FOV'u 200 → 400 mm yap: kenarlar arasındaki frekans bandı (okuma satırı) ikiye katlanır. τ'yu artır: faz paneli adım 070'in faz rampasını gösterir.
+:::
+
+::: {.step}
+### <span class="stepno">070</span> Gradient kapanınca faz kalır {#s070}
+
+Gradient $\tau$ süre açık kalıp kapanırsa frekans farkı biter, ama biriken **faz farkı kalır** (M06: faz = açısal hız × süre):
+
+$$\phi(\mathbf r) = \gamma\,\mathbf r\cdot\int_0^t \mathbf G(t')\,dt' = \gamma\,\mathbf r\cdot\mathbf m_0,\qquad \text{sabit gradientle: } \phi(x) = \gamma\,G_x\,\tau\,x$$
+
+- **Önemli olan alandır.** Protonlar gradientin ne kadar dik ya da ne kadar uzun olduğunu ayrı ayrı görmez; yalnız dalga biçiminin altındaki alanı, **gradient momentini** $m_0 = \int G\,dt$ "hatırlar". 20 mT/m × 1 ms ile 10 mT/m × 2 ms aynı etkiyi yapar. Gerçek darbeler yamuktur (gradient bir anda açılamaz); sayılan yine yamuğun alanıdır.
+- **Ters alan siler.** Pozitif bir lobun ardından eşit alanlı negatif bir lob gelirse toplam moment sıfırlanır ve faz geri gelir. Echo'nun gradientle yapılan hâli budur (M17, adım 076).
+- **Faz rampası.** Faz konumla doğrusal artar ve $2\pi$'de bir tekrarlar; kesit boyunca periyodik bir desen oluşur. Bir tam turun uzunluğu:
+
+$$\lambda = \frac{1}{\bar\gamma\,G\,\tau}\qquad(G = 10\ \text{mT/m},\ \tau = 1\ \text{ms}\ \Rightarrow\ \lambda = 2.35\ \text{mm})$$
+
+Düzgün bir nesnede fazlar birbirini götürür ve toplam sinyal küçülür (bilerek yapılan faz dağılması). Nesnede bu sıklıkta bir yapı varsa toplam sıfırlanmaz: sinyal, nesnenin o desendeki payını ölçer. "Metre başına tur" olan bu sayı ($\bar\gamma G\tau$) M17'de **k** adını alacak.
+
+<svg viewBox="0 0 640 192" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Gradient momenti ve faz rampasi">
+  <defs><marker id="m16m" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="30.0" y="22.0" font-weight="700">gradient darbesi ve momenti</text>
+    <line x1="30.0" y1="80.0" x2="275.0" y2="80.0" stroke="var(--line)" stroke-width="1"/>
+    <polygon points="60,80 85,40 195,40 220,80" fill="var(--l-fizik)" fill-opacity=".22" stroke="var(--l-fizik)" stroke-width="2"/>
+    <text x="140.0" y="66.0" font-size="10.5" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">alan = m₀ = ∫G dt</text>
+    <text x="26.0" y="60.0" font-size="11" fill="var(--muted)" text-anchor="end">G</text>
+    <line x1="30.0" y1="170.0" x2="275.0" y2="170.0" stroke="var(--line)" stroke-width="1"/>
+    <polyline points="30.0,170.0 30.5,170.0 31.0,170.0 31.5,170.0 32.0,170.0 32.5,170.0 33.0,170.0 33.5,170.0 34.0,170.0 34.5,170.0 35.0,170.0 35.5,170.0 36.0,170.0 36.5,170.0 37.0,170.0 37.5,170.0 38.0,170.0 38.5,170.0 39.0,170.0 39.5,170.0 40.0,170.0 40.5,170.0 41.0,170.0 41.5,170.0 42.0,170.0 42.5,170.0 43.0,170.0 43.5,170.0 44.0,170.0 44.5,170.0 45.0,170.0 45.5,170.0 46.0,170.0 46.5,170.0 47.0,170.0 47.5,170.0 48.0,170.0 48.5,170.0 49.0,170.0 49.5,170.0 50.0,170.0 50.5,170.0 51.0,170.0 51.5,170.0 52.0,170.0 52.5,170.0 53.0,170.0 53.5,170.0 54.0,170.0 54.5,170.0 55.0,170.0 55.5,170.0 56.0,170.0 56.5,170.0 57.0,170.0 57.5,170.0 58.0,170.0 58.5,170.0 59.0,170.0 59.5,170.0 60.0,170.0 60.5,170.0 61.0,170.0 61.5,170.0 62.0,170.0 62.5,169.9 63.0,169.9 63.5,169.9 64.0,169.9 64.5,169.8 65.0,169.8 65.5,169.8 66.0,169.7 66.5,169.7 67.0,169.6 67.5,169.6 68.0,169.5 68.5,169.4 69.0,169.4 69.5,169.3 70.0,169.2 70.5,169.1 71.0,169.1 71.5,169.0 72.0,168.9 72.5,168.8 73.0,168.7 73.5,168.6 74.0,168.5 74.5,168.4 75.0,168.3 75.5,168.2 76.0,168.0 76.5,167.9 77.0,167.8 77.5,167.7 78.0,167.5 78.5,167.4 79.0,167.3 79.5,167.1 80.0,167.0 80.5,166.8 81.0,166.7 81.5,166.5 82.0,166.3 82.5,166.2 83.0,166.0 83.5,165.8 84.0,165.6 84.5,165.5 85.0,165.3 85.5,165.1 86.0,164.9 86.5,164.7 87.0,164.5 87.5,164.4 88.0,164.2 88.5,164.0 89.0,163.8 89.5,163.6 90.0,163.4 90.5,163.2 91.0,163.1 91.5,162.9 92.0,162.7 92.5,162.5 93.0,162.3 93.5,162.1 94.0,161.9 94.5,161.8 95.0,161.6 95.5,161.4 96.0,161.2 96.5,161.0 97.0,160.8 97.5,160.6 98.0,160.5 98.5,160.3 99.0,160.1 99.5,159.9 100.0,159.7 100.5,159.5 101.0,159.4 101.5,159.2 102.0,159.0 102.5,158.8 103.0,158.6 103.5,158.4 104.0,158.2 104.5,158.1 105.0,157.9 105.5,157.7 106.0,157.5 106.5,157.3 107.0,157.1 107.5,156.9 108.0,156.8 108.5,156.6 109.0,156.4 109.5,156.2 110.0,156.0 110.5,155.8 111.0,155.6 111.5,155.5 112.0,155.3 112.5,155.1 113.0,154.9 113.5,154.7 114.0,154.5 114.5,154.4 115.0,154.2 115.5,154.0 116.0,153.8 116.5,153.6 117.0,153.4 117.5,153.2 118.0,153.1 118.5,152.9 119.0,152.7 119.5,152.5 120.0,152.3 120.5,152.1 121.0,151.9 121.5,151.8 122.0,151.6 122.5,151.4 123.0,151.2 123.5,151.0 124.0,150.8 124.5,150.6 125.0,150.5 125.5,150.3 126.0,150.1 126.5,149.9 127.0,149.7 127.5,149.5 128.0,149.4 128.5,149.2 129.0,149.0 129.5,148.8 130.0,148.6 130.5,148.4 131.0,148.2 131.5,148.1 132.0,147.9 132.5,147.7 133.0,147.5 133.5,147.3 134.0,147.1 134.5,146.9 135.0,146.8 135.5,146.6 136.0,146.4 136.5,146.2 137.0,146.0 137.5,145.8 138.0,145.6 138.5,145.5 139.0,145.3 139.5,145.1 140.0,144.9 140.5,144.7 141.0,144.5 141.5,144.4 142.0,144.2 142.5,144.0 143.0,143.8 143.5,143.6 144.0,143.4 144.5,143.2 145.0,143.1 145.5,142.9 146.0,142.7 146.5,142.5 147.0,142.3 147.5,142.1 148.0,141.9 148.5,141.8 149.0,141.6 149.5,141.4 150.0,141.2 150.5,141.0 151.0,140.8 151.5,140.6 152.0,140.5 152.5,140.3 153.0,140.1 153.5,139.9 154.0,139.7 154.5,139.5 155.0,139.4 155.5,139.2 156.0,139.0 156.5,138.8 157.0,138.6 157.5,138.4 158.0,138.2 158.5,138.1 159.0,137.9 159.5,137.7 160.0,137.5 160.5,137.3 161.0,137.1 161.5,136.9 162.0,136.8 162.5,136.6 163.0,136.4 163.5,136.2 164.0,136.0 164.5,135.8 165.0,135.6 165.5,135.5 166.0,135.3 166.5,135.1 167.0,134.9 167.5,134.7 168.0,134.5 168.5,134.4 169.0,134.2 169.5,134.0 170.0,133.8 170.5,133.6 171.0,133.4 171.5,133.2 172.0,133.1 172.5,132.9 173.0,132.7 173.5,132.5 174.0,132.3 174.5,132.1 175.0,131.9 175.5,131.8 176.0,131.6 176.5,131.4 177.0,131.2 177.5,131.0 178.0,130.8 178.5,130.6 179.0,130.5 179.5,130.3 180.0,130.1 180.5,129.9 181.0,129.7 181.5,129.5 182.0,129.4 182.5,129.2 183.0,129.0 183.5,128.8 184.0,128.6 184.5,128.4 185.0,128.2 185.5,128.1 186.0,127.9 186.5,127.7 187.0,127.5 187.5,127.3 188.0,127.1 188.5,126.9 189.0,126.8 189.5,126.6 190.0,126.4 190.5,126.2 191.0,126.0 191.5,125.8 192.0,125.6 192.5,125.5 193.0,125.3 193.5,125.1 194.0,124.9 194.5,124.7 195.0,124.5 195.5,124.4 196.0,124.2 196.5,124.0 197.0,123.8 197.5,123.7 198.0,123.5 198.5,123.3 199.0,123.2 199.5,123.0 200.0,122.9 200.5,122.7 201.0,122.6 201.5,122.5 202.0,122.3 202.5,122.2 203.0,122.1 203.5,122.0 204.0,121.8 204.5,121.7 205.0,121.6 205.5,121.5 206.0,121.4 206.5,121.3 207.0,121.2 207.5,121.1 208.0,121.0 208.5,120.9 209.0,120.9 209.5,120.8 210.0,120.7 210.5,120.6 211.0,120.6 211.5,120.5 212.0,120.4 212.5,120.4 213.0,120.3 213.5,120.3 214.0,120.2 214.5,120.2 215.0,120.2 215.5,120.1 216.0,120.1 216.5,120.1 217.0,120.1 217.5,120.0 218.0,120.0 218.5,120.0 219.0,120.0 219.5,120.0 220.0,120.0 220.5,120.0 221.0,120.0 221.5,120.0 222.0,120.0 222.5,120.0 223.0,120.0 223.5,120.0 224.0,120.0 224.5,120.0 225.0,120.0 225.5,120.0 226.0,120.0 226.5,120.0 227.0,120.0 227.5,120.0 228.0,120.0 228.5,120.0 229.0,120.0 229.5,120.0 230.0,120.0 230.5,120.0 231.0,120.0 231.5,120.0 232.0,120.0 232.5,120.0 233.0,120.0 233.5,120.0 234.0,120.0 234.5,120.0 235.0,120.0 235.5,120.0 236.0,120.0 236.5,120.0 237.0,120.0 237.5,120.0 238.0,120.0 238.5,120.0 239.0,120.0 239.5,120.0 240.0,120.0 240.5,120.0 241.0,120.0 241.5,120.0 242.0,120.0 242.5,120.0 243.0,120.0 243.5,120.0 244.0,120.0 244.5,120.0 245.0,120.0 245.5,120.0 246.0,120.0 246.5,120.0 247.0,120.0 247.5,120.0 248.0,120.0 248.5,120.0 249.0,120.0 249.5,120.0 250.0,120.0 250.5,120.0 251.0,120.0 251.5,120.0 252.0,120.0 252.5,120.0 253.0,120.0 253.5,120.0 254.0,120.0 254.5,120.0 255.0,120.0 255.5,120.0 256.0,120.0 256.5,120.0 257.0,120.0 257.5,120.0 258.0,120.0 258.5,120.0 259.0,120.0 259.5,120.0 260.0,120.0 260.5,120.0 261.0,120.0 261.5,120.0 262.0,120.0 262.5,120.0 263.0,120.0 263.5,120.0 264.0,120.0 264.5,120.0 265.0,120.0 265.5,120.0 266.0,120.0 266.5,120.0 267.0,120.0 267.5,120.0 268.0,120.0 268.5,120.0 269.0,120.0 269.5,120.0 270.0,120.0" fill="none" stroke="var(--l-sim)" stroke-width="2.4"/>
+    <text x="26.0" y="150.0" font-size="11" fill="var(--muted)" text-anchor="end">m₀</text>
+    <text x="275.0" y="112.0" font-size="10.5" fill="var(--l-sim)" text-anchor="end">gradient kapanınca sabit kalır</text>
+    <text x="275.0" y="186.0" font-size="10.5" fill="var(--muted)" text-anchor="end">t →</text>
+    <text x="465.0" y="22.0" text-anchor="middle" font-weight="700">faz rampası: φ = γ·G·τ·x</text>
+    <line x1="300.0" y1="140.0" x2="628.0" y2="140.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m16m)"/>
+    <text x="632.0" y="144.0" font-size="11" fill="var(--muted)">x</text>
+    <circle cx="328.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="328.0" y1="112.0" x2="316.7" y2="100.7" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="360.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="360.0" y1="112.0" x2="360.0" y2="96.0" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="392.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="392.0" y1="112.0" x2="403.3" y2="100.7" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="424.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="424.0" y1="112.0" x2="440.0" y2="112.0" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="456.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="456.0" y1="112.0" x2="467.3" y2="123.3" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="488.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="488.0" y1="112.0" x2="488.0" y2="128.0" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="520.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="520.0" y1="112.0" x2="508.7" y2="123.3" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="552.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="552.0" y1="112.0" x2="536.0" y2="112.0" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="584.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="584.0" y1="112.0" x2="572.7" y2="100.7" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <circle cx="616.0" cy="112.0" r="2.5" fill="var(--muted)"/>
+    <line x1="616.0" y1="112.0" x2="616.0" y2="96.0" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#m16m)"/>
+    <line x1="360.0" y1="116.0" x2="360.0" y2="144.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="360.0" y="82.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">x = 0: faz 0</text>
+    <line x1="360.0" y1="158.0" x2="616.0" y2="158.0" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <line x1="360.0" y1="153.0" x2="360.0" y2="163.0" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <line x1="616.0" y1="153.0" x2="616.0" y2="163.0" stroke="var(--l-fizik)" stroke-width="1.4"/>
+    <text x="488.0" y="178.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">λ = 1/(γ̄Gτ): bir tam tur</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">071</span> Donanım sınırları: slew rate ve dB/dt {#s071}
+
+Gradient bobini bir indüktördür; akım bir anda değişemez. Gradientin değişim hızına **slew rate** denir: $SR = dG/dt$. Klinik sistemlerde en büyük gradient 40–80 mT/m, slew rate 150–200 T/m/s'dir; yükselme süresi $t_r = G/SR$ (40 mT/m'ye 0.2 ms'de çıkılır).
+
+- **Sinir uyarımı:** vücutta alan $dB/dt = SR\cdot r$ hızıyla değişir. Merkezden uzakta ($r \approx 25$ cm) 50 T/s'ye ulaşır ve sinirleri uyarabilir. Donanım daha hızlı olabilse bile asıl sınır budur.
+- **Eddy akımları:** değişen alan mıknatısın metal parçalarında akım indükler; bu akımlar gradienti bozar ve görüntü hatası yapar. Korumalı bobinler ve ön düzeltme ile telafi edilir.
+- **Ses ve ısı:** B₀ içindeki akımlı tellere etkiyen kuvvet bobini titretir; tarayıcının sesi budur (100 dB'yi aşabilir).
+
+Momenti hızlı biriktirmek büyük G ve büyük SR ister; görüntüleme hızı ve çözünürlük bu sınırlara dayanır (M22, M25).
+:::
+
+## Modül kontrol listesi
+
+- [ ] $B(\mathbf r) = B_0 + \mathbf G\cdot\mathbf r$ ifadesini ve gradientin alanın yönünü değil şiddetini değiştirdiğini açıklayabilirim.
+- [ ] $f(x) = f_0 + \bar\gamma G_x x$ ile 10 mT/m'nin 425.8 Hz/mm olduğunu hesaplayabilirim.
+- [ ] Gradient kapanınca fazın kaldığını, $\phi = \gamma\,\mathbf r\cdot\mathbf m_0$ olduğunu ve yalnız momentin (alanın) önemli olduğunu söyleyebilirim.
+- [ ] Faz rampasının dalga boyunu $\lambda = 1/(\bar\gamma G\tau)$ ile bulabilirim.
+- [ ] Slew rate, $dB/dt$ ve eddy akımlarını gradientin sınırları olarak sayabilirim.

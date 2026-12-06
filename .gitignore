@@ -1,0 +1,19 @@
+# Herkese açık depoya GİRMEMESİ gerekenler (yalnız yerelde / Drive'da kalır)
+sinav/
+PDF/
+
+# Üretilen çıktılar: GitHub Actions her yayında yeniden üretir
+site/_site/
+.quarto/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Yerel araç önbellekleri ve ayarlar
+.wrangler/
+.claude/settings.local.json
+*.lnk
+desktop.ini
+tools/_simtest.*

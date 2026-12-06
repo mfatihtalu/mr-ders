@@ -1,0 +1,92 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - assets/**
+    - favicon.ico
+
+website:
+  title: "MR Ders Kiti"
+  favicon: favicon.svg
+  page-navigation: true
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Öğrenme Haritası
+      - href: symbols.qmd
+        text: Semboller
+      - href: simulations.qmd
+        text: Simülasyon Laboratuvarı
+      - href: akis.qmd
+        text: Akış
+      - href: esma.qmd
+        text: Esmâ
+  sidebar:
+    style: docked
+    collapse-level: 1
+    contents:
+      - index.qmd
+      - section: "P1 · Temeller: Matematik Dili"
+        contents:
+          - modules/m00-matematiksel-temeller.qmd
+          - modules/m01-kalkulus-ve-diferansiyel-denklemlere-haz.qmd
+          - modules/m02-on-hazirlik-ve-ogrenme-haritasi.qmd
+      - section: "P2 · Spin, Manyetik Moment ve Denge Manyetizasyonu"
+        contents:
+          - modules/m03-atomdan-hidrojen-cekirdegine.qmd
+          - modules/m04-manyetik-moment-ve-spin.qmd
+          - modules/m05-manyetik-alan-b0-ve-zeeman-fizigi.qmd
+          - modules/m06-larmor-frekansi-ve-presesyon.qmd
+          - modules/m07-cok-sayida-spin-ve-faz-dagilimi.qmd
+      - section: "P3 · Uyarma ve Dinamik: RF, Bloch, Relaxation"
+        contents:
+          - modules/m08-rf-alani-b1-ve-rezonans.qmd
+          - modules/m09-bloch-denklemlerine-giris.qmd
+          - modules/m10-90-ve-180-pulse-sonrasi-dinamikler.qmd
+          - modules/m11-t1-relaxation.qmd
+          - modules/m12-t2-ve-t2-relaxation.qmd
+      - section: "P4 · Sinyal, Örnekleme ve Echo"
+        contents:
+          - modules/m13-mr-sinyalinin-fiziksel-olusumu.qmd
+          - modules/m14-adc-sampling-ve-dijital-sinyal.qmd
+          - modules/m15-spin-echo-ve-echo-kavrami.qmd
+      - section: "P5 · Uzamsal Kodlama ve k-Uzayı"
+        contents:
+          - modules/m16-gradient-manyetik-alanlari.qmd
+          - modules/m17-spatial-encoding.qmd
+          - modules/m18-k-space.qmd
+      - section: "P6 · Fourier, Rekonstrüksiyon ve Radon/CT"
+        contents:
+          - modules/m19-fourier-donusumune-giris.qmd
+          - modules/m20-k-space-image-reconstruction.qmd
+          - modules/m21-radon-donusumu-ve-ct-ile-karsilastirma.qmd
+      - section: "P7 · Sekanslar ve T1-Weighted Kontrast"
+        contents:
+          - modules/m22-sekans-ve-kontrast-dugmeleri.qmd
+          - modules/m23-t1w-goruntu-bastan-sona.qmd
+      - section: "P8 · Gerçek Görüntü: Kalite, Hız ve Cihaz"
+        contents:
+          - modules/m24-goruntu-kalitesi.qmd
+          - modules/m25-hizli-goruntuleme.qmd
+          - modules/m26-cihazdan-dicoma.qmd
+format:
+  html:
+    theme: [cosmo, assets/css/theme.scss]
+    css: assets/css/mrkit.css
+    toc: false
+    html-math-method:
+      method: mathjax
+      url: "/assets/vendor/mathjax/tex-svg-full.js"
+    lang: tr
+    code-copy: true
+    include-in-header:
+      - text: |
+          <script src="/assets/vendor/plotly.min.js"></script>
+          <script src="/assets/js/mrsim/mrsim.js"></script>
+          <script src="/assets/js/mrsim/sims-core.js"></script>
+          <script src="/assets/js/mrsim/sims-signal.js"></script>
+          <script src="/assets/js/mrsim/sims-recon.js"></script>
+          <script src="/assets/js/mrsim/sims-contrast.js"></script>
+          <script src="/assets/js/sidebar-toggle.js"></script>
+          <script src="/assets/js/nav-active.js"></script>

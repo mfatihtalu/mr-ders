@@ -1,0 +1,137 @@
+---
+title: "M21 · Radon Dönüşümü ve CT ile Karşılaştırma"
+subtitle: "Adımlar 094–097 · Bölüm P6"
+---
+
+::: {.chain}
+<span>1 · Fourier: frekanslara ayır</span><i>→</i><span>2 · k-uzayından görüntüye</span><i>→</i><span class="on">3 · başka yol: Radon ve CT</span>
+:::
+
+**Girdi:** Fourier dönüşümü ve k-uzayı. **Çıktı:** aynı Fourier uzayına CT'nin projeksiyonlarla nasıl ulaştığı (Radon, FBP, Fourier dilim teoremi) ve radyal MRI ile bağlantısı.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">094</span> Radon dönüşümü: projeksiyon ve sinogram {#s094}
+
+CT görüntüyü Fourier katsayılarından değil **çizgi integrallerinden** kurar. X-ışını bir doğru boyunca ilerlerken zayıflar ($I = I_0\,e^{-\int\mu\,dl}$; M01'deki üstel azalma); $-\ln(I/I_0)$ alınınca doğru boyunca toplam doğrudan ölçülmüş olur:
+
+$$p_\theta(s) = \iint f(x,y)\,\delta(x\cos\theta + y\sin\theta - s)\,dx\,dy$$
+
+- **Projeksiyon** $p_\theta(s)$: açı sabit tutulup ışın kaydırılarak alınan gölge profili. Işın yönündeki bilgi kaybolur; her projeksiyonun alanı aynıdır (nesnenin toplamı).
+- **Sinogram:** projeksiyonlar alt alta dizilir (satır = açı, sütun = s). Tek bir nokta sinogramda bir sinüs çizer: $s_0(\theta) = r_0\cos(\theta - \varphi_0)$; genlik noktanın merkeze uzaklığı, faz açısıdır.
+- Örnek: yarıçapı R olan bir disk her açıda aynı profili verir: $p(s) = 2\sqrt{R^2 - s^2}$ (kiriş uzunluğu).
+- MRI ile fark: CT'de bir ölçüm **bir çizginin** toplamıdır (yerel, gerçel); MRI'da bir ölçüm **bir Fourier katsayısıdır** (bütün nesneden, kompleks).
+
+<svg viewBox="0 0 640 252" width="100%" style="max-width:640px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Radon: projeksiyon ve sinogram">
+  <defs><marker id="m21r" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <defs><clipPath id="m21c"><circle cx="150" cy="95" r="72"/></clipPath></defs>
+    <text x="150.0" y="14.0" font-size="11.5" text-anchor="middle" font-weight="700">θ = 0: ışınlar düşey, s yatay</text>
+    <circle cx="150" cy="95" r="72" fill="none" stroke="var(--line)"/>
+    <g clip-path="url(#m21c)"><line x1="82.0" y1="15.0" x2="82.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="96.0" y1="15.0" x2="96.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="110.0" y1="15.0" x2="110.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="124.0" y1="15.0" x2="124.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="138.0" y1="15.0" x2="138.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="152.0" y1="15.0" x2="152.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="166.0" y1="15.0" x2="166.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="180.0" y1="15.0" x2="180.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="194.0" y1="15.0" x2="194.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="208.0" y1="15.0" x2="208.0" y2="175.0" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/></g>
+    <circle cx="135" cy="100" r="34" fill="var(--l-mat)" fill-opacity=".4" stroke="var(--l-mat)" stroke-width="1.5"/>
+    <circle cx="185.0" cy="70.0" r="5" fill="var(--l-fizik)"/>
+    <line x1="70.0" y1="222.0" x2="232.0" y2="222.0" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m21r)"/>
+    <text x="236.0" y="226.0" font-size="11" fill="var(--muted)">s</text>
+    <polyline points="75.0,222.0 75.5,222.0 76.0,222.0 76.5,222.0 77.0,222.0 77.5,222.0 78.0,222.0 78.5,222.0 79.0,222.0 79.5,222.0 80.0,222.0 80.5,222.0 81.0,222.0 81.5,222.0 82.0,222.0 82.5,222.0 83.0,222.0 83.5,222.0 84.0,222.0 84.5,222.0 85.0,222.0 85.5,222.0 86.0,222.0 86.5,222.0 87.0,222.0 87.5,222.0 88.0,222.0 88.5,222.0 89.0,222.0 89.5,222.0 90.1,222.0 90.6,222.0 91.1,222.0 91.6,222.0 92.1,222.0 92.6,222.0 93.1,222.0 93.6,222.0 94.1,222.0 94.6,222.0 95.1,222.0 95.6,222.0 96.1,222.0 96.6,222.0 97.1,222.0 97.6,222.0 98.1,222.0 98.6,222.0 99.1,222.0 99.6,222.0 100.1,222.0 100.6,222.0 101.1,219.3 101.6,215.1 102.1,212.6 102.6,210.7 103.1,209.1 103.6,207.7 104.1,206.4 104.6,205.3 105.1,204.2 105.6,203.2 106.1,202.3 106.6,201.4 107.1,200.6 107.6,199.8 108.1,199.1 108.6,198.4 109.1,197.8 109.6,197.1 110.1,196.5 110.6,195.9 111.1,195.4 111.6,194.8 112.1,194.3 112.6,193.8 113.1,193.4 113.6,192.9 114.1,192.5 114.6,192.1 115.1,191.6 115.6,191.3 116.1,190.9 116.6,190.5 117.1,190.2 117.6,189.8 118.1,189.5 118.6,189.2 119.1,188.9 119.6,188.6 120.2,188.4 120.7,188.1 121.2,187.8 121.7,187.6 122.2,187.4 122.7,187.2 123.2,186.9 123.7,186.7 124.2,186.6 124.7,186.4 125.2,186.2 125.7,186.0 126.2,185.9 126.7,185.7 127.2,185.6 127.7,185.5 128.2,185.4 128.7,185.3 129.2,185.2 129.7,185.1 130.2,185.0 130.7,184.9 131.2,184.8 131.7,184.8 132.2,184.7 132.7,184.7 133.2,184.7 133.7,184.6 134.2,184.6 134.7,184.6 135.2,184.6 135.7,184.6 136.2,184.6 136.7,184.6 137.2,184.7 137.7,184.7 138.2,184.8 138.7,184.8 139.2,184.9 139.7,185.0 140.2,185.0 140.7,185.1 141.2,185.2 141.7,185.3 142.2,185.5 142.7,185.6 143.2,185.7 143.7,185.9 144.2,186.0 144.7,186.2 145.2,186.3 145.7,186.5 146.2,186.7 146.7,186.9 147.2,187.1 147.7,187.3 148.2,187.6 148.7,187.8 149.2,188.0 149.7,188.3 150.3,188.6 150.8,188.9 151.3,189.2 151.8,189.5 152.3,189.8 152.8,190.1 153.3,190.5 153.8,190.8 154.3,191.2 154.8,191.6 155.3,192.0 155.8,192.4 156.3,192.8 156.8,193.3 157.3,193.7 157.8,194.2 158.3,194.7 158.8,195.3 159.3,195.8 159.8,196.4 160.3,197.0 160.8,197.6 161.3,198.3 161.8,199.0 162.3,199.7 162.8,200.5 163.3,201.3 163.8,202.1 164.3,203.0 164.8,204.0 165.3,205.0 165.8,206.2 166.3,207.4 166.8,208.8 167.3,210.3 167.8,212.2 168.3,214.5 168.8,218.1 169.3,222.0 169.8,222.0 170.3,222.0 170.8,222.0 171.3,222.0 171.8,222.0 172.3,222.0 172.8,222.0 173.3,222.0 173.8,222.0 174.3,222.0 174.8,222.0 175.3,222.0 175.8,222.0 176.3,222.0 176.8,222.0 177.3,222.0 177.8,222.0 178.3,222.0 178.8,222.0 179.3,221.9 179.8,221.8 180.4,221.6 180.9,220.9 181.4,219.6 181.9,217.1 182.4,213.0 182.9,207.3 183.4,200.2 183.9,192.9 184.4,187.0 184.9,184.1 185.4,185.0 185.9,189.5 186.4,196.2 186.9,203.6 187.4,210.1 187.9,215.1 188.4,218.4 188.9,220.3 189.4,221.3 189.9,221.7 190.4,221.9 190.9,222.0 191.4,222.0 191.9,222.0 192.4,222.0 192.9,222.0 193.4,222.0 193.9,222.0 194.4,222.0 194.9,222.0 195.4,222.0 195.9,222.0 196.4,222.0 196.9,222.0 197.4,222.0 197.9,222.0 198.4,222.0 198.9,222.0 199.4,222.0 199.9,222.0 200.4,222.0 200.9,222.0 201.4,222.0 201.9,222.0 202.4,222.0 202.9,222.0 203.4,222.0 203.9,222.0 204.4,222.0 204.9,222.0 205.4,222.0 205.9,222.0 206.4,222.0 206.9,222.0 207.4,222.0 207.9,222.0 208.4,222.0 208.9,222.0 209.4,222.0 209.9,222.0 210.5,222.0 211.0,222.0 211.5,222.0 212.0,222.0 212.5,222.0 213.0,222.0 213.5,222.0 214.0,222.0 214.5,222.0 215.0,222.0 215.5,222.0 216.0,222.0 216.5,222.0 217.0,222.0 217.5,222.0 218.0,222.0 218.5,222.0 219.0,222.0 219.5,222.0 220.0,222.0 220.5,222.0 221.0,222.0 221.5,222.0 222.0,222.0 222.5,222.0 223.0,222.0 223.5,222.0 224.0,222.0 224.5,222.0 225.0,222.0" fill="none" stroke="var(--l-sim)" stroke-width="2.2"/>
+    <text x="10.0" y="176.0" font-size="11" fill="var(--l-sim)" font-weight="700">projeksiyon p₀(s)</text>
+    <rect x="360" y="30" width="250" height="190" fill="none" stroke="var(--line)"/>
+    <text x="485.0" y="18.0" font-size="11.5" text-anchor="middle" font-weight="700">sinogram: satır = açı, sütun = s</text>
+    <polygon points="406.6,30.0 406.5,31.1 406.3,32.1 406.2,33.2 406.1,34.2 406.0,35.3 405.9,36.3 405.8,37.4 405.7,38.4 405.6,39.5 405.6,40.6 405.5,41.6 405.5,42.7 405.4,43.7 405.4,44.8 405.3,45.8 405.3,46.9 405.3,47.9 405.3,49.0 405.3,50.1 405.3,51.1 405.3,52.2 405.4,53.2 405.4,54.3 405.4,55.3 405.5,56.4 405.5,57.4 405.6,58.5 405.7,59.6 405.7,60.6 405.8,61.7 405.9,62.7 406.0,63.8 406.1,64.8 406.2,65.9 406.4,66.9 406.5,68.0 406.6,69.1 406.8,70.1 406.9,71.2 407.1,72.2 407.2,73.3 407.4,74.3 407.6,75.4 407.8,76.4 408.0,77.5 408.2,78.6 408.4,79.6 408.6,80.7 408.8,81.7 409.0,82.8 409.3,83.8 409.5,84.9 409.8,85.9 410.0,87.0 410.3,88.1 410.5,89.1 410.8,90.2 411.1,91.2 411.4,92.3 411.7,93.3 412.0,94.4 412.3,95.4 412.6,96.5 412.9,97.6 413.2,98.6 413.5,99.7 413.9,100.7 414.2,101.8 414.5,102.8 414.9,103.9 415.2,104.9 415.6,106.0 415.9,107.1 416.3,108.1 416.7,109.2 417.0,110.2 417.4,111.3 417.8,112.3 418.2,113.4 418.6,114.4 418.9,115.5 419.3,116.6 419.7,117.6 420.1,118.7 420.5,119.7 420.9,120.8 421.4,121.8 421.8,122.9 422.2,123.9 422.6,125.0 423.0,126.1 423.4,127.1 423.9,128.2 424.3,129.2 424.7,130.3 425.2,131.3 425.6,132.4 426.0,133.4 426.5,134.5 426.9,135.6 427.3,136.6 427.8,137.7 428.2,138.7 428.6,139.8 429.1,140.8 429.5,141.9 430.0,142.9 430.4,144.0 430.8,145.1 431.3,146.1 431.7,147.2 432.2,148.2 432.6,149.3 433.1,150.3 433.5,151.4 433.9,152.4 434.4,153.5 434.8,154.6 435.2,155.6 435.7,156.7 436.1,157.7 436.5,158.8 437.0,159.8 437.4,160.9 437.8,161.9 438.2,163.0 438.7,164.1 439.1,165.1 439.5,166.2 439.9,167.2 440.3,168.3 440.7,169.3 441.1,170.4 441.5,171.4 441.9,172.5 442.3,173.6 442.7,174.6 443.1,175.7 443.5,176.7 443.8,177.8 444.2,178.8 444.6,179.9 445.0,180.9 445.3,182.0 445.7,183.1 446.0,184.1 446.4,185.2 446.7,186.2 447.1,187.3 447.4,188.3 447.7,189.4 448.0,190.4 448.4,191.5 448.7,192.6 449.0,193.6 449.3,194.7 449.6,195.7 449.9,196.8 450.1,197.8 450.4,198.9 450.7,199.9 451.0,201.0 451.2,202.1 451.5,203.1 451.7,204.2 452.0,205.2 452.2,206.3 452.4,207.3 452.6,208.4 452.8,209.4 453.1,210.5 453.3,211.6 453.4,212.6 453.6,213.7 453.8,214.7 454.0,215.8 454.1,216.8 454.3,217.9 454.5,218.9 454.6,220.0 563.4,220.0 563.3,218.9 563.1,217.9 562.9,216.8 562.8,215.8 562.6,214.7 562.4,213.7 562.2,212.6 562.1,211.6 561.9,210.5 561.6,209.4 561.4,208.4 561.2,207.3 561.0,206.3 560.8,205.2 560.5,204.2 560.3,203.1 560.0,202.1 559.8,201.0 559.5,199.9 559.2,198.9 558.9,197.8 558.7,196.8 558.4,195.7 558.1,194.7 557.8,193.6 557.5,192.6 557.2,191.5 556.8,190.4 556.5,189.4 556.2,188.3 555.9,187.3 555.5,186.2 555.2,185.2 554.8,184.1 554.5,183.1 554.1,182.0 553.8,180.9 553.4,179.9 553.0,178.8 552.6,177.8 552.3,176.7 551.9,175.7 551.5,174.6 551.1,173.6 550.7,172.5 550.3,171.4 549.9,170.4 549.5,169.3 549.1,168.3 548.7,167.2 548.3,166.2 547.9,165.1 547.5,164.1 547.0,163.0 546.6,161.9 546.2,160.9 545.8,159.8 545.3,158.8 544.9,157.7 544.5,156.7 544.0,155.6 543.6,154.6 543.2,153.5 542.7,152.4 542.3,151.4 541.9,150.3 541.4,149.3 541.0,148.2 540.5,147.2 540.1,146.1 539.6,145.1 539.2,144.0 538.8,142.9 538.3,141.9 537.9,140.8 537.4,139.8 537.0,138.7 536.6,137.7 536.1,136.6 535.7,135.6 535.3,134.5 534.8,133.4 534.4,132.4 534.0,131.3 533.5,130.3 533.1,129.2 532.7,128.2 532.2,127.1 531.8,126.1 531.4,125.0 531.0,123.9 530.6,122.9 530.2,121.8 529.7,120.8 529.3,119.7 528.9,118.7 528.5,117.6 528.1,116.6 527.7,115.5 527.4,114.4 527.0,113.4 526.6,112.3 526.2,111.3 525.8,110.2 525.5,109.2 525.1,108.1 524.7,107.1 524.4,106.0 524.0,104.9 523.7,103.9 523.3,102.8 523.0,101.8 522.7,100.7 522.3,99.7 522.0,98.6 521.7,97.6 521.4,96.5 521.1,95.4 520.8,94.4 520.5,93.3 520.2,92.3 519.9,91.2 519.6,90.2 519.3,89.1 519.1,88.1 518.8,87.0 518.6,85.9 518.3,84.9 518.1,83.8 517.8,82.8 517.6,81.7 517.4,80.7 517.2,79.6 517.0,78.6 516.8,77.5 516.6,76.4 516.4,75.4 516.2,74.3 516.0,73.3 515.9,72.2 515.7,71.2 515.6,70.1 515.4,69.1 515.3,68.0 515.2,66.9 515.0,65.9 514.9,64.8 514.8,63.8 514.7,62.7 514.6,61.7 514.5,60.6 514.5,59.6 514.4,58.5 514.3,57.4 514.3,56.4 514.2,55.3 514.2,54.3 514.2,53.2 514.1,52.2 514.1,51.1 514.1,50.1 514.1,49.0 514.1,47.9 514.1,46.9 514.1,45.8 514.2,44.8 514.2,43.7 514.3,42.7 514.3,41.6 514.4,40.6 514.4,39.5 514.5,38.4 514.6,37.4 514.7,36.3 514.8,35.3 514.9,34.2 515.0,33.2 515.1,32.1 515.3,31.1 515.4,30.0" fill="var(--l-mat)" fill-opacity=".35"/>
+    <polyline points="541.0,30.0 541.7,31.1 542.4,32.1 543.0,33.2 543.7,34.2 544.3,35.3 544.9,36.3 545.5,37.4 546.0,38.4 546.6,39.5 547.1,40.6 547.6,41.6 548.1,42.7 548.6,43.7 549.0,44.8 549.4,45.8 549.9,46.9 550.2,47.9 550.6,49.0 551.0,50.1 551.3,51.1 551.6,52.2 551.9,53.2 552.2,54.3 552.4,55.3 552.7,56.4 552.9,57.4 553.1,58.5 553.2,59.6 553.4,60.6 553.5,61.7 553.6,62.7 553.7,63.8 553.8,64.8 553.8,65.9 553.8,66.9 553.8,68.0 553.8,69.1 553.8,70.1 553.7,71.2 553.6,72.2 553.5,73.3 553.4,74.3 553.2,75.4 553.1,76.4 552.9,77.5 552.7,78.6 552.4,79.6 552.2,80.7 551.9,81.7 551.6,82.8 551.3,83.8 551.0,84.9 550.6,85.9 550.3,87.0 549.9,88.1 549.5,89.1 549.0,90.2 548.6,91.2 548.1,92.3 547.6,93.3 547.1,94.4 546.6,95.4 546.1,96.5 545.5,97.6 544.9,98.6 544.3,99.7 543.7,100.7 543.1,101.8 542.4,102.8 541.7,103.9 541.1,104.9 540.3,106.0 539.6,107.1 538.9,108.1 538.1,109.2 537.4,110.2 536.6,111.3 535.8,112.3 535.0,113.4 534.1,114.4 533.3,115.5 532.4,116.6 531.5,117.6 530.6,118.7 529.7,119.7 528.8,120.8 527.9,121.8 526.9,122.9 526.0,123.9 525.0,125.0 524.0,126.1 523.0,127.1 522.0,128.2 521.0,129.2 520.0,130.3 518.9,131.3 517.9,132.4 516.8,133.4 515.7,134.5 514.7,135.6 513.6,136.6 512.5,137.7 511.4,138.7 510.3,139.8 509.1,140.8 508.0,141.9 506.9,142.9 505.7,144.0 504.6,145.1 503.4,146.1 502.3,147.2 501.1,148.2 499.9,149.3 498.8,150.3 497.6,151.4 496.4,152.4 495.2,153.5 494.0,154.6 492.8,155.6 491.6,156.7 490.4,157.7 489.2,158.8 488.0,159.8 486.8,160.9 485.6,161.9 484.4,163.0 483.2,164.1 482.0,165.1 480.8,166.2 479.6,167.2 478.4,168.3 477.3,169.3 476.1,170.4 474.9,171.4 473.7,172.5 472.5,173.6 471.3,174.6 470.1,175.7 469.0,176.7 467.8,177.8 466.7,178.8 465.5,179.9 464.3,180.9 463.2,182.0 462.1,183.1 460.9,184.1 459.8,185.2 458.7,186.2 457.6,187.3 456.5,188.3 455.4,189.4 454.3,190.4 453.3,191.5 452.2,192.6 451.2,193.6 450.1,194.7 449.1,195.7 448.1,196.8 447.1,197.8 446.1,198.9 445.1,199.9 444.1,201.0 443.1,202.1 442.2,203.1 441.3,204.2 440.3,205.2 439.4,206.3 438.5,207.3 437.7,208.4 436.8,209.4 435.9,210.5 435.1,211.6 434.3,212.6 433.5,213.7 432.7,214.7 431.9,215.8 431.2,216.8 430.4,217.9 429.7,218.9 429.0,220.0" fill="none" stroke="var(--l-fizik)" stroke-width="2.4"/>
+    <text x="354.0" y="40.0" font-size="10" fill="var(--muted)" text-anchor="end">0°</text>
+    <text x="354.0" y="220.0" font-size="10" fill="var(--muted)" text-anchor="end">180°</text>
+    <text x="352.0" y="125.0" font-size="11" fill="var(--muted)" text-anchor="end">θ</text>
+    <text x="616.0" y="224.0" font-size="11" fill="var(--muted)">s</text>
+    <text x="485.0" y="238.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">turuncu: nokta → sinüs izi · yeşil: disk → bant</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">095</span> Geri izdüşüm ve filtreli geri izdüşüm (FBP) {#s095}
+
+- **Geri izdüşüm (BP):** her projeksiyon değeri geldiği çizgi boyunca düzleme geri sürülür ve bütün açılar toplanır. Nesne bulunur ama bulanıktır: tek bir nokta, etrafında $1/r$ ile sönen bir hale olarak görünür ($b = f * 1/r$). Düşük frekanslar fazla ağırlıklanmıştır.
+- **Filtre:** $1/r$'nin 2B Fourier dönüşümü $1/|\nu|$'dür; düzeltmek için $|\nu|$ ile çarpılır. Bu çarpma her projeksiyona ayrı ayrı, 1B olarak uygulanabilir (adım 096): projeksiyon rampa filtresinden (Ram-Lak) geçirilir, sonra geri izdüşürülür. Filtrelenmiş projeksiyonun kenarlarında negatif kuyruklar oluşur ve haleyi siler. Bu, **filtreli geri izdüşümdür (FBP)**: CT'nin standart algoritması.
+- **Açı sayısı:** dış halkada komşu projeksiyonlar arasındaki boşluk bir pikseli aşmamalıdır: $N_\theta \ge \pi N/2$ (N = 256 için 402 açı). Az açı, nesnenin dışında ışınsal çizgiler (streak) bırakır.
+- Gerçek CT'de $|\nu|$ gürültüyü de büyütür; bu yüzden bir pencereyle yumuşatılır (M20, adım 092'deki ödünleşimin aynısı).
+
+<div class="mrsim" data-sim="radon" data-params='{"theta":30,"nAngles":60,"filter":"none"}'></div>
+
+*Dene:* θ'yı 0 → 45 → 90° sürükle: projeksiyon paneli o açıdaki gölge profilini, yani sinogramın bir satırını gösterir. "Filtresiz BP" ile görüntü bulanık bir haledir; "FBP: Ram-Lak" seç: hale gider, kenarlar keskinleşir. Açı sayısını 24'e indir: nesnenin dışında ışınsal çizgiler belirir (N = 64 için gereken yaklaşık 101 açıdır); 180'e çıkar: kaybolurlar. En alttaki panel adım 096'daki teoremi gösterir.
+:::
+
+::: {.step}
+### <span class="stepno">096</span> Fourier dilim teoremi: CT ile MRI aynı uzayda buluşur {#s096}
+
+Bir projeksiyonun 1B Fourier dönüşümü, nesnenin 2B Fourier dönüşümünün (k-uzayının) aynı açıdan merkezden geçen çizgisidir:
+
+$$P_\theta(\nu) = \int p_\theta(s)\,e^{-i2\pi\nu s}\,ds = F(\nu\cos\theta,\ \nu\sin\theta)$$
+
+Türetim tek satırdır: Radon tanımı yerine konur; δ, s'yi $x\cos\theta + y\sin\theta$'ya sabitler ve üstel M18'deki $e^{-i2\pi\mathbf k\cdot\mathbf r}$ olur ($\mathbf k = \nu\,\hat{\mathbf n}$).
+
+- $\nu = 0$'da her projeksiyonun alanı $F(0,0) = \iint f$'dir.
+- FBP buradan çıkar: ters 2B Fourier dönüşümü kutupsal koordinatlarda yazılınca alan elemanı $|\nu|\,d\nu\,d\theta$ olur. $|\nu|$ filtresi bu çarpandır: merkez her çizgide yeniden sayılır, $|\nu|$ bunu düzeltir.
+- **Kartezyen MRI'da Radon adımı yoktur:** ham veri zaten Fourier katsayısıdır ve tek bir ifft2c ile görüntü olur. Radon, MRI'da yalnız merkezden geçen çizgilerle örnekleyen yörüngeler için bir seçenektir (adım 097).
+
+| | CT | Kartezyen MRI |
+|---|---|---|
+| bir ölçüm | bir çizginin toplamı (yerel, gerçel) | bir Fourier katsayısı (yaygın, kompleks) |
+| ham veri | sinogram $p(\theta, s)$ | k-uzayı $S(k_x, k_y)$ |
+| geometri | kaynak/dedektör döner (mekanik) | gradient dalga biçimi (elektronik) |
+| rekonstrüksiyon | FBP | ifft2c |
+| tipik artefakt | streak (az açı) | katlanma, Gibbs, hayalet |
+
+<svg viewBox="0 0 630 206" width="100%" style="max-width:630px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Fourier dilim teoremi: projeksiyonun 1B Fourier donusumu k-uzayinda merkezden gecen cizgidir">
+  <defs><marker id="m21f" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <defs><clipPath id="m21s"><rect x="20" y="30" width="170" height="150"/></clipPath></defs>
+    <text x="105.0" y="20.0" font-size="11" text-anchor="middle" font-weight="700">nesne, θ yönünde projeksiyon</text>
+    <rect x="20" y="30" width="170" height="150" fill="none" stroke="var(--line)"/>
+    <ellipse cx="105" cy="105" rx="48" ry="34" fill="var(--l-mat)" fill-opacity=".4" stroke="var(--l-mat)"/>
+    <circle cx="130.0" cy="90.0" r="5" fill="var(--l-fizik)"/>
+    <g clip-path="url(#m21s)"><line x1="-15.6" y1="36.1" x2="104.4" y2="243.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="-3.5" y1="29.1" x2="116.5" y2="236.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="8.6" y1="22.1" x2="128.6" y2="229.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="20.8" y1="15.1" x2="140.8" y2="222.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="32.9" y1="8.1" x2="152.9" y2="215.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="45.0" y1="1.1" x2="165.0" y2="208.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="57.1" y1="-5.9" x2="177.1" y2="201.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="69.2" y1="-12.9" x2="189.2" y2="194.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="81.4" y1="-19.9" x2="201.4" y2="187.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="93.5" y1="-26.9" x2="213.5" y2="180.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/><line x1="105.6" y1="-33.9" x2="225.6" y2="173.9" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="3 4"/></g>
+    <line x1="105.0" y1="105.0" x2="157.0" y2="75.0" stroke="var(--l-fizik)" stroke-width="2" marker-end="url(#m21f)"/>
+    <text x="162.2" y="76.0" font-size="11" fill="var(--l-fizik)" font-weight="700">n̂(θ)</text>
+    <text x="300.0" y="20.0" font-size="11" text-anchor="middle" font-weight="700">projeksiyon p_θ(s)</text>
+    <line x1="225.0" y1="150.0" x2="375.0" y2="150.0" stroke="var(--muted)" stroke-width="1.2"/>
+    <polyline points="230.0,149.7 230.7,149.7 231.4,149.7 232.1,149.6 232.8,149.6 233.5,149.6 234.2,149.5 234.9,149.5 235.6,149.4 236.3,149.3 237.0,149.3 237.7,149.2 238.4,149.1 239.1,149.0 239.8,148.9 240.6,148.8 241.3,148.7 242.0,148.6 242.7,148.4 243.4,148.3 244.1,148.1 244.8,148.0 245.5,147.8 246.2,147.6 246.9,147.4 247.6,147.2 248.3,146.9 249.0,146.7 249.7,146.4 250.4,146.1 251.1,145.8 251.8,145.5 252.5,145.1 253.2,144.7 253.9,144.3 254.6,143.9 255.3,143.5 256.0,143.0 256.7,142.5 257.4,142.0 258.1,141.4 258.8,140.9 259.5,140.3 260.3,139.6 261.0,139.0 261.7,138.3 262.4,137.6 263.1,136.8 263.8,136.0 264.5,135.2 265.2,134.4 265.9,133.5 266.6,132.7 267.3,131.7 268.0,130.8 268.7,129.8 269.4,128.8 270.1,127.8 270.8,126.7 271.5,125.7 272.2,124.6 272.9,123.4 273.6,122.3 274.3,121.2 275.0,120.0 275.7,118.8 276.4,117.6 277.1,116.4 277.8,115.2 278.5,114.0 279.2,112.8 279.9,111.6 280.7,110.4 281.4,109.2 282.1,108.0 282.8,106.9 283.5,105.7 284.2,104.6 284.9,103.5 285.6,102.4 286.3,101.3 287.0,100.3 287.7,99.3 288.4,98.3 289.1,97.4 289.8,96.6 290.5,95.7 291.2,94.9 291.9,94.2 292.6,93.5 293.3,92.9 294.0,92.3 294.7,91.8 295.4,91.4 296.1,91.0 296.8,90.7 297.5,90.4 298.2,90.2 298.9,90.1 299.6,90.0 300.4,90.0 301.1,90.1 301.8,90.2 302.5,90.4 303.2,90.7 303.9,91.0 304.6,91.4 305.3,91.8 306.0,92.3 306.7,92.9 307.4,93.5 308.1,94.2 308.8,94.9 309.5,95.7 310.2,96.5 310.9,97.3 311.6,98.1 312.3,98.8 313.0,99.5 313.7,100.0 314.4,100.4 315.1,100.4 315.8,100.2 316.5,99.7 317.2,98.8 317.9,97.7 318.6,96.5 319.3,95.3 320.1,94.4 320.8,94.0 321.5,94.3 322.2,95.3 322.9,97.0 323.6,99.5 324.3,102.5 325.0,106.0 325.7,109.5 326.4,113.0 327.1,116.3 327.8,119.3 328.5,122.0 329.2,124.2 329.9,126.1 330.6,127.8 331.3,129.2 332.0,130.4 332.7,131.5 333.4,132.5 334.1,133.5 334.8,134.4 335.5,135.2 336.2,136.0 336.9,136.8 337.6,137.6 338.3,138.3 339.0,139.0 339.7,139.6 340.5,140.3 341.2,140.9 341.9,141.4 342.6,142.0 343.3,142.5 344.0,143.0 344.7,143.5 345.4,143.9 346.1,144.3 346.8,144.7 347.5,145.1 348.2,145.5 348.9,145.8 349.6,146.1 350.3,146.4 351.0,146.7 351.7,146.9 352.4,147.2 353.1,147.4 353.8,147.6 354.5,147.8 355.2,148.0 355.9,148.1 356.6,148.3 357.3,148.4 358.0,148.6 358.7,148.7 359.4,148.8 360.2,148.9 360.9,149.0 361.6,149.1 362.3,149.2 363.0,149.3 363.7,149.3 364.4,149.4 365.1,149.5 365.8,149.5 366.5,149.6 367.2,149.6 367.9,149.6 368.6,149.7 369.3,149.7 370.0,149.7" fill="none" stroke="var(--l-sim)" stroke-width="2.2"/>
+    <line x1="388.0" y1="105.0" x2="438.0" y2="105.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m21f)"/>
+    <text x="413.0" y="96.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">1B FFT</text>
+    <text x="535.0" y="20.0" font-size="11" text-anchor="middle" font-weight="700">k-uzayı (2B Fourier)</text>
+    <rect x="460" y="30" width="150" height="150" fill="none" stroke="var(--line)"/>
+    <line x1="460.0" y1="105.0" x2="610.0" y2="105.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="535.0" y1="30.0" x2="535.0" y2="180.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="472.6" y1="141.0" x2="597.4" y2="69.0" stroke="var(--l-fizik)" stroke-width="3"/>
+    <text x="535.0" y="198.0" font-size="11" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">aynı açıda merkezden geçen çizgi</text>
+    <text x="300.0" y="198.0" font-size="11.5" fill="var(--l-sim)" text-anchor="middle" font-weight="700">P_θ(ν) = F(ν cos θ, ν sin θ)</text>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">097</span> Radyal MRI: MRI'nın kendi sinogramı {#s097}
+
+Radyal yörüngede (M18, adım 080) okuma gradienti her tekrarda θ açısına çevrilir: $\mathbf k(t) = \bar\gamma\,G\,t\,(\cos\theta,\ \sin\theta)$. Fourier dilim teoremine göre bu çizgi (spoke), nesnenin θ açısındaki projeksiyonunun Fourier dönüşümüdür: **her spoke'un 1B ters FFT'si bir projeksiyondur.**
+
+| CT | radyal MRI |
+|---|---|
+| gantry açısı θ | gradient yönü θ |
+| $p_\theta(s)$ ölçülür | $P_\theta(\nu)$ ölçülür |
+| FFT ile ν'ye gidilir | ters FFT ile s'ye gelinir |
+| $N_\theta \ge \pi N/2$ | spoke sayısı $\ge \pi N/2$ |
+
+- İlk MR görüntüsü (Lauterbur, 1973) böyle kuruldu: projeksiyonlar ve geri izdüşüm. Kartezyen yöntem sonra geldi ve standart oldu: düzenli ızgara, doğrudan FFT, yaklaşık %57 daha az tekrar.
+- Radyal neden geri döndü: merkez her spoke'ta ölçülür (hareket artefaktı çizgi yerine hafif bulanıklık olur), TE çok kısa tutulabilir (UTE), seyrek örnekleme katlanma değil yalnız streak üretir (M25).
+- Görüntüye iki yol vardır: FBP ya da örnekleri $|\nu|$ ağırlıkla ızgaraya taşıyıp (gridding) ters FFT almak. İkisi matematiksel olarak aynı işi yapar.
+:::
+
+**P6'nın çıktısı:** k-uzayından görüntüye giden yol ($\hat\rho$ = ifft2c(S), büyüklük ve faz), eksik ya da tutarsız k-uzayının ürettiği artefaktlar ve CT'nin aynı Fourier uzayına projeksiyonlarla nasıl ulaştığı. Sırada sekanslar ve kontrast var: P7 (M22).
+
+## Modül kontrol listesi
+
+- [ ] Radon dönüşümünü, projeksiyonu ve sinogramı tanımlayabilir; bir noktanın sinogramda sinüs çizdiğini söyleyebilirim.
+- [ ] Geri izdüşümün neden bulanık olduğunu ($1/r$) ve $|\nu|$ filtresinin bunu nasıl düzelttiğini açıklayabilir, $N_\theta \ge \pi N/2$'yi hesaplayabilirim.
+- [ ] Fourier dilim teoremini yazabilir; CT'nin projeksiyon uzayı ile MRI'nın k-uzayını karşılaştırabilirim.
+- [ ] Radyal MRI'da her spoke'un bir projeksiyonun Fourier dönüşümü olduğunu söyleyebilirim.

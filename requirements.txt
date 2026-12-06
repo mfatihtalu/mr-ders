@@ -1,0 +1,11 @@
+# Kurulum (proje kökünden):  pip install -r requirements.txt
+# NOT: "mrlab" burada YOKTUR ve olmamalıdır — o bir PyPI paketi değil,
+# bu projenin kendi yerel paketidir (kökteki mrlab/ klasörü).
+# Defterlerin ilk hücresi proje kökünü sys.path'e ekleyerek onu bulur,
+# bu yüzden ayrıca kurmanız gerekmez. (İsterseniz: pip install -e .)
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+jupyter
+ipywidgets>=8
+pytest>=7

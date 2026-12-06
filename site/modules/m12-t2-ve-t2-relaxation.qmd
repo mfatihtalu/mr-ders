@@ -1,0 +1,171 @@
+---
+title: "M12 · T2 ve T2* Relaxation"
+subtitle: "Adımlar 052–054 · Bölüm P3"
+---
+
+::: {.chain}
+<span>1 · M'yi yatır (RF darbesi)</span><i>→</i><span>2 · hareket denklemi (Bloch)</span><i>→</i><span>3 · darbeden sonra: FID ve toparlanma</span><i>→</i><span>4 · T₁: hız ve kontrast</span><i>→</i><span class="on">5 · T₂ ve T₂*: dik payın kaybı</span>
+:::
+
+**Girdi:** sönen dik pay. **Çıktı:** geri alınamaz ($T_2$) ve geri alınabilir ($T_2'$) kaybın ayrımı; ölçülen FID'in $T_2^*$ ile, echo tepesinin $T_2$ ile sönmesi.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">052</span> T₂: dik payın geri alınamaz kaybı {#s052}
+
+Dik pay, tek tek protonların dik paylarının ok toplamıdır (M07). Her ok tam boy kalsa bile yönleri dağıldıkça toplam küçülür. $T_2$ bu kaybın **geri alınamaz** kısmıdır ve tamamen düzgün bir B₀'da bile olur. Sönme üsteldir, $e^{-t/T_2}$ çarpanıyla (M10, adım 044).
+
+**Neden?** Her proton komşu protonların küçük alanını görür; moleküller döndükçe bu alan rastgele değişir ve presesyon hızı bir an hızlanır, bir an yavaşlar. Faz, sarhoş adımıyla rastgele yürür (*spin–spin* gevşemesi). Fazların yayılması zamanla doğrusal büyüdüğü için kayıp üsteldir.
+
+- Hareket yavaşladıkça $T_2$ kısalır (katılarda µs), hızlandıkça uzar (serbest suda saniyeler).
+- $T_2$, B₀'a pek bağlı değildir; yavaş dalgalanmalar alandan habersizdir (M11'de $T_1$ alanla uzuyordu).
+- **$T_2$ enerji kaybı değildir:** $M_z$ değişmez, enerji değişmez; kaybolan şey düzendir. Orkestra çalmaya devam eder ama tempolar kayar. $T_1$'i doğuran her geçiş fazı da bozar, tersi doğru değildir: bu yüzden **$T_2 \le T_1$**; dokuda $T_2 \approx T_1/10$.
+
+| | $T_1$ | $T_2$ |
+|---|---|---|
+| etkilenen pay | alan yönündeki ($M_z$) | dik ($M_{xy}$) |
+| enerji | çevreye verilir | korunur |
+| gereken dalgalanma | Larmor frekansında | yavaş (sıfır frekans civarı) |
+| B₀ büyüyünce | uzar | pek değişmez |
+
+<svg viewBox="0 0 600 226" width="100%" style="max-width:600px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Dik pay T2 ile us olarak soner">
+  <defs><marker id="m9b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="70" y="22" font-weight="700">dik pay |M_xy| zamanla söner</text>
+    <line x1="64" y1="190" x2="566" y2="190" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m9b)"/>
+    <line x1="70" y1="196" x2="70" y2="32" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m9b)"/>
+    <g font-size="10" fill="var(--muted)" text-anchor="middle"><text x="70" y="206">0</text><text x="190" y="206">100</text><text x="310" y="206">200</text><text x="430" y="206">300</text><text x="550" y="206">400</text><text x="566" y="206">ms</text></g>
+    <g font-size="10" fill="var(--muted)" text-anchor="end"><text x="64" y="44">1</text><text x="64" y="193">0</text></g>
+    <line x1="70" y1="134.8" x2="166.0" y2="134.8" stroke="var(--l-sim)" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="166.0" y1="190" x2="166.0" y2="134.8" stroke="var(--l-sim)" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="64" y="138.8" font-size="10" fill="var(--l-sim)" text-anchor="end">%37</text>
+    <polyline points="70.0,40.0 74.8,40.3 79.6,40.6 84.4,40.9 89.2,41.2 94.0,41.5 98.8,41.8 103.6,42.1 108.4,42.4 113.2,42.7 118.0,43.0 122.8,43.3 127.6,43.6 132.4,43.8 137.2,44.1 142.0,44.4 146.8,44.7 151.6,45.0 156.4,45.3 161.2,45.6 166.0,45.9 170.8,46.2 175.6,46.5 180.4,46.7 185.2,47.0 190.0,47.3 194.8,47.6 199.6,47.9 204.4,48.2 209.2,48.5 214.0,48.7 218.8,49.0 223.6,49.3 228.4,49.6 233.2,49.9 238.0,50.1 242.8,50.4 247.6,50.7 252.4,51.0 257.2,51.3 262.0,51.5 266.8,51.8 271.6,52.1 276.4,52.4 281.2,52.6 286.0,52.9 290.8,53.2 295.6,53.5 300.4,53.7 305.2,54.0 310.0,54.3 314.8,54.5 319.6,54.8 324.4,55.1 329.2,55.4 334.0,55.6 338.8,55.9 343.6,56.2 348.4,56.4 353.2,56.7 358.0,57.0 362.8,57.2 367.6,57.5 372.4,57.8 377.2,58.0 382.0,58.3 386.8,58.5 391.6,58.8 396.4,59.1 401.2,59.3 406.0,59.6 410.8,59.9 415.6,60.1 420.4,60.4 425.2,60.6 430.0,60.9 434.8,61.2 439.6,61.4 444.4,61.7 449.2,61.9 454.0,62.2 458.8,62.4 463.6,62.7 468.4,62.9 473.2,63.2 478.0,63.5 482.8,63.7 487.6,64.0 492.4,64.2 497.2,64.5 502.0,64.7 506.8,65.0 511.6,65.2 516.4,65.5 521.2,65.7 526.0,66.0 530.8,66.2 535.6,66.5 540.4,66.7 545.2,66.9 550.0,67.2" fill="none" stroke="var(--l-mat)" stroke-width="2.6"/>
+    <polyline points="70.0,40.0 74.8,47.3 79.6,54.3 84.4,60.9 89.2,67.2 94.0,73.2 98.8,78.9 103.6,84.3 108.4,89.5 113.2,94.4 118.0,99.0 122.8,103.5 127.6,107.7 132.4,111.7 137.2,115.5 142.0,119.1 146.8,122.6 151.6,125.9 156.4,129.0 161.2,132.0 166.0,134.8 170.8,137.5 175.6,140.1 180.4,142.5 185.2,144.8 190.0,147.0 194.8,149.1 199.6,151.1 204.4,153.0 209.2,154.8 214.0,156.5 218.8,158.2 223.6,159.7 228.4,161.2 233.2,162.6 238.0,163.9 242.8,165.2 247.6,166.4 252.4,167.6 257.2,168.7 262.0,169.7 266.8,170.7 271.6,171.6 276.4,172.5 281.2,173.4 286.0,174.2 290.8,175.0 295.6,175.7 300.4,176.4 305.2,177.1 310.0,177.7 314.8,178.3 319.6,178.9 324.4,179.4 329.2,179.9 334.0,180.4 338.8,180.9 343.6,181.3 348.4,181.7 353.2,182.1 358.0,182.5 362.8,182.9 367.6,183.2 372.4,183.6 377.2,183.9 382.0,184.2 386.8,184.5 391.6,184.7 396.4,185.0 401.2,185.2 406.0,185.5 410.8,185.7 415.6,185.9 420.4,186.1 425.2,186.3 430.0,186.5 434.8,186.6 439.6,186.8 444.4,187.0 449.2,187.1 454.0,187.3 458.8,187.4 463.6,187.5 468.4,187.6 473.2,187.8 478.0,187.9 482.8,188.0 487.6,188.1 492.4,188.2 497.2,188.2 502.0,188.3 506.8,188.4 511.6,188.5 516.4,188.6 521.2,188.6 526.0,188.7 530.8,188.8 535.6,188.8 540.4,188.9 545.2,188.9 550.0,189.0" fill="none" stroke="var(--l-sim)" stroke-width="2.6"/>
+    <polyline points="70.0,40.0 74.8,54.3 79.6,67.2 84.4,78.9 89.2,89.5 94.0,99.0 98.8,107.7 103.6,115.5 108.4,122.6 113.2,129.0 118.0,134.8 122.8,140.1 127.6,144.8 132.4,149.1 137.2,153.0 142.0,156.5 146.8,159.7 151.6,162.6 156.4,165.2 161.2,167.6 166.0,169.7 170.8,171.6 175.6,173.4 180.4,175.0 185.2,176.4 190.0,177.7 194.8,178.9 199.6,179.9 204.4,180.9 209.2,181.7 214.0,182.5 218.8,183.2 223.6,183.9 228.4,184.5 233.2,185.0 238.0,185.5 242.8,185.9 247.6,186.3 252.4,186.6 257.2,187.0 262.0,187.3 266.8,187.5 271.6,187.8 276.4,188.0 281.2,188.2 286.0,188.3 290.8,188.5 295.6,188.6 300.4,188.8 305.2,188.9 310.0,189.0 314.8,189.1 319.6,189.2 324.4,189.3 329.2,189.3 334.0,189.4 338.8,189.4 343.6,189.5 348.4,189.5 353.2,189.6 358.0,189.6 362.8,189.7 367.6,189.7 372.4,189.7 377.2,189.8 382.0,189.8 386.8,189.8 391.6,189.8 396.4,189.8 401.2,189.8 406.0,189.9 410.8,189.9 415.6,189.9 420.4,189.9 425.2,189.9 430.0,189.9 434.8,189.9 439.6,189.9 444.4,189.9 449.2,189.9 454.0,189.9 458.8,190.0 463.6,190.0 468.4,190.0 473.2,190.0 478.0,190.0 482.8,190.0 487.6,190.0 492.4,190.0 497.2,190.0 502.0,190.0 506.8,190.0 511.6,190.0 516.4,190.0 521.2,190.0 526.0,190.0 530.8,190.0 535.6,190.0 540.4,190.0 545.2,190.0 550.0,190.0" fill="none" stroke="var(--l-fizik)" stroke-width="2.6"/>
+    <circle cx="166.0" cy="134.8" r="4.5" fill="var(--l-sim)"/>
+    <text x="174.0" y="126.8" font-size="11" font-weight="700" fill="var(--l-sim)">t = T₂: %37 kaldı</text>
+    <g font-size="11.5">
+      <line x1="400" y1="112" x2="424" y2="112" stroke="var(--l-mat)" stroke-width="2.6"/><text x="430" y="116">BOS · T₂ = 2000 ms</text>
+      <line x1="400" y1="132" x2="424" y2="132" stroke="var(--l-sim)" stroke-width="2.6"/><text x="430" y="136">beyaz cevher · 80 ms</text>
+      <line x1="400" y1="152" x2="424" y2="152" stroke="var(--l-fizik)" stroke-width="2.6"/><text x="430" y="156">kas · 40 ms</text>
+    </g>
+  </g>
+</svg>
+:::
+
+::: {.step}
+### <span class="stepno">053</span> T₂′ ve T₂\*: alan bozukluğundan gelen ek kayıp {#s053}
+
+Gerçek mıknatıs mükemmel değildir; doku da alanı bozar (hava–doku sınırları, demir, metal). Bir vokselin içinde protonlar **sabit** olarak biraz farklı alan görür ve fazları düzenli biçimde ayrılır (M07, adım 034). Bu ek kaybın zaman sabiti $T_2'$'dür; ölçülen toplamınki $T_2^*$'dır. İki bağımsız kayıp aynı anda işlediği için **hızlar toplanır**:
+
+$$\frac{1}{T_2^*} = \frac{1}{T_2} + \frac{1}{T_2'},\qquad T_2' = \frac{1}{\gamma\,\Delta B}$$
+
+- 3 T'de voksel içinde 1 ppm alan farkı ($\Delta B$ = 3 µT) $T_2' = 1.25$ ms verir: FID birkaç ms'de biter, $T_2$ 80 ms olsa bile.
+- Aynı ppm yüksek alanda daha büyük $\Delta B$ demektir: $T_2^*$ yüksek alanda kısalır.
+
+| beyaz cevher, $T_2$ = 80 ms (3 T) | $T_2'$ | $T_2^*$ |
+|---|---|---|
+| voksel içi 1 ppm | 1.25 ms | 1.23 ms |
+| voksel içi 0.1 ppm | 12.5 ms | 10.8 ms |
+| voksel içi 0.05 ppm | 25 ms | 19.0 ms |
+| mükemmel alan | ∞ | 80 ms |
+
+Gradient echo görüntüleri $T_2^*$'ı (M22), spin echo görüntüleri $T_2$'yi (M15) görür.
+
+<div class="mrsim" data-sim="relax" data-params='{"mode":"t2","T2":80,"T2p":50}'></div>
+
+*Dene:* T₂ = 80 ms, T₂′ = 50 ms → T₂* = 31 ms. T₂′'yi 5 ms'ye çek (metal implant yakını): T₂* ≈ 5 ms olur. T₂′ = 2000 ms: T₂* → T₂. T₂* hiçbir zaman T₂'yi geçemez.
+:::
+
+::: {.step}
+### <span class="stepno">054</span> FID T₂\* ile söner; echo T₂'yi kurtarır {#s054}
+
+**Nereden geliyoruz.** Adım 053: bir vokselin içinde alan sabit biçimde biraz farklı olduğundan FID $T_2^*$ ile hızla söner. Bobin vokseldeki bütün protonların toplamını duyar ve iki kaybı birbirinden ayıramaz.
+
+**Sorun.** Dokunun asıl özelliği olan $T_2$'yi görmek istiyoruz, ama FID'de rastgele kaybın ($T_2$) üstüne mıknatıstan gelen sabit kayıp ($T_2'$) biniyor. Sabit kaybı silmenin bir yolu var mı?
+
+**Fikir: sabit kayıp geri alınabilir.** Sabit alan farkı demek, her protonun hızı değişmez demektir: proton $i$ başlangıçtan beri $\varphi_i = \Delta\omega_i\,t$ kadar açılır. Hızlar sabitse yön ters çevrilince açılma kendi kendini geri sarar. Koşucular gibi: başlangıç çizgisinden çıkan hızlılar öne, yavaşlar geriye düşer; düdük çalınca hepsi **aynı hızla geri** koşarsa, hızlı olan çok uzaktan, yavaş olan az uzaktan döner ve ikisi de çizgiye **aynı anda** varır. Dört adımdır:
+
+① **90° sonrası.** Bütün oklar aynı yönde; sinyal en büyük.
+
+② **Açılma** ($t = TE/2$'ye kadar). Hızlılar öne, yavaşlar geriye geçer; yelpaze açılır ve toplam küçülür. Bu FID'in sönmesidir ($T_2^*$).
+
+③ **180° darbe** ($t = TE/2$). Her faz işaret değiştirir: $\varphi \to -\varphi$ (M08, adım 039). Öndekiler artık arkada, arkadakiler önde; hızlar aynı kalır.
+
+④ **Yeniden hizalanma** ($t = TE$). Aynı hızla açılmaya devam eden protonlardan, şimdi arkada olan hızlılar öne geçmiş yavaşlara yetişir: $t = TE$'de her protonun fazı $\Delta\omega_i\,(TE - TE) = 0$ olur. Toplam yeniden büyür: **echo**.
+
+<svg viewBox="0 0 680 330" width="100%" style="max-width:680px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Echo dört adımda: 90 derece sonrası fazlar aynı yönde, TE/2 de hızlı protonlar öne yavaşlar geriye açılır, 180 derece darbe yönleri aynalar, TE de hızlılar yetişir ve fazlar yeniden hizalanır; altta sinyal FID olarak söner, echo olarak yeniden yükselir ama T2 zarfının altında kalır">
+<defs><marker id="m12e" markerWidth="5" markerHeight="5" refX="3.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <text x="20" y="18" font-weight="700">① 90° sonrası</text>
+    <circle cx="90" cy="98" r="46" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--muted)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="90.0" y1="98.0" x2="90.0" y2="55.7" stroke="var(--ink)" stroke-width="3.6" marker-end="url(#m12e)" opacity=".55"/>
+    <text x="20" y="170" font-size="11" fill="var(--muted)">hepsi aynı yönde</text>
+    <text x="190" y="18" font-weight="700">② TE/2: açılma</text>
+    <circle cx="260" cy="98" r="46" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>
+    <line x1="260.0" y1="98.0" x2="220.2" y2="112.5" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="260.0" y1="98.0" x2="225.3" y2="73.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="260.0" y1="98.0" x2="260.0" y2="55.7" stroke="var(--muted)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="260.0" y1="98.0" x2="294.7" y2="73.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="260.0" y1="98.0" x2="299.8" y2="112.5" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="260.0" y1="98.0" x2="260.0" y2="85.6" stroke="var(--ink)" stroke-width="3.6" marker-end="url(#m12e)" opacity=".55"/>
+    <text x="190" y="170" font-size="11" fill="var(--muted)">hızlılar öne, yavaşlar geriye</text>
+    <text x="360" y="18" font-weight="700">③ 180°: aynalama</text>
+    <circle cx="430" cy="98" r="46" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>
+    <line x1="430.0" y1="98.0" x2="469.8" y2="112.5" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="430.0" y1="98.0" x2="464.7" y2="73.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="430.0" y1="98.0" x2="430.0" y2="55.7" stroke="var(--muted)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="430.0" y1="98.0" x2="395.3" y2="73.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="430.0" y1="98.0" x2="390.2" y2="112.5" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="430.0" y1="98.0" x2="430.0" y2="85.6" stroke="var(--ink)" stroke-width="3.6" marker-end="url(#m12e)" opacity=".55"/>
+    <text x="360" y="170" font-size="11" fill="var(--muted)">öndeki arkaya, arkadaki öne</text>
+    <text x="530" y="18" font-weight="700">④ TE: echo</text>
+    <circle cx="600" cy="98" r="46" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--l-sim)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--muted)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--l-fizik)" stroke-width="2.2" marker-end="url(#m12e)"/>
+    <line x1="600.0" y1="98.0" x2="600.0" y2="55.7" stroke="var(--ink)" stroke-width="3.6" marker-end="url(#m12e)" opacity=".55"/>
+    <text x="530" y="170" font-size="11" fill="var(--muted)">hızlılar yetişti, yönler aynı</text>
+    <text x="20" y="190" font-size="11" fill="var(--l-fizik)">● hızlı proton</text>
+    <text x="108" y="190" font-size="11" fill="var(--l-sim)">● yavaş proton</text>
+    <text x="212" y="190" font-size="11" fill="var(--muted)">● orta</text>
+    <text x="266" y="190" font-size="11">kalın gri ok: toplam (bobinin gördüğü)</text>
+    <line x1="40" y1="312" x2="662" y2="312" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#m12e)"/>
+    <line x1="300" y1="206" x2="300" y2="312" stroke="var(--l-fizik)" stroke-dasharray="4 3"/>
+    <text x="306" y="216" font-size="11" font-weight="700" fill="var(--l-fizik)">180° darbe</text>
+    <polyline points="60.0,214.0 66.0,223.3 72.0,231.8 78.0,239.4 84.0,246.3 90.0,252.6 96.0,258.2 102.0,263.3 108.0,268.0 114.0,272.2 120.0,275.9 126.0,279.4 132.0,282.5 138.0,285.3 144.0,287.8 150.0,290.1 156.0,292.2 162.0,294.1 168.0,295.8 174.0,297.3 180.0,298.7 186.0,300.0 192.0,301.1 198.0,302.2 204.0,303.1 210.0,304.0 216.0,304.7 222.0,305.4 228.0,306.0 234.0,306.6 240.0,307.1 246.0,307.6 252.0,308.0 258.0,308.4 264.0,308.7 270.0,309.0 276.0,309.3 282.0,309.6 288.0,309.8 294.0,310.0 300.0,310.2" fill="none" stroke="var(--l-sim)" stroke-width="2.4"/>
+    <polyline points="60.0,214.0 70.0,215.4 80.0,216.8 90.0,218.2 100.0,219.5 110.0,220.8 120.0,222.1 130.0,223.4 140.0,224.7 150.0,225.9 160.0,227.2 170.0,228.4 180.0,229.6 190.0,230.8 200.0,231.9 210.0,233.1 220.0,234.2 230.0,235.3 240.0,236.4 250.0,237.5 260.0,238.6 270.0,239.6 280.0,240.7 290.0,241.7 300.0,242.7 310.0,243.7 320.0,244.7 330.0,245.6 340.0,246.6 350.0,247.5 360.0,248.5 370.0,249.4 380.0,250.3 390.0,251.1 400.0,252.0 410.0,252.9 420.0,253.7 430.0,254.6 440.0,255.4 450.0,256.2 460.0,257.0 470.0,257.8 480.0,258.6 490.0,259.3 500.0,260.1 510.0,260.8 520.0,261.6 530.0,262.3 540.0,263.0 550.0,263.7 560.0,264.4 570.0,265.1 580.0,265.8 590.0,266.4 600.0,267.1 610.0,267.7 620.0,268.3 630.0,269.0 640.0,269.6 650.0,270.2" fill="none" stroke="var(--l-mat)" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <polyline points="300.0,311.1 306.0,311.0 312.0,310.9 318.0,310.8 324.0,310.7 330.0,310.5 336.0,310.4 342.0,310.2 348.0,310.0 354.0,309.8 360.0,309.6 366.0,309.3 372.0,309.0 378.0,308.7 384.0,308.4 390.0,308.0 396.0,307.6 402.0,307.1 408.0,306.6 414.0,306.0 420.0,305.4 426.0,304.7 432.0,303.9 438.0,303.0 444.0,302.1 450.0,301.1 456.0,299.9 462.0,298.6 468.0,297.2 474.0,295.7 480.0,294.0 486.0,292.1 492.0,290.0 498.0,287.7 504.0,285.1 510.0,282.3 516.0,279.2 522.0,275.7 528.0,271.9 534.0,267.7 540.0,263.0 546.0,267.7 552.0,271.9 558.0,275.7 564.0,279.2 570.0,282.3 576.0,285.1 582.0,287.7 588.0,290.0 594.0,292.1 600.0,294.0 606.0,295.7 612.0,297.2 618.0,298.6 624.0,299.9 630.0,301.1 636.0,302.1 642.0,303.0 648.0,303.9" fill="none" stroke="var(--l-sim)" stroke-width="2.4"/>
+    <circle cx="540" cy="263.0" r="3.2" fill="var(--l-fizik)"/>
+    <text x="548" y="257.0" font-size="11" font-weight="700" fill="var(--l-fizik)">echo tepesi</text>
+    <text x="104" y="244" font-size="11" fill="var(--l-sim)">FID: T₂&#42; ile söner</text>
+    <text x="104" y="259" font-size="11" fill="var(--muted)">(sabit + rastgele kayıp)</text>
+    <text x="648" y="230.0" text-anchor="end" font-size="11" fill="var(--l-mat)">T₂ zarfı: geri alınamaz kayıp</text>
+    <text x="60" y="326" font-size="10" fill="var(--muted)" text-anchor="middle">0</text>
+    <text x="300" y="326" font-size="10" fill="var(--muted)" text-anchor="middle">TE/2</text>
+    <text x="540" y="326" font-size="10" fill="var(--muted)" text-anchor="middle">TE</text>
+    <text x="658" y="326" font-size="10" fill="var(--muted)" text-anchor="end">t</text>
+  </g>
+</svg>
+
+**Geri gelmeyen kayıp.** Molekül hareketinden gelen rastgele kayıp ($T_2$) için hızlar sabit değil, rastgele değişiyor: koşucu bir an hızlanıp bir an yavaşlıyor, bu yüzden "geri koşma" ona uymaz. Bu kayıp echo'da da kalır. Echo tepesi bu yüzden başlangıç değerine değil, $T_2$ zarfına kadar çıkar (şekilde kesikli yeşil eğri).
+
+**Sonuç.** FID, sabit ve rastgele kaybı birlikte yaşar ($T_2^*$); echo yalnız rastgele kaybı yaşar ($T_2$). Yani 180° darbe $T_2'$'yi siler. Echo tepesinin formülü, sekansın zamanlaması ve simülasyon M15'te (adım 064–066).
+
+:::
+
+**P3'ün çıktısı:** M'yi istenen açıyla yatırabiliyor; dik payın nasıl söndüğünü ($T_2$, $T_2^*$) ve alan yönündeki payın nasıl toparlandığını ($T_1$) biliyoruz. Sırada bu sinyalin bobinde nasıl ölçüldüğü var: P4 (M13).
+
+## Modül kontrol listesi
+
+- [ ] $T_2$'nin geri alınamaz faz kaybı olduğunu, enerji kaybı olmadığını ve $T_2 \le T_1$ olduğunu açıklayabilirim.
+- [ ] Alan bozukluğundan $T_2'$ ve $1/T_2^* = 1/T_2 + 1/T_2'$ ile $T_2^*$ hesaplayabilirim.
+- [ ] FID'in $T_2^*$ ile, echo tepesinin $e^{-TE/T_2}$ ile söndüğünü ve 180° darbenin yalnız sabit kısmı geri aldığını söyleyebilirim.

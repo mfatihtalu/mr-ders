@@ -1,0 +1,102 @@
+---
+title: "Simülasyon Laboratuvarı"
+subtitle: "Tüm etkileşimli bileşenler tek sayfada"
+---
+
+Her bileşen ilgili modülde adım bağlamıyla birlikte de yer alır; bu sayfa hızlı deney içindir.
+
+## `phasor` — e^{iθ} fazör
+
+<div class="mrsim" data-sim="phasor"></div>
+
+## `vec3` — Vektörler, nokta/çapraz çarpım
+
+<div class="mrsim" data-sim="vec3"></div>
+
+## `ode` — Üstel ODE: Euler vs RK4
+
+<div class="mrsim" data-sim="ode"></div>
+
+## `zeeman` — Zeeman seviyeleri, Boltzmann, M₀
+
+<div class="mrsim" data-sim="zeeman"></div>
+
+## `precession` — Larmor presesyonu (lab / dönen çerçeve)
+
+<div class="mrsim" data-sim="precession"></div>
+
+## `ensemble` — Spin topluluğu, faz koherensi, dephasing
+
+<div class="mrsim" data-sim="ensemble"></div>
+
+## `rf` — RF/B₁, rezonans, flip açısı
+
+<div class="mrsim" data-sim="rf"></div>
+
+## `bloch` — Bloch denklemi çözücü
+
+<div class="mrsim" data-sim="bloch"></div>
+
+## `relax` — T₁ / T₂ / T₂* / IR eğrileri
+
+<div class="mrsim" data-sim="relax"></div>
+
+## `fid` — Kompleks FID, I/Q, spektrum
+
+<div class="mrsim" data-sim="fid"></div>
+
+## `sampling` — ADC, Nyquist, aliasing
+
+<div class="mrsim" data-sim="sampling"></div>
+
+## `spinecho` — Spin echo: faz yelpazesi ve echo
+
+<div class="mrsim" data-sim="spinecho"></div>
+
+## `gradient` — Gradient: B(x), yerel frekans, faz birikimi
+
+<div class="mrsim" data-sim="gradient"></div>
+
+## `encoding` — Frekans / faz kodlama
+
+<div class="mrsim" data-sim="encoding"></div>
+
+## `fft1d` — 1D FFT gezgini
+
+<div class="mrsim" data-sim="fft1d"></div>
+
+## `kspace` — k‑uzayı ↔ görüntü, maskeler
+
+<div class="mrsim" data-sim="kspace"></div>
+
+## `radon` — Radon, sinogram, FBP, Fourier slice ↔ k‑space
+
+<div class="mrsim" data-sim="radon"></div>
+
+## `sequence` — Pulse sequence zaman çizelgesi → k yörüngesi
+
+<div class="mrsim" data-sim="sequence"></div>
+
+## `trajectory` — k‑uzayı doldurma stratejileri
+
+<div class="mrsim" data-sim="trajectory"></div>
+
+## `epi` — EPI: distortion, T₂* kaybı, ghost
+
+<div class="mrsim" data-sim="epi"></div>
+
+## `pipeline` — Rekonstrüksiyon pipeline
+
+<div class="mrsim" data-sim="pipeline"></div>
+
+## `contrast` — Sekans denklemi: T1w/T2w/PD, Ernst, steady‑state, IR
+
+<div class="mrsim" data-sim="contrast"></div>
+
+## `t1wsim` — Uçtan uca T1w simülasyonu
+
+<div class="mrsim" data-sim="t1wsim"></div>
+
+## `noise` — Gürültü, SNR, averaging, Rician
+
+<div class="mrsim" data-sim="noise"></div>

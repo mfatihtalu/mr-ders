@@ -1,0 +1,179 @@
+---
+title: "M02 · Atomdan görüntüye MR problemi"
+subtitle: "Adımlar 015–016 · Bölüm P1"
+---
+
+::: {.chain}
+<span>1 · vektör ve kompleks sayı</span><i>→</i><span>2 · türev ve diferansiyel denklem</span><i>→</i><span class="on">3 · MR zinciri</span>
+:::
+
+**Girdi:** M00–M01'in matematik dili. **Çıktı:** MR'ın protondan görüntüye neden-sonuç zinciri, her halkanın açıldığı modül ve birbirine karıştırılan dört kavram: spin, moment, manyetizasyon, sinyal.
+
+## Adımlar
+
+::: {.step}
+### <span class="stepno">015</span> Protondan görüntüye tek zincir {#s015}
+
+Bir MR görüntüsü "vücudun fotoğrafı" değildir. MR, vücuttaki **su moleküllerinin hidrojen çekirdeklerini** (protonları) güçlü bir mıknatısla aynı yöne dizer, onlara bir **radyo dalgası** gönderip dürter ve protonların cevabını bir anten bobiniyle dinler. Cevap, çana vurunca çıkan ses gibi, dokuya göre farklı "tınlar"; görüntüdeki gri tonlar bu tını farkıdır. Bobin bütün vücudu **tek bir karışım** olarak duyar. MR'ın zekâsı, alanı kasıtlı olarak bozup her noktanın farklı bir "notada" tınlamasını sağlamak ve sonra bu akoru çözmektir.
+
+<svg viewBox="0 0 760 210" width="100%" style="max-width:760px" role="img" aria-label="MR zincirinin altı adımı">
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="var(--muted)" stroke-width="1.4"/></marker></defs>
+  <g font-size="12" text-anchor="middle" fill="var(--ink)">
+    <g transform="translate(62,58)">
+      <circle r="26" fill="none" stroke="var(--l-sezgi)" stroke-width="2"/>
+      <circle r="6" fill="var(--l-sezgi)"/>
+      <path d="M0,-16 L0,-6" stroke="var(--l-sezgi)" stroke-width="2" marker-end="url(#ar)"/>
+      <text y="48" font-weight="600">1 · Proton</text><text y="64" font-size="11" fill="var(--muted)">suda, bol bol</text>
+    </g>
+    <g transform="translate(202,58)">
+      <rect x="-30" y="-28" width="60" height="56" rx="5" fill="none" stroke="var(--l-fizik)" stroke-width="2"/>
+      <g stroke="var(--l-fizik)" stroke-width="2">
+        <path d="M-18,16 L-18,-14"/><path d="M-6,16 L-6,-14"/><path d="M6,16 L6,-14"/><path d="M18,16 L18,-14"/>
+      </g>
+      <g fill="var(--l-fizik)"><path d="M-18,-18 l4,8 h-8 z"/><path d="M-6,-18 l4,8 h-8 z"/><path d="M6,-18 l4,8 h-8 z"/><path d="M18,-18 l4,8 h-8 z"/></g>
+      <text y="48" font-weight="600">2 · Mıknatıs B₀</text><text y="64" font-size="11" fill="var(--muted)">hepsi aynı yöne</text>
+    </g>
+    <g transform="translate(342,58)">
+      <path d="M-30,0 q7.5,-22 15,0 t15,0 t15,0 t15,0" fill="none" stroke="var(--l-sim)" stroke-width="2.2"/>
+      <path d="M0,10 L0,26" stroke="var(--l-sim)" stroke-width="2" marker-end="url(#ar)"/>
+      <text y="48" font-weight="600">3 · Radyo dalgası</text><text y="64" font-size="11" fill="var(--muted)">"dürtme"</text>
+    </g>
+    <g transform="translate(482,58)">
+      <path d="M-30,0 q6,-26 12,0 t12,-16 t12,10 t12,-4" fill="none" stroke="var(--l-mat)" stroke-width="2.2"/>
+      <text y="48" font-weight="600">4 · Cevap</text><text y="64" font-size="11" fill="var(--muted)">dokuya göre farklı</text>
+    </g>
+    <g transform="translate(622,20)">
+      <rect x="-30" y="0" width="60" height="56" rx="4" fill="none" stroke="var(--l-kod)" stroke-width="2"/>
+      <g stroke="var(--l-kod)" stroke-width="1.2" opacity=".8">
+        <path d="M-30,14 h60"/><path d="M-30,28 h60"/><path d="M-30,42 h60"/><path d="M-16,0 v56"/><path d="M0,0 v56"/><path d="M16,0 v56"/>
+      </g>
+      <text y="86" font-weight="600">5 · Nota = konum</text><text y="102" font-size="11" fill="var(--muted)">gradientler</text>
+      <text y="122" font-weight="600">6 · Görüntü</text><text y="138" font-size="11" fill="var(--muted)">Fourier çözer</text>
+    </g>
+  </g>
+  <g stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)" opacity=".7">
+    <path d="M96,58 H164"/><path d="M240,58 H304"/><path d="M380,58 H444"/><path d="M520,58 H584"/>
+  </g>
+</svg>
+
+| halka | ne oluyor | modül |
+|---|---|---|
+| proton | vücudun ≈ %60'ı su; hidrojenin çekirdeği tek bir protondur ve küçücük bir mıknatıstır | M03 |
+| hizalanma | güçlü alanda bu mıknatısların çok küçük bir fazlalığı alan yönüne döner; milyarlarcası ölçülebilir bir toplam verir | M04–M05 |
+| dönme | toplam mıknatıslık alanın etrafında topaç gibi döner; hızı alanla orantılıdır | M06–M07 |
+| dürtme | yalnız bu hızdaki bir radyo dalgası mıknatıslığı yana yatırır: rezonans | M08 |
+| dinleme | yatan mıknatıslık dönerken bobinde gerilim üretir; eski hâline dönüş hızı dokuya özgüdür | M09–M15 |
+| konum | alan konuma göre bozulursa her nokta farklı hızda döner | M16–M18 |
+| çözme | karışık sinyal notalarına ayrılır ve görüntü çıkar | M19–M21 |
+| kontrast | ne sıklıkta dürtüp ne zaman dinlediğin, hangi doku farkının öne çıkacağını seçer | M22–M23 |
+| kalite | gürültü, hız, donanım ve hepsini birleştiren tek denklem | M24–M26 |
+
+**Sinyal = senin seçimin × dokunun özelliği.** Çana vurunca çıkan ses çanın içinde hazır beklemez; vuruş ile çanın malzemesinin buluşmasından doğar. MR'da vuruş **sekans**tır (sen seçersin: TR, TE, flip açısı), çan **doku**dur (değiştiremezsin: ρ, T₁, T₂), ses ölçülen sinyaldir. Bu yüzden aynı kesitten çok farklı görünen görüntüler alınabilir: doku değişmedi, vuruş değişti. "Bu görüntü neden böyle?" sorusunun cevabı hep iki parçalıdır.
+
+<svg viewBox="0 0 600 184" width="100%" style="max-width:600px;display:block;margin:.5rem auto .2rem" role="img" aria-label="Sinyal sekans secimi ile doku ozelliginin birlikte urunudur">
+  <defs><marker id="m02b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)">
+    <rect x="20.0" y="18.0" width="190.0" height="54.0" rx="6" fill="var(--l-sim)" fill-opacity=".12" stroke="var(--l-sim)"/>
+    <text x="115.0" y="42.0" font-size="11.5" fill="var(--l-sim)" text-anchor="middle" font-weight="700">sekans: sen seçersin</text>
+    <text x="115.0" y="57.0" font-size="10" fill="var(--muted)" text-anchor="middle">TR, TE, flip açısı</text>
+    <rect x="20.0" y="98.0" width="190.0" height="54.0" rx="6" fill="var(--l-mat)" fill-opacity=".12" stroke="var(--l-mat)"/>
+    <text x="115.0" y="122.0" font-size="11.5" fill="var(--l-mat)" text-anchor="middle" font-weight="700">doku: değiştiremezsin</text>
+    <text x="115.0" y="137.0" font-size="10" fill="var(--muted)" text-anchor="middle">ρ, T₁, T₂</text>
+    <circle cx="290.0" cy="85.0" r="18.0" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <text x="290.0" y="91.0" font-size="18" fill="var(--ink)" text-anchor="middle" font-weight="700">×</text>
+    <line x1="211.0" y1="45.0" x2="272.0" y2="78.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m02b)"/>
+    <line x1="211.0" y1="125.0" x2="272.0" y2="92.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m02b)"/>
+    <line x1="309.0" y1="85.0" x2="368.0" y2="85.0" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#m02b)"/>
+    <rect x="370.0" y="58.0" width="200.0" height="54.0" rx="6" fill="var(--l-fizik)" fill-opacity=".12" stroke="var(--l-fizik)"/>
+    <text x="470.0" y="82.0" font-size="11.5" fill="var(--l-fizik)" text-anchor="middle" font-weight="700">ölçülen sinyal s(t)</text>
+    <text x="470.0" y="97.0" font-size="10" fill="var(--muted)" text-anchor="middle">ham veri → görüntü</text>
+    <text x="300.0" y="176.0" font-size="10.5" fill="var(--muted)" text-anchor="middle">aynı doku, farklı sekans → bambaşka görünen görüntü</text>
+  </g>
+</svg>
+
+Dersin sonunda iki satıra varılacak: biri sinyali görüntüye bağlar (M23), diğeri parlaklığı dokuya (M22). Şimdi gösterilseler ezberlenecek iki satır olurdu; türetilince kaçınılmaz iki sonuç olacaklar.
+
+:::
+
+::: {.step}
+### <span class="stepno">016</span> Spin, moment, manyetizasyon, sinyal: dört ayrı basamak {#s016}
+
+Bu dört kavram kâğıtta aynı biçimde, bir okla çizilir ve sürekli karıştırılır. Oysa birbirinin üstüne kurulan basamaklardır:
+
+| kavram | sorduğu soru | ölçek |
+|---|---|---|
+| spin | çekirdeğin kuantum açısal momentumu var mı? | tek çekirdek |
+| manyetik moment $\boldsymbol\mu$ | alanda nasıl davranır? | tek çekirdek |
+| manyetizasyon $\mathbf M$ | milyarlarcası birlikte ne oluşturur? | bir voksel (≈ 10¹⁹ çekirdek) |
+| sinyal $s(t)$ | bobin bunun sonucunda ne ölçer? | bütün kesit, tek bir zaman serisi |
+
+<svg viewBox="0 0 780 240" width="100%" style="max-width:780px" role="img" aria-label="Spinden sinyale ölçek merdiveni">
+  <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7" fill="context-stroke"/></marker></defs>
+  <g font-size="12" fill="var(--ink)" text-anchor="middle">
+    <g transform="translate(78,0)">
+      <rect x="-64" y="14" width="128" height="150" rx="8" fill="none" stroke="var(--l-sezgi)" stroke-width="1.6"/>
+      <text y="36" font-weight="700" fill="var(--l-sezgi)">SPİN</text>
+      <g transform="translate(0,86)" stroke="var(--l-sezgi)" stroke-width="2.5" fill="none">
+        <line x1="0" y1="22" x2="0" y2="-22" marker-end="url(#a3)"/>
+        <ellipse cx="0" cy="0" rx="17" ry="7" stroke-dasharray="3 3" opacity=".8"/>
+      </g>
+      <text y="132" font-size="11" fill="var(--muted)">tek proton</text>
+      <text y="148" font-size="11" fill="var(--muted)">kuantum özelliği</text>
+      <text y="186" font-size="11" font-weight="600">M03</text>
+    </g>
+    <g transform="translate(258,0)">
+      <rect x="-64" y="14" width="128" height="150" rx="8" fill="none" stroke="var(--l-fizik)" stroke-width="1.6"/>
+      <text y="36" font-weight="700" fill="var(--l-fizik)">MANYETİK</text><text y="52" font-weight="700" fill="var(--l-fizik)">MOMENT</text>
+      <g transform="translate(0,98)">
+        <rect x="-26" y="-11" width="26" height="22" fill="var(--l-fizik)" opacity=".85"/>
+        <rect x="0" y="-11" width="26" height="22" fill="none" stroke="var(--l-fizik)" stroke-width="2"/>
+        <text x="-13" y="5" font-size="11" fill="var(--card)">N</text><text x="13" y="5" font-size="11" fill="var(--l-fizik)">S</text>
+      </g>
+      <text y="132" font-size="11" fill="var(--muted)">aynı proton,</text>
+      <text y="148" font-size="11" fill="var(--muted)">"mıknatıs" olarak</text>
+      <text y="186" font-size="11" font-weight="600">M04</text>
+    </g>
+    <g transform="translate(438,0)">
+      <rect x="-64" y="14" width="128" height="150" rx="8" fill="none" stroke="var(--l-sim)" stroke-width="1.6"/>
+      <text y="36" font-weight="700" fill="var(--l-sim)">MANYETİZASYON</text>
+      <g transform="translate(0,100)" stroke="var(--l-sim)" stroke-width="1.1" opacity=".45">
+        <line x1="-34" y1="18" x2="-30" y2="-16"/><line x1="-22" y1="18" x2="-26" y2="-14"/>
+        <line x1="-10" y1="18" x2="-6" y2="-16"/><line x1="2" y1="18" x2="-2" y2="-15"/>
+        <line x1="14" y1="18" x2="18" y2="-16"/><line x1="26" y1="18" x2="22" y2="-14"/>
+      </g>
+      <g transform="translate(0,100)" stroke="var(--l-sim)" stroke-width="3.4">
+        <line x1="0" y1="20" x2="0" y2="-24" marker-end="url(#a3)"/>
+      </g>
+      <text y="132" font-size="11" fill="var(--muted)">~10¹⁹ momentin</text>
+      <text y="148" font-size="11" fill="var(--muted)">toplamı = tek ok</text>
+      <text y="186" font-size="11" font-weight="600">M05, M07</text>
+    </g>
+    <g transform="translate(654,0)">
+      <rect x="-74" y="14" width="148" height="150" rx="8" fill="none" stroke="var(--l-mat)" stroke-width="1.6"/>
+      <text y="36" font-weight="700" fill="var(--l-mat)">SİNYAL</text>
+      <g transform="translate(0,96)" fill="none" stroke="var(--l-mat)">
+        <ellipse cx="0" cy="-22" rx="30" ry="9" stroke-width="2"/>
+        <path d="M-50,10 q10,-18 20,0 t20,0 t20,0 t20,0 t20,0" stroke-width="2.2"/>
+      </g>
+      <text y="132" font-size="11" fill="var(--muted)">dönen ok bobinde</text>
+      <text y="148" font-size="11" fill="var(--muted)">akım üretir</text>
+      <text y="186" font-size="11" font-weight="600">M13</text>
+    </g>
+  </g>
+  <g stroke="var(--muted)" stroke-width="1.4" marker-end="url(#a3)" opacity=".75">
+    <path d="M146,90 H186"/><path d="M326,90 H366"/><path d="M506,90 H570"/>
+  </g>
+  <g font-size="10.5" fill="var(--muted)" text-anchor="middle">
+    <text x="166" y="80">×γ</text><text x="346" y="80">×10¹⁹</text><text x="538" y="80">Faraday</text>
+  </g>
+</svg>
+
+Üç köprü, üç modül: **γ** spini mıknatısa çevirir (M03–M04), **toplama** tek tek momentleri tek bir oka çevirir (M05, M07), **Faraday indüksiyonu** dönen oku gerilime çevirir (M13). Bobin tek bir protonu asla görmez; gördüğü, milyarlarca protonun **toplamının** zamanla nasıl değiştiğidir. Bu yüzden MR'ın çözünürlüğünü atomun boyutu değil, bir vokselde yeterince sinyal toplayabilmek sınırlar (M24).
+
+:::
+
+## Modül kontrol listesi
+
+- [ ] MR'ı protondan görüntüye bir neden-sonuç zinciri olarak anlatabilir, her halkanın hangi modülde açıldığını bulabilirim.
+- [ ] Bir görüntüdeki parlaklığın sekans seçimi ile doku özelliğinin birlikte ürünü olduğunu açıklayabilirim.
+- [ ] Spin, manyetik moment, manyetizasyon ve sinyali ölçekleriyle ayırt edebilirim.
